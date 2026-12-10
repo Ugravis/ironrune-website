@@ -1,8 +1,10 @@
 import { buildApp } from "./app.js";
 import { createDatabase } from "./db/client.js";
+import { runMigrations } from "./db/migrate.js";
 import { parseEnv } from "./env.js";
 
 const env = parseEnv();
+await runMigrations(env.DATABASE_URL);
 const database = createDatabase(env.DATABASE_URL);
 
 const app = await buildApp({

@@ -27,6 +27,7 @@ ENV NODE_ENV=production
 WORKDIR /app
 COPY --from=build /out/node_modules node_modules
 COPY --from=build /app/apps/api/dist dist
+COPY --from=build /app/apps/api/drizzle drizzle
 COPY --from=build /app/apps/api/package.json .
 USER node
 EXPOSE 4000

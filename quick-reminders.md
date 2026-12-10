@@ -48,10 +48,12 @@ pnpm --filter web typecheck
 
 ```bash
 docker compose up -d db              # Postgres only (for pnpm dev)
-pnpm --filter api db:generate        # SQL migration from src/db/schema
+pnpm --filter api db:generate        # SQL migration from src/db/schema (commit drizzle/)
 pnpm --filter api db:migrate
 pnpm --filter api db:studio
 ```
+
+The API applies pending migrations itself at startup (dev and prod). DB tests (`pnpm --filter api test`) need Postgres: `docker compose up -d db` (or set `TEST_DATABASE_URL`); each test file uses a throwaway database.
 
 ## Deps
 
