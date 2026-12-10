@@ -1,0 +1,11 @@
+**/node_modules
+**/.next
+**/dist
+.git
+.github
+.claude
+docs
+notes
+notes.md
+*.md
+.env*

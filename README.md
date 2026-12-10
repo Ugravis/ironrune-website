@@ -18,10 +18,12 @@ pnpm dev        # web :3000, api :4000
 pnpm verify     # typecheck + lint + test + build (same as CI)
 ```
 
+Docker (OrbStack): `docker compose up --build`. See `quick-reminders.md`.
+
 API env: copy `apps/api/.env.example` to `apps/api/.env`.
 
 ## Workflow
 
 - Gitflow: branch from `develop` (`feat/*`, `fix/*`, `chore/*`), PR into `develop`. `main` is release only.
 - Conventional Commits, enforced on PR titles.
-- `develop` and `main` are protected: PR + passing CI + 1 approval.
+- `develop` and `main` are protected: PR + passing CI (no approval required).
