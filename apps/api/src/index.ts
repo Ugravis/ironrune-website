@@ -12,6 +12,7 @@ const app = await buildApp({
   corsOrigin: env.CORS_ORIGIN,
   database,
   docs: env.ENABLE_API_DOCS,
+  timezone: env.APP_TIMEZONE,
 });
 
 for (const signal of ["SIGINT", "SIGTERM"] as const) {

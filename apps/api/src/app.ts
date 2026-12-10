@@ -11,6 +11,7 @@ import { databasePlugin } from "./plugins/database.js";
 import { registerDocs } from "./plugins/docs.js";
 import { gameRoutes, type RateLimitOptions } from "./routes/game/index.js";
 import { healthRoutes } from "./routes/health.js";
+import { publicRoutes } from "./routes/public.js";
 
 export interface AppOptions {
   logger?: boolean;
@@ -20,6 +21,10 @@ export interface AppOptions {
   docs?: boolean;
   /** Override the per-cabinet limit on `/v1/game/*` (tests). */
   gameRateLimit?: RateLimitOptions;
+  /** IANA timezone of the venue: leaderboard periods and attendance hours. */
+  timezone?: string;
+  /** Server-side cache of public reads (default on). */
+  publicCache?: boolean;
 }
 
 export async function buildApp(opts: AppOptions = {}): Promise<FastifyInstance> {
@@ -39,6 +44,11 @@ export async function buildApp(opts: AppOptions = {}): Promise<FastifyInstance> 
   await app.register(healthRoutes);
   if (opts.database) {
     await app.register(gameRoutes, { prefix: "/v1/game", rateLimit: opts.gameRateLimit });
+    await app.register(publicRoutes, {
+      prefix: "/v1",
+      timezone: opts.timezone ?? "Europe/Paris",
+      cache: opts.publicCache,
+    });
   }
 
   return app;
