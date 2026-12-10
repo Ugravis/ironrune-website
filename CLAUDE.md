@@ -5,6 +5,7 @@
 - PM: pnpm (use `pnpm --filter <app> <cmd>`).
 - Shared UI, kits, theme and texts: `packages/ui` (`@ironrune/ui/*`). 
 - Strict TS, mobile-first, responsive, skeleton loaders, SOLID principles.
+- SEO. 
 
 ## Interaction & Git
 
