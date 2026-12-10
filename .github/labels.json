@@ -1,0 +1,14 @@
+[
+  {"name":"area: web","color":"1d76db","description":"Next.js front (public + admin)"},
+  {"name":"area: api","color":"0e8a16","description":"Fastify API"},
+  {"name":"area: realtime","color":"5319e7","description":"WebSocket / live features"},
+  {"name":"area: game-integration","color":"b60205","description":"Unity WebGL / game <-> API"},
+  {"name":"area: infra","color":"6f42c1","description":"Docker, CI, deploy"},
+  {"name":"area: design","color":"f9d0c4","description":"UI/UX, assets"},
+  {"name":"priority: high","color":"d93f0b","description":""},
+  {"name":"priority: low","color":"c5def5","description":""},
+  {"name":"i18n","color":"bfdadc","description":"Internationalization"},
+  {"name":"dependencies","color":"0366d6","description":"Dependency updates"},
+  {"name":"blocked","color":"000000","description":"Waiting on something"},
+  {"name":"needs review","color":"fbca04","description":""}
+]
