@@ -17,6 +17,7 @@ docker compose down                # stop
 | API     | http://localhost:4000        |
 | Health  | http://localhost:4000/health |
 | Ready   | http://localhost:4000/health/ready (checks DB) |
+| API docs | http://localhost:4000/docs (OpenAPI + Scalar, off in prod) |
 | Postgres | postgres://ironrune:ironrune@localhost:5432/ironrune |
 
 After changing dependencies: `docker compose up -d --build -V` (`-V` renews the anonymous `node_modules` volumes, otherwise containers keep stale deps).

@@ -14,4 +14,11 @@ describe("parseEnv", () => {
   it("rejects a missing DATABASE_URL", () => {
     expect(() => parseEnv({})).toThrow(/DATABASE_URL/);
   });
+
+  it("enables API docs outside production unless overridden", () => {
+    const url = "postgres://u:p@localhost:5432/db";
+    expect(parseEnv({ DATABASE_URL: url }).ENABLE_API_DOCS).toBe(true);
+    expect(parseEnv({ DATABASE_URL: url, NODE_ENV: "production" }).ENABLE_API_DOCS).toBe(false);
+    expect(parseEnv({ DATABASE_URL: url, NODE_ENV: "production", ENABLE_API_DOCS: "true" }).ENABLE_API_DOCS).toBe(true);
+  });
 });
