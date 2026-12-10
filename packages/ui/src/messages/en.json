@@ -1,0 +1,15 @@
+{
+  "Metadata": {
+    "title": "IronRune",
+    "description": "Magnetic adventure game on an arcade cabinet. Defeat the three Pillars of corrosion."
+  },
+  "Home": {
+    "tagline": "The last of the ancients awakens.",
+    "cta": "Discover the game"
+  },
+  "LocaleSwitcher": {
+    "label": "Language",
+    "fr": "Français",
+    "en": "English"
+  }
+}

@@ -16,6 +16,10 @@ docker compose down                # stop
 | Web     | http://localhost:3000        |
 | API     | http://localhost:4000        |
 | Health  | http://localhost:4000/health |
+| Ready   | http://localhost:4000/health/ready (checks DB) |
+| Postgres | postgres://ironrune:ironrune@localhost:5432/ironrune |
+
+After changing dependencies: `docker compose up -d --build -V` (`-V` renews the anonymous `node_modules` volumes, otherwise containers keep stale deps).
 
 Prod-like build:
 
@@ -37,6 +41,15 @@ pnpm dev          # web :3000 + api :4000
 pnpm verify                  # typecheck + lint + test + build (= CI)
 pnpm --filter api test
 pnpm --filter web typecheck
+```
+
+## Database (Drizzle)
+
+```bash
+docker compose up -d db              # Postgres only (for pnpm dev)
+pnpm --filter api db:generate        # SQL migration from src/db/schema
+pnpm --filter api db:migrate
+pnpm --filter api db:studio
 ```
 
 ## Deps

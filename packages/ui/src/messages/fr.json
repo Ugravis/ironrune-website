@@ -1,0 +1,15 @@
+{
+  "Metadata": {
+    "title": "IronRune",
+    "description": "Jeu d'aventure magnétique sur borne d'arcade. Affronte les trois Piliers de la corrosion."
+  },
+  "Home": {
+    "tagline": "Le dernier des anciens se réveille.",
+    "cta": "Découvrir le jeu"
+  },
+  "LocaleSwitcher": {
+    "label": "Langue",
+    "fr": "Français",
+    "en": "English"
+  }
+}

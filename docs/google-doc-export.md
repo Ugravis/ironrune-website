@@ -10,7 +10,9 @@
 
 Meuzeret : “J'analyserai le jeu avec une IA” \-\> on peut piéger son IA. 
 
-# Front public
+# Site web
+
+## Front public
 
 Contenu :
 
@@ -26,7 +28,7 @@ Contenu :
 - Commentaires sur le jeu (pour mettre un commentaire : via un QRcode sur la borne ou directement sur le site).   
 - Affluence de la borne. 
 
-# Admin
+## Admin
 
 Contenu : 
 
@@ -37,7 +39,7 @@ Contenu :
 - Modération des avis / profils.   
 - Voir les détails de chaque partie. 
 
-# Autres features
+## Autres features
 
 Internationalisation. 
 

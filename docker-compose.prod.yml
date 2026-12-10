@@ -1,5 +1,21 @@
 # Prod-like stack. Run: docker compose -f docker-compose.prod.yml up --build
+# Override POSTGRES_PASSWORD (and DATABASE_URL) through a git-ignored .env file in real deployments.
 services:
+  db:
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_USER: ironrune
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-ironrune}
+      POSTGRES_DB: ironrune
+    volumes:
+      - db-data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ironrune -d ironrune"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    restart: unless-stopped
+
   web:
     build:
       context: .
@@ -21,4 +37,11 @@ services:
     environment:
       PORT: "4000"
       CORS_ORIGIN: http://localhost:3000
+      DATABASE_URL: postgres://ironrune:${POSTGRES_PASSWORD:-ironrune}@db:5432/ironrune
+    depends_on:
+      db:
+        condition: service_healthy
     restart: unless-stopped
+
+volumes:
+  db-data:
