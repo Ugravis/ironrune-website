@@ -9,6 +9,11 @@ const envSchema = z.object({
     .default("http://localhost:3000")
     .transform((value) => value.split(",").map((origin) => origin.trim())),
   DATABASE_URL: z.url({ protocol: /^postgres(ql)?$/ }),
+  /** IANA timezone of the venue (leaderboard periods, attendance hours). */
+  APP_TIMEZONE: z
+    .string()
+    .default("Europe/Paris")
+    .refine((tz) => Intl.supportedValuesOf("timeZone").includes(tz) || tz === "UTC", "Unknown timezone"),
   /** Serve `/docs` (OpenAPI + Scalar). Defaults to on outside production. */
   ENABLE_API_DOCS: z.stringbool().optional(),
 });
