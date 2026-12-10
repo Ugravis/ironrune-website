@@ -1,35 +1,39 @@
 import cors from "@fastify/cors";
 import helmet from "@fastify/helmet";
-import type { HealthResponse, ReadinessResponse } from "@ironrune/shared";
 import Fastify, { type FastifyInstance } from "fastify";
+import {
+  serializerCompiler,
+  validatorCompiler,
+  type ZodTypeProvider,
+} from "fastify-type-provider-zod";
 import type { DatabaseConnection } from "./db/client.js";
 import { databasePlugin } from "./plugins/database.js";
+import { registerDocs } from "./plugins/docs.js";
+import { healthRoutes } from "./routes/health.js";
 
 export interface AppOptions {
   logger?: boolean;
   corsOrigin?: string | string[];
   database?: DatabaseConnection;
+  /** Serve the OpenAPI spec and the Scalar reference at `/docs`. */
+  docs?: boolean;
 }
 
 export async function buildApp(opts: AppOptions = {}): Promise<FastifyInstance> {
-  const app = Fastify({ logger: opts.logger ?? false });
+  const app = Fastify({ logger: opts.logger ?? false }).withTypeProvider<ZodTypeProvider>();
+  app.setValidatorCompiler(validatorCompiler);
+  app.setSerializerCompiler(serializerCompiler);
 
   await app.register(helmet);
   await app.register(cors, { origin: opts.corsOrigin ?? false });
   if (opts.database) {
     await app.register(databasePlugin, { connection: opts.database });
   }
+  if (opts.docs) {
+    await registerDocs(app);
+  }
 
-  app.get("/health", async (): Promise<HealthResponse> => ({ status: "ok" }));
-
-  app.get("/health/ready", async (_req, reply): Promise<ReadinessResponse> => {
-    const databaseUp = app.hasDecorator("database") ? await app.database.ping() : false;
-    if (!databaseUp) reply.code(503);
-    return {
-      status: databaseUp ? "ok" : "degraded",
-      checks: { database: databaseUp ? "up" : "down" },
-    };
-  });
+  await app.register(healthRoutes);
 
   return app;
 }
