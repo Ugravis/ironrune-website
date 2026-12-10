@@ -1,0 +1,2 @@
+ALTER TABLE "reviews" ADD COLUMN "author_name" text;--> statement-breakpoint
+CREATE UNIQUE INDEX "reviews_session_id_key" ON "reviews" USING btree ("session_id") WHERE "reviews"."session_id" is not null;

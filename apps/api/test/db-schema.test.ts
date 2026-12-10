@@ -49,8 +49,9 @@ describe("database schema", () => {
     expect(left).toEqual([]);
   });
 
-  it("rejects a rating outside 1-5", async () => {
+  it("rejects a rating outside 1-10 half-star points", async () => {
     const { db } = testDb.connection;
-    await expect(db.insert(reviews).values({ rating: 6, body: "x", locale: "fr" })).rejects.toThrow();
+    await expect(db.insert(reviews).values({ rating: 11, body: "x", locale: "fr" })).rejects.toThrow();
+    await expect(db.insert(reviews).values({ rating: 0, body: "x", locale: "fr" })).rejects.toThrow();
   });
 });

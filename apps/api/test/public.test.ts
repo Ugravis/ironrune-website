@@ -113,7 +113,10 @@ describe("public read API", () => {
     });
 
     it("has no rank while the game runs", async () => {
-      expect((await get(`/sessions/${ids.running}`)).json()).toMatchObject({ rank: null, endedAt: null, levels: [] });
+      const res = await get(`/sessions/${ids.running}`);
+      expect(res.json()).toMatchObject({ rank: null, endedAt: null, levels: [] });
+      // Not cached: the QR code page must pick up the tag as soon as the game ends.
+      expect(res.headers["cache-control"]).toBe("no-store");
     });
 
     it("returns 404 for an unknown game", async () => {

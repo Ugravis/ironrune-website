@@ -3,13 +3,166 @@
     "title": "IronRune",
     "description": "Jeu d'aventure magnétique sur borne d'arcade. Affronte les trois Piliers de la corrosion."
   },
-  "Home": {
-    "tagline": "Le dernier des anciens se réveille.",
-    "cta": "Découvrir le jeu"
+  "Nav": {
+    "label": "Navigation principale",
+    "home": "Accueil",
+    "leaderboard": "Classement",
+    "stats": "Stats",
+    "reviews": "Avis"
   },
   "LocaleSwitcher": {
     "label": "Langue",
     "fr": "Français",
     "en": "English"
+  },
+  "Footer": {
+    "project": "Projet étudiant SAÉ 5.10 · MMI",
+    "sparkly": "Sparkly"
+  },
+  "Common": {
+    "unavailable": "Données indisponibles pour le moment.",
+    "seeAll": "Tout voir",
+    "empty": "Aucune partie enregistrée pour l'instant."
+  },
+  "Home": {
+    "tagline": "Le dernier des anciens se réveille.",
+    "cta": "Voir le classement",
+    "ctaSecondary": "Statistiques",
+    "pitchTitle": "Le jeu",
+    "pitch": "Aventure en 3D sur borne d'arcade. Incarne le dernier des anciens et maîtrise le magnétisme : attire, projette et fais exploser les machines corrompues. Trois donjons, trois Piliers à abattre, et un quatrième qui ne se révèle qu'aux plus tenaces.",
+    "liveTitle": "La borne en direct",
+    "topTitle": "Top 5",
+    "statsTitle": "En chiffres",
+    "reviewsTitle": "Derniers avis"
+  },
+  "Dungeons": {
+    "mine": "Site d'extraction perdu dans les fjords brumeux. Difficulté : facile.",
+    "lab": "Laboratoire en ruine des anciens, où dort Proto-Skörmr. Difficulté : moyenne.",
+    "forge": "Forge d'alliage militaire et son robot de guerre. Difficulté : difficile.",
+    "secret": "La cité des anciens. Se débloque après les trois Piliers."
+  },
+  "Cabinet": {
+    "playing": "Partie en cours",
+    "idle": "En ligne, libre",
+    "offline": "Hors ligne",
+    "lastSeen": "Dernier signal : {time}",
+    "attendanceTitle": "Affluence",
+    "attendanceDescription": "Parties lancées par heure, sur les {days} derniers jours.",
+    "games": "Parties",
+    "hour": "{hour} h"
+  },
+  "Leaderboard": {
+    "title": "Classement",
+    "description": "Les meilleurs scores de la borne, au global ou par niveau.",
+    "scope": "Niveau",
+    "global": "Global",
+    "period": "Période",
+    "periods": {
+      "all": "Depuis toujours",
+      "month": "Ce mois-ci",
+      "week": "Cette semaine"
+    },
+    "rank": "Rang",
+    "player": "Joueur",
+    "score": "Score",
+    "date": "Date"
+  },
+  "Stats": {
+    "title": "Statistiques",
+    "description": "Ce qui se passe sur la borne, en chiffres.",
+    "gamesPlayed": "Parties jouées",
+    "playTime": "Temps de jeu",
+    "enemiesKilled": "Ennemis démontés",
+    "bossesDefeated": "Boss vaincus",
+    "bestScore": "Meilleur score",
+    "deadliestFoe": "Ennemi le plus mortel",
+    "deadliestLevel": "Niveau le plus mortel",
+    "deaths": "{count, plural, one {# mort} other {# morts}}",
+    "none": "Personne n'est encore tombé."
+  },
+  "Session": {
+    "title": "Résumé de partie",
+    "description": "Le détail d'une partie jouée sur la borne IronRune.",
+    "notFoundTitle": "Partie introuvable",
+    "notFoundText": "Ce lien ne correspond à aucune partie enregistrée.",
+    "anonymous": "Joueur anonyme",
+    "finalScore": "Score final",
+    "rank": "Rang global",
+    "outcome": "Issue",
+    "startedAt": "Jouée le",
+    "inProgress": "En cours",
+    "levels": "Niveaux",
+    "level": "Niveau",
+    "score": "Score",
+    "duration": "Durée",
+    "damageDealt": "Dégâts infligés",
+    "damageTaken": "Dégâts subis",
+    "kills": "Éliminations",
+    "bosses": "Boss vaincus",
+    "noBoss": "Aucun boss vaincu.",
+    "backToLeaderboard": "Retour au classement"
+  },
+  "NotFound": {
+    "title": "Page introuvable",
+    "back": "Retour à l'accueil"
+  },
+  "Levels": {
+    "lobby": "La Ville",
+    "mine": "La Mine",
+    "lab": "Cénote de Génésia",
+    "forge": "La Fonderie",
+    "secret": "Aglaïa"
+  },
+  "Foes": {
+    "surveillance": "Robot de surveillance",
+    "miner": "Robot minier",
+    "intervention": "Robot d'intervention",
+    "forger": "Forgeur",
+    "carrier": "Transporteur",
+    "crusher": "Broyeur",
+    "founder": "Fondeur",
+    "guardian_light": "Gardien (léger)",
+    "guardian_heavy": "Gardien (lourd)",
+    "proto_skormr": "Proto-Skörmr",
+    "war_robot": "Robot de guerre",
+    "skatkrormr": "Skatkrörmr",
+    "environment": "L'environnement"
+  },
+  "SessionOutcomes": {
+    "completed": "Terminée",
+    "game_over": "Game over",
+    "abandoned": "Abandonnée"
+  },
+  "LevelOutcomes": {
+    "cleared": "Réussi",
+    "died": "Mort",
+    "abandoned": "Abandonné"
+  },
+  "Reviews": {
+    "title": "Avis",
+    "description": "Ce que les joueurs pensent d'IronRune.",
+    "summary": "{average} / 5 · {total, plural, one {# avis} other {# avis}}",
+    "empty": "Aucun avis pour l'instant. Sois le premier !",
+    "latest": "Derniers avis",
+    "formTitle": "Laisser un avis",
+    "formTitleSession": "Ton avis sur cette partie",
+    "rating": "Note",
+    "ratingValue": "{value, plural, one {# étoile} other {# étoiles}}",
+    "body": "Commentaire",
+    "bodyPlaceholder": "Qu'as-tu pensé du jeu ?",
+    "authorName": "Pseudo",
+    "signedAs": "Signé {tag}, lien vers ta partie inclus.",
+    "submit": "Publier",
+    "submitting": "Publication…",
+    "success": "Merci, ton avis est publié !",
+    "errors": {
+      "generic": "Échec de l'envoi, réessaie plus tard.",
+      "invalid": "Vérifie la note, le pseudo (2 à 24 caractères) et le commentaire (3 à 1000 caractères).",
+      "already": "Cette partie a déjà un avis.",
+      "rateLimited": "Trop d'avis envoyés, réessaie dans quelques minutes.",
+      "unknownSession": "Partie introuvable."
+    },
+    "rank": "{rank, selectordinal, one {#er} other {#e}} au classement",
+    "seeGame": "Voir la partie"
   }
 }

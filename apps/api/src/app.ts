@@ -12,6 +12,7 @@ import { registerDocs } from "./plugins/docs.js";
 import { gameRoutes, type RateLimitOptions } from "./routes/game/index.js";
 import { healthRoutes } from "./routes/health.js";
 import { publicRoutes } from "./routes/public.js";
+import { reviewRoutes } from "./routes/reviews.js";
 
 export interface AppOptions {
   logger?: boolean;
@@ -25,6 +26,8 @@ export interface AppOptions {
   timezone?: string;
   /** Server-side cache of public reads (default on). */
   publicCache?: boolean;
+  /** Override the per-IP limit on `POST /v1/reviews` (tests). */
+  reviewRateLimit?: RateLimitOptions;
 }
 
 export async function buildApp(opts: AppOptions = {}): Promise<FastifyInstance> {
@@ -47,6 +50,11 @@ export async function buildApp(opts: AppOptions = {}): Promise<FastifyInstance> 
     await app.register(publicRoutes, {
       prefix: "/v1",
       timezone: opts.timezone ?? "Europe/Paris",
+      cache: opts.publicCache,
+    });
+    await app.register(reviewRoutes, {
+      prefix: "/v1/reviews",
+      rateLimit: opts.reviewRateLimit,
       cache: opts.publicCache,
     });
   }

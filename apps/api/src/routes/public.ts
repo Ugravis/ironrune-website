@@ -71,12 +71,15 @@ export const publicRoutes: FastifyPluginAsyncZod<PublicRoutesOptions> = async (a
         `session:${req.params.id}`,
         TTL.session,
         () => getSessionSummary(db(), req.params.id),
-        (found) => found !== null,
+        // Only ended games are stable: a game scanned from the end-of-game QR code
+        // must show its tag and score as soon as the cabinet sends them.
+        (found) => found?.endedAt != null,
       );
       if (!summary) {
         return reply.code(404).send({ statusCode: 404, error: "Not Found", message: "Unknown session" });
       }
-      cacheFor(reply, TTL.session);
+      if (summary.endedAt) cacheFor(reply, TTL.session);
+      else reply.header("cache-control", "no-store");
       return summary;
     },
   );
