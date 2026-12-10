@@ -65,6 +65,14 @@ docker compose -f docker-compose.prod.yml exec api node dist/scripts/create-cabi
 
 Game routes (`/v1/game/*`) need `Authorization: Bearer <key>`.
 
+Fake games through the real API (no Unity build needed):
+
+```bash
+export CABINET_KEY=<key>                     # API_URL defaults to http://localhost:4000
+pnpm --filter api simulate -- --sessions 50 --days 30   # backfill the last 30 days
+pnpm --filter api simulate -- --sessions 3 --live       # real time (add --speed 10 to go faster)
+```
+
 ## Deps
 
 ```bash
