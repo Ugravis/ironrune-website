@@ -1,0 +1,166 @@
+# IronRune game ↔ API contract (v0)
+
+Status: **draft v0**, written by the web team. Unity team: please review and comment on anything that does not match the game.
+
+Source of truth for payloads: the zod schemas in [`packages/shared/src/game/`](../packages/shared/src/game/). Once the API runs, the live OpenAPI reference is served at `/docs` (outside production).
+
+## 1. Overview
+
+The cabinet (Unity build) reports what happens in each game to the API. The website uses it for the leaderboard, game summaries (QR code at the end of a game), live view and stats.
+
+```
+session (one game, from "press start" to the tag screen)
+ └── level runs (one per level entered: lobby, mine, lab, forge, secret…)
+      ├── events (kills, hits, deaths, abilities…)
+      └── position samples (~1 per second, for heatmaps)
+```
+
+Typical flow for one game:
+
+1. `POST /v1/game/sessions`: game starts.
+2. For each level:
+   1. `POST /v1/game/sessions/{sessionId}/levels`: level starts.
+   2. `POST /v1/game/level-runs/{levelRunId}/events` and `…/positions`: batches, every few seconds or at the end of the level.
+   3. `PATCH /v1/game/level-runs/{levelRunId}`: level ends (cleared, died, abandoned).
+3. `PATCH /v1/game/sessions/{sessionId}`: game over, with the 3-letter player tag and the final score.
+
+In parallel: `POST /v1/game/heartbeat` every ~30 s, and `GET /v1/game/config` at boot and whenever the heartbeat reports a new config version.
+
+## 2. Rules
+
+- **Base URL**: given per environment (local: `http://localhost:4000`). All game routes are under `/v1/game`.
+- **Auth**: every request sends `Authorization: Bearer <cabinet key>`. Each cabinet has its own key, created by the web team. Missing or wrong key: `401`.
+- **JSON**: `Content-Type: application/json`, UTF-8, camelCase fields.
+- **Ids**: the game generates a **UUID v4** for every session, level run and event (`System.Guid.NewGuid().ToString()`). Sending the same id twice is a no-op, so any request can be retried safely.
+- **Dates**: ISO 8601 with a timezone, e.g. `2026-12-10T14:03:00.000Z` (`DateTime.UtcNow.ToString("o")`).
+- **Event time** (`tMs`): milliseconds since the start of the level run, integer ≥ 0.
+- **Positions**: Unity world coordinates (`x`, `y`, `z`, floats).
+- **Score**: integers ≥ 0, computed by the game. The API trusts them and never recomputes them.
+- **Player tag**: exactly 3 uppercase letters `A–Z`, entered on the end screen. `null` if the player leaves without entering one.
+- **Batch limits**: max **500** events and **2000** position samples per request. Split bigger batches.
+
+## 3. Endpoints
+
+### Start a game: `POST /v1/game/sessions`
+
+```json
+{ "id": "3f2b8c1e-6a4d-4e2f-9b7a-1c2d3e4f5a6b", "gameVersion": "0.1.0", "startedAt": "2026-12-10T14:03:00.000Z" }
+```
+
+Response `200`: `{ "id": "3f2b8c1e-…", "created": true }` (`created: false` when it was already stored).
+
+### End a game: `PATCH /v1/game/sessions/{id}`
+
+```json
+{ "playerTag": "ULY", "finalScore": 12500, "outcome": "game_over", "endedAt": "2026-12-10T14:21:40.000Z" }
+```
+
+`outcome`: `completed` (final boss beaten), `game_over` (player died), `abandoned` (timeout, quit). Only the first end is stored: later ones return `created: false`. Unknown session: `404`.
+
+### Start a level: `POST /v1/game/sessions/{sessionId}/levels`
+
+```json
+{ "id": "9a8b7c6d-5e4f-4a3b-8c2d-1e0f9a8b7c6d", "level": "forge", "startedAt": "2026-12-10T14:10:00.000Z" }
+```
+
+`level`: `lobby`, `mine`, `lab`, `forge`, `secret`. The secret level can be run several times in one session (one level run each).
+
+### End a level: `PATCH /v1/game/level-runs/{id}`
+
+```json
+{
+  "outcome": "cleared",
+  "score": 4200,
+  "durationMs": 312000,
+  "damageDealt": 5300,
+  "damageTaken": 240,
+  "endedAt": "2026-12-10T14:15:12.000Z"
+}
+```
+
+`outcome`: `cleared`, `died`, `abandoned`. `score` is the score earned in this level.
+
+### Send events: `POST /v1/game/level-runs/{id}/events`
+
+```json
+{
+  "events": [
+    { "id": "…", "tMs": 1200, "type": "zone_entered", "zone": "dump" },
+    { "id": "…", "tMs": 5300, "type": "enemy_killed", "enemy": "carrier", "ability": "magnetic_push", "position": { "x": 12.5, "y": 0, "z": -4.2 } },
+    { "id": "…", "tMs": 6100, "type": "player_hit", "source": "crusher", "damage": 15, "hpLeft": 85 },
+    { "id": "…", "tMs": 7000, "type": "ability_used", "ability": "magnetic_pull" },
+    { "id": "…", "tMs": 7400, "type": "object_thrown", "object": "crate", "enemiesHit": 2 },
+    { "id": "…", "tMs": 90000, "type": "boss_phase", "boss": "war_robot", "phase": 2 },
+    { "id": "…", "tMs": 95000, "type": "player_died", "killer": "war_robot" }
+  ]
+}
+```
+
+Response `200`: `{ "received": 7, "inserted": 7 }` (`inserted` excludes ids already stored).
+
+Every event has `id`, `tMs`, `type` and an optional `position` (player position at that moment).
+
+| `type` | Extra fields |
+|---|---|
+| `enemy_killed` | `enemy` (enemy or boss), `ability` |
+| `player_hit` | `source` (enemy, boss or `environment`), `damage` (> 0), `hpLeft` |
+| `player_died` | `killer` (enemy, boss or `environment`) |
+| `ability_used` | `ability` |
+| `object_thrown` | `object` (free text, e.g. `crate`), `enemiesHit` |
+| `zone_entered` | `zone` (free text, e.g. `balcony`) |
+| `boss_phase` | `boss`, `phase` (1, 2, 3…) |
+
+### Send positions: `POST /v1/game/level-runs/{id}/positions`
+
+```json
+{ "samples": [ { "tMs": 0, "x": 0, "y": 0, "z": 0 }, { "tMs": 1000, "x": 1.2, "y": 0, "z": 0.4 } ] }
+```
+
+About one sample per second. A sample is identified by `(levelRunId, tMs)`: resending it is a no-op.
+
+### Heartbeat: `POST /v1/game/heartbeat`
+
+```json
+{ "status": "playing", "sessionId": "3f2b8c1e-…", "gameVersion": "0.1.0" }
+```
+
+`status`: `idle` (attract screen, `sessionId: null`) or `playing`. Response: `{ "serverTime": "…", "configVersion": 3 }`. A cabinet with no heartbeat for 90 s is shown offline on the site.
+
+### Config: `GET /v1/game/config`
+
+```json
+{ "version": 3, "values": { "level.secret.enabled": true, "player.maxHp": 100, "boss.war_robot.hp": 5000 } }
+```
+
+Feature flags and balancing variables edited from the admin. Keys are dot-separated names agreed between teams; values are any JSON. Keep local defaults in the game for keys that are missing.
+
+## 4. Values
+
+| Kind | Values |
+|---|---|
+| Levels | `lobby`, `mine`, `lab`, `forge`, `secret` |
+| Enemies | `surveillance`, `miner`, `intervention` (mine) · `forger`, `carrier`, `crusher`, `founder`, `guardian_light`, `guardian_heavy` (forge) |
+| Bosses | `proto_skormr` (lab), `war_robot` (forge), `skatkrormr` (secret) |
+| Abilities | `basic`, `magnetic_pull`, `magnetic_push`, `ultimate` |
+
+Open questions for the Unity team: the mine boss and the lab enemies are not named yet; tell us and we add them (adding a value is backward compatible).
+
+## 5. Errors and retries
+
+| Status | Meaning | What the game does |
+|---|---|---|
+| `200` | Stored, or already stored | Remove from the queue |
+| `400` | Invalid payload (body lists the fields) | Log it, drop it, do not retry |
+| `401` | Missing or wrong key | Stop sending, show a maintenance warning |
+| `404` | Parent session or level run unknown | Retry later: the parent may still be in the queue |
+| `429` | Rate limited | Retry after the `retry-after` header |
+| `5xx`, network error | Server or connection down | Retry with backoff |
+
+Error body: `{ "statusCode": 400, "error": "Bad Request", "message": "…" }`.
+
+Recommended client behaviour:
+
+- Keep an **ordered, persistent queue** on disk: the cabinet can be offline and must not lose a game.
+- Send in order: session start before its level runs, a level run before its events.
+- Backoff: 1 s, 2 s, 4 s… up to 60 s, with some random jitter. Never block gameplay on the API.
+- Timeout of ~10 s per request.
