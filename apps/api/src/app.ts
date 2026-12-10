@@ -9,6 +9,7 @@ import {
 import type { DatabaseConnection } from "./db/client.js";
 import { databasePlugin } from "./plugins/database.js";
 import { registerDocs } from "./plugins/docs.js";
+import { gameRoutes, type RateLimitOptions } from "./routes/game/index.js";
 import { healthRoutes } from "./routes/health.js";
 
 export interface AppOptions {
@@ -17,6 +18,8 @@ export interface AppOptions {
   database?: DatabaseConnection;
   /** Serve the OpenAPI spec and the Scalar reference at `/docs`. */
   docs?: boolean;
+  /** Override the per-cabinet limit on `/v1/game/*` (tests). */
+  gameRateLimit?: RateLimitOptions;
 }
 
 export async function buildApp(opts: AppOptions = {}): Promise<FastifyInstance> {
@@ -34,6 +37,9 @@ export async function buildApp(opts: AppOptions = {}): Promise<FastifyInstance> 
   }
 
   await app.register(healthRoutes);
+  if (opts.database) {
+    await app.register(gameRoutes, { prefix: "/v1/game", rateLimit: opts.gameRateLimit });
+  }
 
   return app;
 }
