@@ -3,6 +3,7 @@ import { errorResponseSchema } from "@ironrune/shared";
 import type { FastifyPluginAsyncZod } from "fastify-type-provider-zod";
 import { z } from "zod";
 import { authenticateCabinet } from "../../plugins/cabinet-auth.js";
+import { ingestionRoutes } from "./ingestion.js";
 
 export interface RateLimitOptions {
   max: number;
@@ -31,7 +32,12 @@ export const gameRoutes: FastifyPluginAsyncZod<GameRoutesOptions> = async (app, 
       tags: ["game"],
       security: [{ cabinetKey: [] }],
       ...route.schema,
-      response: { 401: errorResponseSchema, 429: errorResponseSchema, ...(route.schema?.response as object) },
+      response: {
+        400: errorResponseSchema,
+        401: errorResponseSchema,
+        429: errorResponseSchema,
+        ...(route.schema?.response as object),
+      },
     };
   });
 
@@ -45,4 +51,6 @@ export const gameRoutes: FastifyPluginAsyncZod<GameRoutesOptions> = async (app, 
     },
     async (req) => req.cabinet!,
   );
+
+  await app.register(ingestionRoutes);
 };
