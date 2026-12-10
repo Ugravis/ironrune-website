@@ -3,13 +3,166 @@
     "title": "IronRune",
     "description": "Magnetic adventure game on an arcade cabinet. Defeat the three Pillars of corrosion."
   },
-  "Home": {
-    "tagline": "The last of the ancients awakens.",
-    "cta": "Discover the game"
+  "Nav": {
+    "label": "Main navigation",
+    "home": "Home",
+    "leaderboard": "Leaderboard",
+    "stats": "Stats",
+    "reviews": "Reviews"
   },
   "LocaleSwitcher": {
     "label": "Language",
     "fr": "Français",
     "en": "English"
+  },
+  "Footer": {
+    "project": "Student project SAÉ 5.10 · MMI",
+    "sparkly": "Sparkly"
+  },
+  "Common": {
+    "unavailable": "Data unavailable right now.",
+    "seeAll": "See all",
+    "empty": "No games recorded yet."
+  },
+  "Home": {
+    "tagline": "The last of the ancients awakens.",
+    "cta": "See the leaderboard",
+    "ctaSecondary": "Stats",
+    "pitchTitle": "The game",
+    "pitch": "A 3D adventure on an arcade cabinet. Play the last of the ancients and master magnetism: pull, throw and blow up corrupted machines. Three dungeons, three Pillars to bring down, and a fourth that only reveals itself to the most stubborn.",
+    "liveTitle": "Live cabinet",
+    "topTitle": "Top 5",
+    "statsTitle": "By the numbers",
+    "reviewsTitle": "Latest reviews"
+  },
+  "Dungeons": {
+    "mine": "An extraction site lost in misty fjords. Difficulty: easy.",
+    "lab": "The ruined lab of the ancients, where Proto-Skörmr sleeps. Difficulty: medium.",
+    "forge": "A military alloy forge and its war robot. Difficulty: hard.",
+    "secret": "The city of the ancients. Unlocks after the three Pillars."
+  },
+  "Cabinet": {
+    "playing": "Game in progress",
+    "idle": "Online, free to play",
+    "offline": "Offline",
+    "lastSeen": "Last signal: {time}",
+    "attendanceTitle": "Attendance",
+    "attendanceDescription": "Games started per hour, over the last {days} days.",
+    "games": "Games",
+    "hour": "{hour}:00"
+  },
+  "Leaderboard": {
+    "title": "Leaderboard",
+    "description": "The best scores on the cabinet, overall or per level.",
+    "scope": "Level",
+    "global": "Overall",
+    "period": "Period",
+    "periods": {
+      "all": "All time",
+      "month": "This month",
+      "week": "This week"
+    },
+    "rank": "Rank",
+    "player": "Player",
+    "score": "Score",
+    "date": "Date"
+  },
+  "Stats": {
+    "title": "Stats",
+    "description": "What happens on the cabinet, in numbers.",
+    "gamesPlayed": "Games played",
+    "playTime": "Play time",
+    "enemiesKilled": "Enemies taken apart",
+    "bossesDefeated": "Bosses defeated",
+    "bestScore": "Best score",
+    "deadliestFoe": "Deadliest foe",
+    "deadliestLevel": "Deadliest level",
+    "deaths": "{count, plural, one {# death} other {# deaths}}",
+    "none": "Nobody has fallen yet."
+  },
+  "Session": {
+    "title": "Game summary",
+    "description": "The details of a game played on the IronRune cabinet.",
+    "notFoundTitle": "Game not found",
+    "notFoundText": "This link does not match any recorded game.",
+    "anonymous": "Anonymous player",
+    "finalScore": "Final score",
+    "rank": "Overall rank",
+    "outcome": "Outcome",
+    "startedAt": "Played on",
+    "inProgress": "In progress",
+    "levels": "Levels",
+    "level": "Level",
+    "score": "Score",
+    "duration": "Duration",
+    "damageDealt": "Damage dealt",
+    "damageTaken": "Damage taken",
+    "kills": "Kills",
+    "bosses": "Bosses defeated",
+    "noBoss": "No boss defeated.",
+    "backToLeaderboard": "Back to the leaderboard"
+  },
+  "NotFound": {
+    "title": "Page not found",
+    "back": "Back to home"
+  },
+  "Levels": {
+    "lobby": "The Town",
+    "mine": "The Mine",
+    "lab": "Genesia Cenote",
+    "forge": "The Foundry",
+    "secret": "Aglaia"
+  },
+  "Foes": {
+    "surveillance": "Surveillance robot",
+    "miner": "Mining robot",
+    "intervention": "Response robot",
+    "forger": "Forger",
+    "carrier": "Carrier",
+    "crusher": "Crusher",
+    "founder": "Founder",
+    "guardian_light": "Guardian (light)",
+    "guardian_heavy": "Guardian (heavy)",
+    "proto_skormr": "Proto-Skörmr",
+    "war_robot": "War robot",
+    "skatkrormr": "Skatkrörmr",
+    "environment": "The environment"
+  },
+  "SessionOutcomes": {
+    "completed": "Completed",
+    "game_over": "Game over",
+    "abandoned": "Abandoned"
+  },
+  "LevelOutcomes": {
+    "cleared": "Cleared",
+    "died": "Died",
+    "abandoned": "Abandoned"
+  },
+  "Reviews": {
+    "title": "Reviews",
+    "description": "What players think of IronRune.",
+    "summary": "{average} / 5 · {total, plural, one {# review} other {# reviews}}",
+    "empty": "No reviews yet. Be the first!",
+    "latest": "Latest reviews",
+    "formTitle": "Leave a review",
+    "formTitleSession": "Your review of this game",
+    "rating": "Rating",
+    "ratingValue": "{value, plural, one {# star} other {# stars}}",
+    "body": "Comment",
+    "bodyPlaceholder": "What did you think of the game?",
+    "authorName": "Name",
+    "signedAs": "Signed {tag}, with a link to your game.",
+    "submit": "Post",
+    "submitting": "Posting…",
+    "success": "Thanks, your review is live!",
+    "errors": {
+      "generic": "Could not send it, try again later.",
+      "invalid": "Check the rating, the name (2 to 24 characters) and the comment (3 to 1000 characters).",
+      "already": "This game already has a review.",
+      "rateLimited": "Too many reviews sent, try again in a few minutes.",
+      "unknownSession": "Game not found."
+    },
+    "rank": "{rank, selectordinal, one {#st} two {#nd} few {#rd} other {#th}} on the leaderboard",
+    "seeGame": "See the game"
   }
 }

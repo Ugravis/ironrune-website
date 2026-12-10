@@ -7,5 +7,6 @@ import { routing } from "./routing";
 export default getRequestConfig(async () => {
   const param = await rootLocale();
   const locale = hasLocale(routing.locales, param) ? param : routing.defaultLocale;
-  return { locale, messages: await loadMessages(locale) };
+  // The cabinet lives in France: show dates in its time zone on server and client alike.
+  return { locale, timeZone: "Europe/Paris", messages: await loadMessages(locale) };
 });
