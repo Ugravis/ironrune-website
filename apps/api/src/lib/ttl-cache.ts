@@ -31,4 +31,9 @@ export class TtlCache {
     );
     return value;
   }
+
+  /** Drops every entry, e.g. after a write that changes cached reads. */
+  clear(): void {
+    this.entries.clear();
+  }
 }
