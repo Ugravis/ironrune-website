@@ -55,6 +55,16 @@ pnpm --filter api db:studio
 
 The API applies pending migrations itself at startup (dev and prod). DB tests (`pnpm --filter api test`) need Postgres: `docker compose up -d db` (or set `TEST_DATABASE_URL`); each test file uses a throwaway database.
 
+## Cabinets (game API keys)
+
+```bash
+pnpm --filter api cabinet:create <name>                         # prints the key once
+docker compose exec api pnpm --filter api cabinet:create <name>  # same, inside the dev container
+docker compose -f docker-compose.prod.yml exec api node dist/scripts/create-cabinet.js <name>
+```
+
+Game routes (`/v1/game/*`) need `Authorization: Bearer <key>`.
+
 ## Deps
 
 ```bash

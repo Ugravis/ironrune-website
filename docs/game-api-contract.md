@@ -29,7 +29,7 @@ In parallel: `POST /v1/game/heartbeat` every ~30 s, and `GET /v1/game/config` at
 ## 2. Rules
 
 - **Base URL**: given per environment (local: `http://localhost:4000`). All game routes are under `/v1/game`.
-- **Auth**: every request sends `Authorization: Bearer <cabinet key>`. Each cabinet has its own key, created by the web team. Missing or wrong key: `401`.
+- **Auth**: every request sends `Authorization: Bearer <cabinet key>`. Each cabinet has its own key, created by the web team. Missing or wrong key: `401`. `GET /v1/game/whoami` returns `{ "id", "name" }` of the cabinet: use it to check a key.
 - **JSON**: `Content-Type: application/json`, UTF-8, camelCase fields.
 - **Ids**: the game generates a **UUID v4** for every session, level run and event (`System.Guid.NewGuid().ToString()`). Sending the same id twice is a no-op, so any request can be retried safely.
 - **Dates**: ISO 8601 with a timezone, e.g. `2026-12-10T14:03:00.000Z` (`DateTime.UtcNow.ToString("o")`).
@@ -153,7 +153,7 @@ Open questions for the Unity team: the mine boss and the lab enemies are not nam
 | `400` | Invalid payload (body lists the fields) | Log it, drop it, do not retry |
 | `401` | Missing or wrong key | Stop sending, show a maintenance warning |
 | `404` | Parent session or level run unknown | Retry later: the parent may still be in the queue |
-| `429` | Rate limited | Retry after the `retry-after` header |
+| `429` | Rate limited (1200 requests/min per cabinet) | Retry after the `retry-after` header |
 | `5xx`, network error | Server or connection down | Retry with backoff |
 
 Error body: `{ "statusCode": 400, "error": "Bad Request", "message": "…" }`.
