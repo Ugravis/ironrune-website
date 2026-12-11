@@ -7,7 +7,7 @@ import { ADMIN_PERIODS } from "@/lib/admin-format";
 export async function PeriodTabs({ pathname, current }: { pathname: string; current: AdminPeriod }) {
   const t = await getTranslations("Admin.period");
   return (
-    <nav aria-label={t("label")} className="inline-flex rounded-lg bg-muted p-1 text-sm">
+    <nav aria-label={t("label")} className="inline-flex w-fit self-start rounded-lg bg-muted p-1 text-sm">
       {ADMIN_PERIODS.map((days) => (
         <Link
           key={days}

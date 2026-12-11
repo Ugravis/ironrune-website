@@ -22,6 +22,7 @@ describe("database schema", () => {
     expect(rows.map((r) => r.table_name)).toEqual([
       "accounts",
       "admin_invitations",
+      "banned_tags",
       "cabinets",
       "game_config",
       "game_events",

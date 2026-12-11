@@ -154,7 +154,7 @@
     "signedAs": "Signé {tag}, lien vers ta partie inclus.",
     "submit": "Publier",
     "submitting": "Publication…",
-    "success": "Merci, ton avis est publié !",
+    "success": "Merci, ton avis est envoyé ! Il apparaît ici dès qu'il est publié.",
     "errors": {
       "generic": "Échec de l'envoi, réessaie plus tard.",
       "invalid": "Vérifie la note, le pseudo (2 à 24 caractères) et le commentaire (3 à 1000 caractères).",
@@ -452,6 +452,10 @@
             "enabled": {
               "label": "Dépôt d'avis",
               "description": "Formulaire d'avis du site. Coupé : les avis existants restent visibles."
+            },
+            "premoderation": {
+              "label": "Pré-modération des avis",
+              "description": "Les nouveaux avis attendent une validation avant d'être publiés."
             }
           }
         },
@@ -506,6 +510,74 @@
           }
         }
       }
+    },
+    "moderation": {
+      "title": "Modération",
+      "description": "Avis des joueurs et tags affichés publiquement. Les pages publiques se mettent à jour en moins d'une minute.",
+      "tabs": {
+        "label": "Sections",
+        "reviews": "Avis",
+        "tags": "Tags joueurs"
+      },
+      "pending": "En attente",
+      "approved": "Publiés",
+      "rejected": "Rejetés",
+      "all": "Tous",
+      "pendingCaption": "{premoderation, select, true {Pré-modération active} other {Publiés d'office (pré-modération coupée)}}",
+      "approvedCaption": "{average, select, none {Aucune note} other {Note moyenne {average} / 5}}",
+      "rejectedCaption": "Masqués du site",
+      "filter": "Filtrer par statut",
+      "empty": "Aucun avis ici.",
+      "approve": "Publier",
+      "reject": "Rejeter",
+      "delete": "Supprimer",
+      "deleteConfirm": "Supprimer définitivement cet avis ?",
+      "approvedDone": "Avis publié.",
+      "rejectedDone": "Avis rejeté.",
+      "deletedDone": "Avis supprimé.",
+      "error": "Action impossible pour le moment.",
+      "guest": "Invité",
+      "hiddenTag": "tag masqué",
+      "game": "Voir la partie",
+      "stars": "{value} étoiles sur 5",
+      "status": {
+        "pending": "En attente",
+        "approved": "Publié",
+        "rejected": "Rejeté"
+      },
+      "page": "Page {page} sur {pages}",
+      "previous": "Précédent",
+      "next": "Suivant",
+      "hiddenGames": "Parties masquées",
+      "hiddenGamesCaption": "Tag caché du classement et des pages publiques",
+      "bannedCount": "Tags bannis",
+      "bannedCaption": "Masqués automatiquement, passé et futur",
+      "search": "Rechercher un tag",
+      "searchPlaceholder": "ABC",
+      "searchSubmit": "Rechercher",
+      "onlyHidden": "Masqués seulement",
+      "tag": "Tag",
+      "score": "Score",
+      "date": "Date",
+      "visibility": "Visibilité",
+      "visible": "Visible",
+      "hidden": "Masqué",
+      "banned": "Banni",
+      "hide": "Masquer",
+      "show": "Afficher",
+      "hiddenDone": "Tag masqué.",
+      "shownDone": "Tag affiché.",
+      "noGames": "Aucune partie taguée.",
+      "bannedTitle": "Tags bannis",
+      "bannedEmpty": "Aucun tag banni.",
+      "ban": "Bannir",
+      "banPlaceholder": "Tag (3 lettres)",
+      "banDone": "Tag banni : ses parties sont masquées.",
+      "unban": "Lever le bannissement de {tag}",
+      "unbanDone": "Bannissement levé.",
+      "banInvalid": "3 lettres A-Z attendues.",
+      "bannedBy": "par {by}",
+      "inProgress": "En cours"
     }
   }
 }

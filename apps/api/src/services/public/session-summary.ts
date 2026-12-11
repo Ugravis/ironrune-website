@@ -21,7 +21,7 @@ export async function getSessionSummary(db: Database, id: string): Promise<Sessi
         .where(and(inArray(gameEvents.levelRunId, runIds), eq(gameEvents.type, "enemy_killed")))
     : [];
 
-  const ranked = session.endedAt && session.playerTag !== null && session.finalScore !== null;
+  const ranked = session.endedAt && session.playerTag !== null && !session.tagHidden && session.finalScore !== null;
   const [above] = ranked
     ? await db
         .select({ n: count() })
@@ -29,6 +29,7 @@ export async function getSessionSummary(db: Database, id: string): Promise<Sessi
         .where(
           and(
             isNotNull(gameSessions.playerTag),
+            eq(gameSessions.tagHidden, false),
             isNotNull(gameSessions.endedAt),
             gt(gameSessions.finalScore, session.finalScore!),
           ),
@@ -38,7 +39,7 @@ export async function getSessionSummary(db: Database, id: string): Promise<Sessi
   const bosses = new Set(BOSSES as readonly string[]);
   return {
     id: session.id,
-    playerTag: session.playerTag,
+    playerTag: session.tagHidden ? null : session.playerTag,
     finalScore: session.finalScore,
     outcome: session.outcome,
     startedAt: session.startedAt.toISOString(),

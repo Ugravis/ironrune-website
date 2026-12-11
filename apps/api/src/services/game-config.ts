@@ -7,7 +7,7 @@ import {
   type GameConfigResponse,
   type SiteFeatures,
 } from "@ironrune/shared";
-import { eq, inArray, sql } from "drizzle-orm";
+import { eq, sql } from "drizzle-orm";
 import type { Database } from "../db/client.js";
 import { gameConfig, users } from "../db/schema/index.js";
 
@@ -73,9 +73,13 @@ export async function setConfigValue(
   return { ok: true };
 }
 
+/** Current value of one key (default when never set). */
+export async function getConfigValue(db: Database, key: GameConfigKey): Promise<boolean | number> {
+  const [row] = await db.select({ value: gameConfig.value }).from(gameConfig).where(eq(gameConfig.key, key));
+  return (row?.value as boolean | number | undefined) ?? configDefaults()[key];
+}
+
 /** Website switches. */
 export async function getSiteFeatures(db: Database): Promise<SiteFeatures> {
-  const key: GameConfigKey = "site.reviews.enabled";
-  const [row] = await db.select({ value: gameConfig.value }).from(gameConfig).where(inArray(gameConfig.key, [key]));
-  return { reviews: row ? row.value === true : configDefaults()[key] === true };
+  return { reviews: (await getConfigValue(db, "site.reviews.enabled")) === true };
 }

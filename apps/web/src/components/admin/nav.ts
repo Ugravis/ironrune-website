@@ -1,6 +1,7 @@
 import {
   ActivityIcon,
   LayoutDashboardIcon,
+  MessageSquareWarningIcon,
   type LucideIcon,
   SlidersHorizontalIcon,
   ToggleRightIcon,
@@ -32,5 +33,6 @@ export const ADMIN_NAV: { group: AdminNavGroup; items: AdminNavItem[] }[] = [
       { key: "balancing", href: "/admin/balancing", icon: SlidersHorizontalIcon },
     ],
   },
+  { group: "groupCommunity", items: [{ key: "moderation", href: "/admin/moderation", icon: MessageSquareWarningIcon }] },
   { group: "groupSettings", items: [{ key: "team", href: "/admin/team", icon: UsersIcon }] },
 ];

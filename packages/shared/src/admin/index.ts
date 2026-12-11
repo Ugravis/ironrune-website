@@ -2,3 +2,4 @@ export * from "./auth.ts";
 export * from "./traffic.ts";
 export * from "./stats.ts";
 export * from "./config.ts";
+export * from "./moderation.ts";

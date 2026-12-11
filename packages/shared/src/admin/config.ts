@@ -61,6 +61,7 @@ export const GAME_CONFIG = {
   "game.reviewQrCode.enabled": { kind: "switch", group: "features", default: true },
   // Website: enforced by the API, not sent to the game logic.
   "site.reviews.enabled": { kind: "switch", group: "site", default: true },
+  "site.reviews.premoderation": { kind: "switch", group: "site", default: false },
 
   "player.maxHp": { kind: "variable", group: "player", default: 100, min: 50, max: 500, step: 10, unit: "hp" },
   "player.damageMultiplier": multiplier("player"),

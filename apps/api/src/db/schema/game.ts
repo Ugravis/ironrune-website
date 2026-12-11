@@ -1,6 +1,7 @@
 import type { EventType, Level, LevelRunOutcome, SessionOutcome } from "@ironrune/shared";
 import { sql } from "drizzle-orm";
 import {
+  boolean,
   index,
   integer,
   jsonb,
@@ -25,6 +26,8 @@ export const gameSessions = pgTable(
       .notNull()
       .references(() => cabinets.id, { onDelete: "cascade" }),
     playerTag: text().$type<string>(),
+    /** Hidden by moderation (or a banned tag): kept for stats, never shown publicly. */
+    tagHidden: boolean().notNull().default(false),
     finalScore: integer(),
     outcome: text().$type<SessionOutcome>(),
     gameVersion: text().notNull(),

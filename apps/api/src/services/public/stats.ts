@@ -10,7 +10,7 @@ export async function getStatsOverview(db: Database): Promise<StatsOverview> {
   const [totals] = await db.execute<Row>(sql`
     select
       (select count(*) from game_sessions) as games_played,
-      (select max(final_score) from game_sessions where player_tag is not null) as best_score,
+      (select max(final_score) from game_sessions where player_tag is not null and not tag_hidden) as best_score,
       (select coalesce(sum(duration_ms), 0) from level_runs) as play_time_ms,
       (select count(*) from game_events where type = 'enemy_killed') as enemies_killed,
       (select count(*) from game_events where type = 'enemy_killed' and payload->>'enemy' in (${bosses})) as bosses_defeated
