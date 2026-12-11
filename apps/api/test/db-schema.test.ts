@@ -27,6 +27,7 @@ describe("database schema", () => {
       "game_events",
       "game_sessions",
       "level_runs",
+      "page_views",
       "position_samples",
       "reviews",
       "sessions",

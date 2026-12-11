@@ -8,10 +8,12 @@ import {
 } from "fastify-type-provider-zod";
 import { createAdminAuth, type AdminAuthOptions } from "./auth/admin-auth.js";
 import type { DatabaseConnection } from "./db/client.js";
+import type { AnalyticsOptions } from "./services/analytics.js";
 import { adminAuthPlugin } from "./plugins/admin-auth.js";
 import { databasePlugin } from "./plugins/database.js";
 import { registerDocs } from "./plugins/docs.js";
 import { adminRoutes } from "./routes/admin/index.js";
+import { analyticsRoutes } from "./routes/analytics.js";
 import { gameRoutes, type RateLimitOptions } from "./routes/game/index.js";
 import { healthRoutes } from "./routes/health.js";
 import { invitationRoutes } from "./routes/invitations.js";
@@ -36,10 +38,16 @@ export interface AppOptions {
   adminAuth?: AdminAuthOptions;
   /** Override the per-IP limit on `/v1/invitations/*` (tests). */
   invitationRateLimit?: RateLimitOptions;
+  /** Website page-view beacon. Off when omitted. */
+  analytics?: AnalyticsOptions;
+  /** Override the per-IP limit on the page-view beacon (tests). */
+  pageViewRateLimit?: RateLimitOptions;
+  /** Behind a reverse proxy: take the client IP from `X-Forwarded-For`. */
+  trustProxy?: boolean;
 }
 
 export async function buildApp(opts: AppOptions = {}): Promise<FastifyInstance> {
-  const app = Fastify({ logger: opts.logger ?? false }).withTypeProvider<ZodTypeProvider>();
+  const app = Fastify({ logger: opts.logger ?? false, trustProxy: opts.trustProxy ?? false }).withTypeProvider<ZodTypeProvider>();
   app.setValidatorCompiler(validatorCompiler);
   app.setSerializerCompiler(serializerCompiler);
 
@@ -65,9 +73,20 @@ export async function buildApp(opts: AppOptions = {}): Promise<FastifyInstance> 
       rateLimit: opts.reviewRateLimit,
       cache: opts.publicCache,
     });
+    if (opts.analytics) {
+      await app.register(analyticsRoutes, {
+        prefix: "/v1/analytics",
+        ...opts.analytics,
+        rateLimit: opts.pageViewRateLimit,
+      });
+    }
     if (opts.adminAuth) {
       await app.register(adminAuthPlugin, { auth: createAdminAuth(opts.database.db, opts.adminAuth) });
-      await app.register(adminRoutes, { prefix: "/v1/admin", trustedOrigins: opts.adminAuth.trustedOrigins });
+      await app.register(adminRoutes, {
+        prefix: "/v1/admin",
+        trustedOrigins: opts.adminAuth.trustedOrigins,
+        timezone: opts.timezone ?? "Europe/Paris",
+      });
       await app.register(invitationRoutes, { prefix: "/v1/invitations", rateLimit: opts.invitationRateLimit });
     }
   }

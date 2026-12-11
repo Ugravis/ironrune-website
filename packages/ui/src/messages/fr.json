@@ -251,6 +251,41 @@
     },
     "delta": {
       "vsPrevious": "vs période précédente"
+    },
+    "period": {
+      "label": "Période",
+      "days": "{days} j",
+      "last": "{days} derniers jours"
+    },
+    "traffic": {
+      "title": "Fréquentation",
+      "description": "Visites du site public : sans cookie ni outil tiers.",
+      "views": "Pages vues",
+      "visits": "Visites",
+      "viewsPerVisit": "Pages par visite",
+      "topPage": "Page la plus vue",
+      "viewsCaption": "{count, plural, =0 {Aucune vue sur la période précédente} other {Contre # sur la période précédente}}",
+      "visitsCaption": "Visiteurs uniques par jour, cumulés",
+      "perVisitCaption": "{views} vues pour {visits} visites",
+      "topPageCaption": "{count, plural, =0 {Aucune vue} one {# vue} other {# vues}}",
+      "none": "—",
+      "chartTitle": "Vues et visites par jour",
+      "pages": "Pages les plus vues",
+      "path": "Page",
+      "referrers": "Sites référents",
+      "noReferrers": "Aucun site référent sur la période.",
+      "devices": "Appareils",
+      "locales": "Langues",
+      "noData": "Aucune visite sur la période.",
+      "deviceNames": {
+        "mobile": "Mobile",
+        "tablet": "Tablette",
+        "desktop": "Ordinateur"
+      },
+      "localeNames": {
+        "fr": "Français",
+        "en": "Anglais"
+      }
     }
   }
 }

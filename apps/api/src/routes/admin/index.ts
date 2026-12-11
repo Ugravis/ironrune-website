@@ -2,9 +2,12 @@ import { errorResponseSchema } from "@ironrune/shared";
 import type { FastifyPluginAsyncZod } from "fastify-type-provider-zod";
 import { requireAdmin } from "../../plugins/admin-auth.js";
 import { accountRoutes } from "./accounts.js";
+import { trafficRoutes } from "./traffic.js";
 
 export interface AdminRoutesOptions {
   trustedOrigins: string[];
+  /** IANA timezone of the venue: reports group by local day. */
+  timezone: string;
 }
 
 /** Admin API, mounted at `/v1/admin`: every route needs an admin session cookie. */
@@ -25,4 +28,5 @@ export const adminRoutes: FastifyPluginAsyncZod<AdminRoutesOptions> = async (app
   });
 
   await app.register(accountRoutes);
+  await app.register(trafficRoutes, { timezone: opts.timezone });
 };
