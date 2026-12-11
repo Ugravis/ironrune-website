@@ -1,7 +1,7 @@
 import { PASSWORD_MAX_LENGTH, PASSWORD_MIN_LENGTH } from "@ironrune/shared";
 import { betterAuth } from "better-auth";
 import { drizzleAdapter } from "better-auth/adapters/drizzle";
-import { eq } from "drizzle-orm";
+import { and, eq, ne } from "drizzle-orm";
 import type { Database } from "../db/client.js";
 import { accounts, sessions, users, verifications } from "../db/schema/index.js";
 
@@ -94,4 +94,26 @@ export async function ensureBootstrapAdmin(
   if (existing) return false;
   await createAdminAccount(auth, { email, name: email.split("@")[0] ?? email, password: admin.password });
   return true;
+}
+
+export type ChangePasswordResult = { ok: true } | { ok: false; error: "wrong_password" };
+
+/**
+ * Checks the current password, stores the new one and signs out every other
+ * session of the admin (the current one stays valid).
+ */
+export async function changeAdminPassword(
+  auth: AdminAuth,
+  db: Database,
+  input: { userId: string; sessionId: string; currentPassword: string; newPassword: string },
+): Promise<ChangePasswordResult> {
+  const ctx = await auth.$context;
+  const accounts = await ctx.internalAdapter.findAccounts(input.userId);
+  const hash = accounts.find((account) => account.providerId === "credential")?.password;
+  if (!hash || !(await ctx.password.verify({ hash, password: input.currentPassword }))) {
+    return { ok: false, error: "wrong_password" };
+  }
+  await ctx.internalAdapter.updatePassword(input.userId, await ctx.password.hash(input.newPassword));
+  await db.delete(sessions).where(and(eq(sessions.userId, input.userId), ne(sessions.id, input.sessionId)));
+  return { ok: true };
 }

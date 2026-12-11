@@ -23,7 +23,14 @@ import {
   SidebarRail,
   useSidebar,
 } from "@ironrune/ui/components/sidebar";
-import { ChevronsUpDownIcon, ExternalLinkIcon, LanguagesIcon, LogOutIcon, ShieldIcon } from "lucide-react";
+import {
+  ChevronsUpDownIcon,
+  ExternalLinkIcon,
+  KeyRoundIcon,
+  LanguagesIcon,
+  LogOutIcon,
+  ShieldIcon,
+} from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { Link, usePathname, useRouter } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
@@ -81,6 +88,12 @@ function AccountMenu({ admin }: { admin: Pick<Admin, "name" | "email"> }) {
           <Link href="/">
             <ExternalLinkIcon />
             {t("Admin.nav.viewSite")}
+          </Link>
+        </DropdownMenuItem>
+        <DropdownMenuItem asChild>
+          <Link href="/admin/account">
+            <KeyRoundIcon />
+            {t("Admin.account.changePassword")}
           </Link>
         </DropdownMenuItem>
         <DropdownMenuItem onSelect={signOut}>

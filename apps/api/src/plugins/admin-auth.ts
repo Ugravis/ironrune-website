@@ -16,6 +16,8 @@ declare module "fastify" {
   interface FastifyRequest {
     /** Set by `requireAdmin` on `/v1/admin/*` routes. */
     admin: AuthenticatedAdmin | null;
+    /** Id of the admin's current session, set with `admin`. */
+    adminSessionId: string | null;
   }
 }
 
@@ -24,6 +26,7 @@ export const adminAuthPlugin = fp<{ auth: AdminAuth }>(
   async (app, { auth }) => {
     app.decorate("adminAuth", auth);
     app.decorateRequest("admin", null);
+    app.decorateRequest("adminSessionId", null);
 
     app.route({
       method: ["GET", "POST"],
@@ -70,5 +73,6 @@ export function requireAdmin(trustedOrigins: string[]) {
     const session = await request.server.adminAuth.api.getSession({ headers: fromNodeHeaders(request.headers) });
     if (!session) return deny(reply, 401, "Not signed in");
     request.admin = { id: session.user.id, name: session.user.name, email: session.user.email };
+    request.adminSessionId = session.session.id;
   };
 }

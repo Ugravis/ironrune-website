@@ -155,6 +155,25 @@ describe("admin auth", () => {
     });
   });
 
+  describe("password change", () => {
+    it("checks the current password, then signs out the other sessions only", async () => {
+      const other = await createTestAdmin(app);
+      const second = await signIn(app, other.email, other.password);
+      const change = (body: object) =>
+        app.inject({ method: "POST", url: "/v1/admin/me/password", headers: other.headers, payload: body });
+
+      expect((await change({ currentPassword: "nope", newPassword: "a-brand-new-password" })).statusCode).toBe(403);
+      expect((await change({ currentPassword: other.password, newPassword: "short" })).statusCode).toBe(400);
+      expect((await change({ currentPassword: other.password, newPassword: "a-brand-new-password" })).statusCode).toBe(204);
+
+      const me = (cookie: string) => app.inject({ method: "GET", url: "/v1/admin/me", headers: { cookie } });
+      expect((await me(other.headers.cookie)).statusCode).toBe(200);
+      expect((await me(second.cookie)).statusCode).toBe(401);
+      expect((await signIn(app, other.email, other.password)).res.statusCode).toBe(401);
+      expect((await signIn(app, other.email, "a-brand-new-password")).res.statusCode).toBe(200);
+    });
+  });
+
   describe("bootstrap", () => {
     it("creates the env admin once and keeps it afterwards", async () => {
       const seed = { email: "Boot@Test.dev", password: "bootstrap-password" };
