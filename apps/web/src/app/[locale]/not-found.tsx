@@ -1,15 +1,25 @@
 import { useTranslations } from "next-intl";
+import { Logo } from "@/components/brand/logo";
+import { NotFoundView } from "@/components/layout/not-found-view";
 import { Link } from "@/i18n/navigation";
 
 export default function NotFound() {
-  const t = useTranslations("NotFound");
+  const t = useTranslations();
 
   return (
-    <main className="flex flex-1 flex-col items-center justify-center gap-4 px-4 py-24 text-center">
-      <h1 className="text-3xl font-semibold tracking-tight">{t("title")}</h1>
-      <Link href="/" className="text-sm underline">
-        {t("back")}
-      </Link>
+    <main className="flex flex-1 flex-col">
+      <NotFoundView
+        title={t("NotFound.title")}
+        text={t("NotFound.text")}
+        links={[
+          { href: "/", label: t("NotFound.back"), primary: true },
+          { href: "/leaderboard", label: t("Nav.leaderboard") },
+        ]}
+      >
+        <Link href="/" aria-label={t("Nav.home")} className="relative">
+          <Logo alt={t("Metadata.title")} className="w-24" />
+        </Link>
+      </NotFoundView>
     </main>
   );
 }
