@@ -34,7 +34,7 @@ In parallel: `POST /v1/game/heartbeat` every ~30 s, and `GET /v1/game/config` at
 - **Ids**: the game generates a **UUID v4** for every session, level run and event (`System.Guid.NewGuid().ToString()`). Sending the same id twice is a no-op, so any request can be retried safely.
 - **Dates**: ISO 8601 with a timezone, e.g. `2026-12-10T14:03:00.000Z` (`DateTime.UtcNow.ToString("o")`).
 - **Event time** (`tMs`): milliseconds since the start of the level run, integer ≥ 0.
-- **Positions**: Unity world coordinates (`x`, `y`, `z`, floats).
+- **Positions**: Unity world coordinates (`x`, `y`, `z`, floats, 1 unit = 1 m), the player's position. The admin heatmaps add up every game of a level on one top-down map (`x` to the right, `z` up, `y` ignored): keep each level's world origin and scale fixed across game versions, or old and new games no longer line up.
 - **Score**: integers ≥ 0, computed by the game. The API trusts them and never recomputes them.
 - **Player tag**: exactly 3 uppercase letters `A–Z`, entered on the end screen. `null` if the player leaves without entering one.
 - **Batch limits**: max **500** events and **2000** position samples per request. Split bigger batches.
@@ -98,7 +98,7 @@ Response `200`: `{ "id": "3f2b8c1e-…", "created": true }` (`created: false` wh
 
 Response `200`: `{ "received": 7, "inserted": 7 }` (`inserted` excludes ids already stored).
 
-Every event has `id`, `tMs`, `type` and an optional `position` (player position at that moment).
+Every event has `id`, `tMs`, `type` and an optional `position` (player position at that moment). Send it on `enemy_killed` and `player_died` whenever possible: the kill and death heatmaps only count events that have one.
 
 | `type` | Extra fields |
 |---|---|
@@ -116,7 +116,7 @@ Every event has `id`, `tMs`, `type` and an optional `position` (player position 
 { "samples": [ { "tMs": 0, "x": 0, "y": 0, "z": 0 }, { "tMs": 1000, "x": 1.2, "y": 0, "z": 0.4 } ] }
 ```
 
-About one sample per second. A sample is identified by `(levelRunId, tMs)`: resending it is a no-op.
+About one sample per second, during the whole level run (they feed the presence heatmap and the path on the game detail page). A sample is identified by `(levelRunId, tMs)`: resending it is a no-op.
 
 ### Heartbeat: `POST /v1/game/heartbeat`
 

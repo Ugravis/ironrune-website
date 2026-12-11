@@ -6,6 +6,7 @@ import { accountRoutes } from "./accounts.js";
 import { auditRoutes } from "./audit.js";
 import { configRoutes } from "./config.js";
 import { gameRoutes } from "./games.js";
+import { heatmapRoutes } from "./heatmap.js";
 import { moderationRoutes } from "./moderation.js";
 import { statsRoutes } from "./stats.js";
 import { trafficRoutes } from "./traffic.js";
@@ -40,5 +41,6 @@ export const adminRoutes: FastifyPluginAsyncZod<AdminRoutesOptions> = async (app
   await app.register(configRoutes);
   await app.register(moderationRoutes);
   await app.register(gameRoutes, { timezone: opts.timezone });
+  await app.register(heatmapRoutes, { timezone: opts.timezone });
   await app.register(auditRoutes);
 };

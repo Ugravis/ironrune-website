@@ -174,6 +174,7 @@
       "overview": "Vue d'ensemble",
       "traffic": "Fréquentation",
       "games": "Parties",
+      "heatmaps": "Heatmaps",
       "moderation": "Modération",
       "switches": "Interrupteurs",
       "balancing": "Équilibrage",
@@ -715,6 +716,36 @@
           "export": "Export CSV des parties"
         }
       }
+    },
+    "heatmaps": {
+      "title": "Heatmaps",
+      "description": "Où les joueurs passent, tuent et meurent, toutes parties confondues, niveau par niveau.",
+      "level": "Niveau",
+      "layer": "Couche",
+      "layers": {
+        "presence": "Présence",
+        "kills": "Ennemis tués",
+        "deaths": "Morts"
+      },
+      "runs": "Passages analysés",
+      "runsCaption": "Runs de {level} sur la période",
+      "points": "Points",
+      "pointsCaption": {
+        "presence": "Positions relevées (~1 par seconde)",
+        "kills": "Ennemis tués avec une position",
+        "deaths": "Morts avec une position"
+      },
+      "hottest": "Zone la plus chaude",
+      "hottestCaption": "Points dans une case de {size} m",
+      "mapTitle": "{layer} · {level}",
+      "empty": "Pas encore de données pour ce niveau sur la période.",
+      "legend": "Points par case",
+      "orientation": "Vue de dessus : x vers la droite, z vers le haut.",
+      "cellTitle": "{count, plural, one {# point} other {# points}}",
+      "hotspots": "Cases les plus denses",
+      "xRange": "x (m)",
+      "zRange": "z (m)",
+      "count": "Points"
     }
   }
 }
