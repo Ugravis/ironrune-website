@@ -22,6 +22,11 @@ const app = await buildApp({
   docs: env.ENABLE_API_DOCS,
   timezone: env.APP_TIMEZONE,
   adminAuth,
+  analytics: {
+    salt: env.BETTER_AUTH_SECRET,
+    siteHosts: adminAuth.trustedOrigins.map((origin) => new URL(origin).hostname.replace(/^www\./, "")),
+  },
+  trustProxy: env.TRUST_PROXY,
 });
 
 if (env.ADMIN_EMAIL && env.ADMIN_PASSWORD) {

@@ -20,6 +20,8 @@ const envSchema = z.object({
   BETTER_AUTH_SECRET: z.string().min(32).optional(),
   /** Public URL of the website: the browser reaches Better Auth through its `/api/auth` proxy. */
   BETTER_AUTH_URL: z.url().default("http://localhost:3000"),
+  /** Behind a reverse proxy (staging, prod): trust `X-Forwarded-For` for client IPs. */
+  TRUST_PROXY: z.stringbool().default(false),
   /** First admin, created at startup when missing. */
   ADMIN_EMAIL: z.email().optional(),
   ADMIN_PASSWORD: z.string().min(12).optional(),

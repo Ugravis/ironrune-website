@@ -85,6 +85,8 @@ First admin: set `ADMIN_EMAIL` and `ADMIN_PASSWORD` in a git-ignored root `.env`
 
 Other admins: Admin → Team → "Invite an admin" creates a single-use link (7 days) to send by hand. No public sign-up, no email.
 
+Traffic: the public site sends one beacon per page (`POST /v1/analytics/pageview`, no cookie). Bots and headless browsers are ignored. Behind a reverse proxy set `TRUST_PROXY=true` so visitor IPs are right.
+
 Production also needs `BETTER_AUTH_SECRET` (`openssl rand -base64 32`) and `SITE_URL` (public https URL) in the root `.env`.
 
 ## Deps

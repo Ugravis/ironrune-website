@@ -1,3 +1,4 @@
+import { cn } from "@ironrune/ui/lib/utils";
 import { Separator } from "@ironrune/ui/components/separator";
 import { SidebarTrigger } from "@ironrune/ui/components/sidebar";
 import { getTranslations } from "next-intl/server";
@@ -36,9 +37,19 @@ export async function AdminPage({ title, description, actions, children }: Admin
 }
 
 /** Titled block inside an admin page, like "Community" in the KPI screenshots. */
-export function AdminSection({ title, action, children }: { title: ReactNode; action?: ReactNode; children: ReactNode }) {
+export function AdminSection({
+  title,
+  action,
+  className,
+  children,
+}: {
+  title: ReactNode;
+  action?: ReactNode;
+  className?: string;
+  children: ReactNode;
+}) {
   return (
-    <section className="flex flex-col gap-4">
+    <section className={cn("flex flex-col gap-4", className)}>
       <div className="flex items-center justify-between gap-4">
         <h3 className="text-base font-medium text-muted-foreground">{title}</h3>
         {action}

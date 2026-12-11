@@ -251,6 +251,41 @@
     },
     "delta": {
       "vsPrevious": "vs previous period"
+    },
+    "period": {
+      "label": "Period",
+      "days": "{days} d",
+      "last": "Last {days} days"
+    },
+    "traffic": {
+      "title": "Traffic",
+      "description": "Public site visits: no cookie, no third-party tool.",
+      "views": "Page views",
+      "visits": "Visits",
+      "viewsPerVisit": "Pages per visit",
+      "topPage": "Top page",
+      "viewsCaption": "{count, plural, =0 {No views in the previous period} other {Against # in the previous period}}",
+      "visitsCaption": "Unique visitors per day, added up",
+      "perVisitCaption": "{views} views for {visits} visits",
+      "topPageCaption": "{count, plural, =0 {No views} one {# view} other {# views}}",
+      "none": "—",
+      "chartTitle": "Views and visits per day",
+      "pages": "Top pages",
+      "path": "Page",
+      "referrers": "Referrers",
+      "noReferrers": "No referrer in this period.",
+      "devices": "Devices",
+      "locales": "Languages",
+      "noData": "No visits in this period.",
+      "deviceNames": {
+        "mobile": "Mobile",
+        "tablet": "Tablet",
+        "desktop": "Desktop"
+      },
+      "localeNames": {
+        "fr": "French",
+        "en": "English"
+      }
     }
   }
 }
