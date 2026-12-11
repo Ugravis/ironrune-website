@@ -17,8 +17,16 @@
     "en": "English"
   },
   "Footer": {
-    "project": "Student project SAÉ 5.10 · MMI",
-    "sparkly": "Sparkly"
+    "tagline": "Magnetic adventure game for arcade cabinets. Face the three Pillars of corrosion.",
+    "pages": "Pages",
+    "play": "Play",
+    "project": "The project",
+    "sparkly": "Sparkly page",
+    "github": "GitHub",
+    "mmi": "BUT MMI · IUT de Troyes",
+    "team": "Developed by",
+    "arcade": "Game built for the custom arcade cabinet of IUT de Troyes, MMI department",
+    "version": "Website v{version}"
   },
   "Common": {
     "unavailable": "Data unavailable right now.",
