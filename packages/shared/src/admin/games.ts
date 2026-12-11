@@ -18,6 +18,13 @@ export const adminGamesQuerySchema = z.object({
 });
 export type AdminGamesQuery = z.infer<typeof adminGamesQuerySchema>;
 
+/** `GET /v1/admin/games/export`: same filters as the list, every page, as CSV. */
+export const adminGamesExportQuerySchema = adminGamesQuerySchema.omit({ page: true });
+export type AdminGamesExportQuery = z.infer<typeof adminGamesExportQuerySchema>;
+
+/** Rows in one export, newest first. */
+export const MAX_EXPORT_ROWS = 100_000;
+
 export const adminGameSchema = z.object({
   id: clientIdSchema,
   cabinet: z.string(),

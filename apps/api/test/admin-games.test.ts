@@ -57,6 +57,24 @@ describe("admin games API", () => {
     expect((await get("/games?tag=ze")).json().items.map((g: { id: string }) => g.id)).toEqual([ids.done]);
   });
 
+  it("exports the filtered games as CSV, and logs the export", async () => {
+    const res = await get("/games/export?outcome=game_over");
+    expect(res.statusCode).toBe(200);
+    expect(res.headers["content-type"]).toContain("text/csv");
+    expect(res.headers["content-disposition"]).toMatch(/^attachment; filename="ironrune-games-\d{4}-\d{2}-\d{2}\.csv"$/);
+    const lines = res.body.replace(/^\uFEFF/, "").trimEnd().split("\r\n");
+    expect(lines[0]).toBe("id,started_at,ended_at,duration_s,cabinet,player_tag,tag_hidden,outcome,final_score,game_version,levels");
+    expect(lines).toHaveLength(2);
+    expect(lines[1]).toContain(`${ids.done},`);
+    expect(lines[1]).toContain(",600,borne-test,ZED,false,game_over,4200,0.2.0,mine|forge");
+
+    const all = (await get("/games/export")).body.trimEnd().split("\r\n");
+    expect(all).toHaveLength(3);
+
+    const audit = (await get("/audit?group=games")).json();
+    expect(audit.items[0]).toMatchObject({ action: "games.export", details: { outcome: "all" } });
+  });
+
   it("returns one game with runs, events, thinned path and review", async () => {
     const res = await get(`/games/${ids.done}`);
     expect(res.statusCode).toBe(200);

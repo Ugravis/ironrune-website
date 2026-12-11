@@ -6,7 +6,7 @@ declare module "fastify" {
   interface FastifyContextConfig {
     /** Admin route whose successful calls are written to the audit log. */
     audit?: AuditAction;
-    /** Store the request body as details (default true; off for secrets). */
+    /** Store the body (query string for a GET) as details (default true; off for secrets). */
     auditBody?: boolean;
   }
   interface FastifyRequest {
@@ -37,8 +37,9 @@ export function registerAuditHook(app: FastifyInstance) {
   app.addHook("onSend", async (req, reply, payload) => {
     const { audit, auditBody = true } = req.routeOptions.config;
     if (!audit || !req.admin || reply.statusCode >= 400) return payload;
-    const body = req.body;
-    const details = auditBody && body && typeof body === "object" ? (body as Record<string, unknown>) : null;
+    // Reads (exports) keep their filters, writes their body.
+    const input = req.method === "GET" ? req.query : req.body;
+    const details = auditBody && input && typeof input === "object" ? (input as Record<string, unknown>) : null;
     await recordAudit(app.database.db, { admin: req.admin, action: audit, target: targetOf(req), details }).catch(
       (err: unknown) => req.log.error({ err, action: audit }, "audit log write failed"),
     );

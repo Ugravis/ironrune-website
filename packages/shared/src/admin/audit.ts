@@ -17,12 +17,13 @@ export const AUDIT_ACTIONS = [
   "tag.visibility",
   "tag.ban",
   "tag.unban",
+  "games.export",
 ] as const;
 export const auditActionSchema = z.enum(AUDIT_ACTIONS);
 export type AuditAction = z.infer<typeof auditActionSchema>;
 
 /** Filter groups of the audit page: the action prefix (`config`, `tag`…). */
-export const AUDIT_GROUPS = ["auth", "admin", "invitation", "config", "review", "tag"] as const;
+export const AUDIT_GROUPS = ["auth", "admin", "invitation", "config", "review", "tag", "games"] as const;
 export type AuditGroup = (typeof AUDIT_GROUPS)[number];
 
 export const AUDIT_PAGE_SIZE = 50;

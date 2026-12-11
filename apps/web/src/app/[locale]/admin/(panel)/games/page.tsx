@@ -6,7 +6,7 @@ import { Input } from "@ironrune/ui/components/input";
 import { KpiCard, KpiCardSkeleton, KpiGrid } from "@ironrune/ui/components/kpi-card";
 import { Skeleton } from "@ironrune/ui/components/skeleton";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@ironrune/ui/components/table";
-import { CalendarDaysIcon, ClockIcon, RadioIcon, SearchIcon, StarIcon } from "lucide-react";
+import { CalendarDaysIcon, ClockIcon, DownloadIcon, RadioIcon, SearchIcon, StarIcon } from "lucide-react";
 import type { Metadata } from "next";
 import { getFormatter, getTranslations } from "next-intl/server";
 import { Suspense } from "react";
@@ -41,6 +41,8 @@ async function Games({ searchParams }: { searchParams: SearchParams }) {
     adminGet(`/games?${search}`, adminGamesResponseSchema),
   ]);
   const { summary } = data;
+  const exportSearch = new URLSearchParams({ outcome: query.outcome });
+  if (query.tag) exportSearch.set("tag", query.tag);
 
   return (
     <>
@@ -90,21 +92,30 @@ async function Games({ searchParams }: { searchParams: SearchParams }) {
             active: outcome === query.outcome,
           }))}
         />
-        <form action="" className="flex items-center gap-2">
-          <input type="hidden" name="outcome" value={query.outcome} />
-          <Input
-            name="tag"
-            defaultValue={query.tag}
-            placeholder="ABC"
-            aria-label={t("Admin.games.searchTag")}
-            maxLength={3}
-            className="w-24 font-mono"
-          />
-          <Button type="submit" variant="outline" size="sm">
-            <SearchIcon />
-            {t("Admin.games.search")}
+        <div className="flex flex-wrap items-center gap-2">
+          <form action="" className="flex items-center gap-2">
+            <input type="hidden" name="outcome" value={query.outcome} />
+            <Input
+              name="tag"
+              defaultValue={query.tag}
+              placeholder="ABC"
+              aria-label={t("Admin.games.searchTag")}
+              maxLength={3}
+              className="w-24 font-mono"
+            />
+            <Button type="submit" variant="outline" size="sm">
+              <SearchIcon />
+              {t("Admin.games.search")}
+            </Button>
+          </form>
+          <Button asChild variant="outline" size="sm">
+            {/* Plain link: a route handler answers with the file, not a page. */}
+            <a href={`/api/admin/games/export?${exportSearch}`} download>
+              <DownloadIcon />
+              {t("Admin.games.export")}
+            </a>
           </Button>
-        </form>
+        </div>
       </div>
 
       <Card className="py-0">
