@@ -2,6 +2,7 @@ import { errorResponseSchema } from "@ironrune/shared";
 import type { FastifyPluginAsyncZod } from "fastify-type-provider-zod";
 import { requireAdmin } from "../../plugins/admin-auth.js";
 import { accountRoutes } from "./accounts.js";
+import { statsRoutes } from "./stats.js";
 import { trafficRoutes } from "./traffic.js";
 
 export interface AdminRoutesOptions {
@@ -29,4 +30,5 @@ export const adminRoutes: FastifyPluginAsyncZod<AdminRoutesOptions> = async (app
 
   await app.register(accountRoutes);
   await app.register(trafficRoutes, { timezone: opts.timezone });
+  await app.register(statsRoutes, { timezone: opts.timezone });
 };
