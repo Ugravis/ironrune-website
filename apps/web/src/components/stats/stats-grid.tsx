@@ -1,62 +1,70 @@
 import type { StatsOverview } from "@ironrune/shared";
-import { Card, CardContent, CardHeader, CardDescription } from "@ironrune/ui/components/card";
 import { Skeleton } from "@ironrune/ui/components/skeleton";
 import { getFormatter, getTranslations } from "next-intl/server";
 import type { ReactNode } from "react";
+import { EnemyViewer } from "@/components/three/enemy-viewer";
+import { BESTIARY } from "@/lib/bestiary";
+import { DUNGEONS } from "@/lib/levels";
 
-function StatCard({ label, value, hint }: { label: ReactNode; value: ReactNode; hint?: ReactNode }) {
+const KICKER = "font-display text-sm tracking-[0.3em] uppercase";
+
+function Record({ kicker, children, className = "", kickerClass = "text-primary" }: { kicker: ReactNode; children: ReactNode; className?: string; kickerClass?: string }) {
   return (
-    <Card className="gap-2">
-      <CardHeader>
-        <CardDescription>{label}</CardDescription>
-      </CardHeader>
-      <CardContent>
-        <p className="text-2xl font-semibold tabular-nums">{value}</p>
-        {hint && <p className="text-sm text-muted-foreground">{hint}</p>}
-      </CardContent>
-    </Card>
-  );
-}
-
-/** `full` adds the deadliest foe / level cards. */
-export async function StatsGrid({ stats, full = false }: { stats: StatsOverview; full?: boolean }) {
-  const [t, format] = await Promise.all([getTranslations(), getFormatter()]);
-  const hours = stats.playTimeMs / 3_600_000;
-
-  return (
-    <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
-      <StatCard label={t("Stats.gamesPlayed")} value={format.number(stats.gamesPlayed)} />
-      <StatCard
-        label={t("Stats.playTime")}
-        value={format.number(hours, { style: "unit", unit: "hour", unitDisplay: "short", maximumFractionDigits: 1 })}
-      />
-      <StatCard label={t("Stats.enemiesKilled")} value={format.number(stats.enemiesKilled)} />
-      <StatCard label={t("Stats.bossesDefeated")} value={format.number(stats.bossesDefeated)} />
-      {full && (
-        <>
-          <StatCard label={t("Stats.bestScore")} value={stats.bestScore === null ? "—" : format.number(stats.bestScore)} />
-          <StatCard
-            label={t("Stats.deadliestFoe")}
-            value={stats.deadliestFoe ? t(`Foes.${stats.deadliestFoe.source}`) : "—"}
-            hint={stats.deadliestFoe ? t("Stats.deaths", { count: stats.deadliestFoe.deaths }) : t("Stats.none")}
-          />
-          <StatCard
-            label={t("Stats.deadliestLevel")}
-            value={stats.deadliestLevel ? t(`Levels.${stats.deadliestLevel.level}`) : "—"}
-            hint={stats.deadliestLevel ? t("Stats.deaths", { count: stats.deadliestLevel.deaths }) : t("Stats.none")}
-          />
-        </>
-      )}
+    <div className={`flex flex-col gap-3 p-6 ${className}`}>
+      <p className={`${KICKER} ${kickerClass}`}>{kicker}</p>
+      {children}
     </div>
   );
 }
 
-export function StatsGridSkeleton({ cards = 4 }: { cards?: number }) {
+/** Best score, deadliest foe (with its model when it has one) and deadliest level. */
+export async function StatsRecords({ stats }: { stats: StatsOverview }) {
+  const [t, format] = await Promise.all([getTranslations(), getFormatter()]);
+  const foe = stats.deadliestFoe;
+  const foeModel = foe && BESTIARY.find((entry) => entry.slug === foe.source);
+  const level = stats.deadliestLevel;
+  const levelIndex = level ? DUNGEONS.indexOf(level.level as (typeof DUNGEONS)[number]) : -1;
+
   return (
-    <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
-      {Array.from({ length: cards }, (_, i) => (
-        <Skeleton key={i} className="h-28" />
-      ))}
+    <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-[5fr_4fr]">
+      <Record kicker={t("Stats.bestScore")} className="justify-between bg-primary text-primary-foreground" kickerClass="text-primary-foreground/80">
+        <p className="font-display text-7xl leading-none font-bold tabular-nums sm:text-8xl">
+          {stats.bestScore === null ? "—" : format.number(stats.bestScore)}
+        </p>
+        <p className="text-primary-foreground/80">{t("Stats.bestScoreHint")}</p>
+      </Record>
+
+      <div className="grid overflow-hidden bg-ink text-ink-foreground sm:grid-cols-2 md:row-span-2 md:grid-cols-1 [clip-path:polygon(0_0,100%_0,100%_94%,88%_100%,0_100%)]">
+        <Record kicker={t("Stats.deadliestFoe")}>
+          <p className="font-display text-5xl leading-none font-bold uppercase">{foe ? t(`Foes.${foe.source}`) : "—"}</p>
+          <p className="text-ink-foreground/60">{foe ? t("Stats.deaths", { count: foe.deaths }) : t("Stats.none")}</p>
+        </Record>
+        {foeModel ? (
+          <EnemyViewer url={foeModel.model} animation={foeModel.idle} className="aspect-square w-full md:aspect-[4/3]" />
+        ) : (
+          <div aria-hidden className="grid aspect-[4/3] place-items-center font-display text-9xl font-bold text-ink-foreground/10">?</div>
+        )}
+      </div>
+
+      <Record kicker={t("Stats.deadliestLevel")} className="border-l-8 border-primary bg-panel">
+        {level && levelIndex >= 0 && (
+          <p className={`${KICKER} text-muted-foreground`}>
+            {levelIndex % 2 ? "S" : "N"} · 0{levelIndex + 1}
+          </p>
+        )}
+        <p className="font-display text-5xl leading-none font-bold uppercase">{level ? t(`Levels.${level.level}`) : "—"}</p>
+        <p className="text-muted-foreground">{level ? t("Stats.deaths", { count: level.deaths }) : t("Stats.none")}</p>
+      </Record>
+    </div>
+  );
+}
+
+export function StatsRecordsSkeleton() {
+  return (
+    <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-[5fr_4fr]">
+      <Skeleton className="h-52" />
+      <Skeleton className="h-52 md:row-span-2 md:h-auto" />
+      <Skeleton className="h-44" />
     </div>
   );
 }

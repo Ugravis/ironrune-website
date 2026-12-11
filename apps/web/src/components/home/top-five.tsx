@@ -13,7 +13,7 @@ export async function TopFive() {
   return (
     <ol className="flex flex-col gap-2">
       {board.entries.map((e, i) => (
-        <li key={e.sessionId} className="flex items-center gap-4 bg-card p-3 shadow-sm sm:[margin-left:var(--step)]" style={{ "--step": `${i * 1.25}rem` } as React.CSSProperties}>
+        <li key={e.sessionId} className="flex items-center gap-4 bg-panel p-3 sm:[margin-left:var(--step)]" style={{ "--step": `${i * 1.25}rem` } as React.CSSProperties}>
           <span className="w-10 font-display text-4xl font-bold text-primary">{e.rank}</span>
           <Link href={`/sessions/${e.sessionId}`} className="flex-1 font-display text-3xl tracking-[0.3em] hover:text-primary">
             {e.playerTag}

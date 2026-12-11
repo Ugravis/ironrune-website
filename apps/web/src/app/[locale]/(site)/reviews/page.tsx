@@ -1,4 +1,3 @@
-import { Card, CardContent, CardHeader, CardTitle } from "@ironrune/ui/components/card";
 import { Skeleton } from "@ironrune/ui/components/skeleton";
 import { Stars } from "@ironrune/ui/components/stars";
 import type { Metadata } from "next";
@@ -20,18 +19,23 @@ async function Reviews() {
   if (!reviews) return <Unavailable>{t("Common.unavailable")}</Unavailable>;
 
   return (
-    <>
+    <div className="flex flex-col gap-8">
       {reviews.averageRating !== null && (
-        <p className="flex items-center gap-3 text-lg">
-          <Stars value={reviews.averageRating} label={t("Reviews.ratingValue", { value: reviews.averageRating })} />
-          {t("Reviews.summary", {
-            average: format.number(reviews.averageRating, { maximumFractionDigits: 1 }),
-            total: reviews.total,
-          })}
-        </p>
+        <div className="flex flex-wrap items-end gap-x-6 gap-y-2 bg-ink p-6 text-ink-foreground [clip-path:polygon(0_0,100%_0,97%_100%,0_100%)]">
+          <p className="font-display text-7xl leading-none font-bold tabular-nums sm:text-8xl">
+            {format.number(reviews.averageRating, { maximumFractionDigits: 1 })}
+            <span className="text-3xl text-ink-foreground/50"> / 5</span>
+          </p>
+          <div className="flex flex-col gap-2 pb-2">
+            <Stars value={reviews.averageRating} label={t("Reviews.ratingValue", { value: reviews.averageRating })} className="[&>span]:size-6" />
+            <p className="font-display text-sm tracking-[0.3em] text-ink-foreground/60 uppercase">
+              {t("Reviews.count", { total: reviews.total })}
+            </p>
+          </div>
+        </div>
       )}
       <ReviewList reviews={reviews.items} />
-    </>
+    </div>
   );
 }
 
@@ -39,30 +43,29 @@ export default async function ReviewsPage() {
   const t = await getTranslations("Reviews");
 
   return (
-    <main className="mx-auto flex w-full max-w-5xl flex-col gap-8 px-4 py-12">
+    <main className="mx-auto flex w-full max-w-6xl flex-col gap-12 px-4 py-12">
       <PageHeader title={t("title")} description={t("description")} />
-      <Card className="max-w-xl">
-        <CardHeader>
-          <CardTitle>{t("formTitle")}</CardTitle>
-        </CardHeader>
-        <CardContent>
+      <div className="grid items-start gap-8 lg:grid-cols-[2fr_1fr]">
+        <Suspense
+          fallback={
+            <div className="flex flex-col gap-8">
+              <Skeleton className="h-36" />
+              <ReviewListSkeleton />
+            </div>
+          }
+        >
+          <Reviews />
+        </Suspense>
+        {/* Form first on mobile, beside the list on large screens. */}
+        <section className="order-first flex flex-col gap-4 border-t-4 border-primary bg-panel p-6 lg:sticky lg:top-24 lg:order-none">
+          <h2 className="font-display text-3xl font-bold uppercase">{t("formTitle")}</h2>
           <Suspense fallback={<Skeleton className="h-64" />}>
             <ReviewFormGate>
               <ReviewForm />
             </ReviewFormGate>
           </Suspense>
-        </CardContent>
-      </Card>
-      <Suspense
-        fallback={
-          <>
-            <Skeleton className="h-7 w-56" />
-            <ReviewListSkeleton />
-          </>
-        }
-      >
-        <Reviews />
-      </Suspense>
+        </section>
+      </div>
     </main>
   );
 }

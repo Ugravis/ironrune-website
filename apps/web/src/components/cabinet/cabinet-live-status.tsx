@@ -60,7 +60,7 @@ export function CabinetLiveStatus({ initial }: { initial: CabinetStatusResponse 
         {t(state)}
       </p>
       {lastSeenAt && (
-        <p className="text-sm text-muted-foreground">
+        <p className="text-sm opacity-60">
           {t("lastSeen", { time: format.dateTime(new Date(lastSeenAt), { dateStyle: "short", timeStyle: "short" }) })}
         </p>
       )}

@@ -29,11 +29,14 @@ import {
   KeyRoundIcon,
   LanguagesIcon,
   LogOutIcon,
+  MoonIcon,
   ShieldIcon,
+  SunIcon,
 } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { Link, usePathname, useRouter } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
+import { toggleTheme } from "@/lib/theme";
 import { ADMIN_NAV } from "./nav";
 
 function isActive(pathname: string, href: string) {
@@ -84,6 +87,17 @@ function AccountMenu({ admin }: { admin: Pick<Admin, "name" | "email"> }) {
           </DropdownMenuItem>
         ))}
         <DropdownMenuSeparator />
+        {/* preventDefault keeps the menu open to see the switch. */}
+        <DropdownMenuItem
+          onSelect={(event) => {
+            event.preventDefault();
+            toggleTheme();
+          }}
+        >
+          <MoonIcon className="dark:hidden" />
+          <SunIcon className="hidden dark:block" />
+          {t("Nav.theme")}
+        </DropdownMenuItem>
         <DropdownMenuItem asChild>
           <Link href="/">
             <ExternalLinkIcon />

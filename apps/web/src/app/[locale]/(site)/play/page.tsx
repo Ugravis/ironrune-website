@@ -15,7 +15,7 @@ export default async function PlayPage() {
     <main className="mx-auto flex w-full max-w-5xl flex-col gap-8 px-4 py-12">
       <PageHeader title={t("title")} description={t("description")} />
       {/* TODO: embed the Unity WebGL build here. */}
-      <div className="flex aspect-video w-full flex-col items-center justify-center gap-6 bg-foreground p-6 text-background">
+      <div className="flex aspect-video w-full flex-col items-center justify-center gap-6 bg-ink p-6 text-ink-foreground">
         <Logo3D alt="" className="w-full max-w-sm" />
         <p className="font-display text-xl tracking-[0.3em] uppercase">{t("comingSoon")}</p>
       </div>

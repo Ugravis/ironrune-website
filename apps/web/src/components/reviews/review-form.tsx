@@ -67,7 +67,7 @@ export function ReviewForm({ sessionId, playerTag }: ReviewFormProps) {
 
   if (status.type === "sent") {
     return (
-      <p role="status" className="rounded-lg border p-6 text-center">
+      <p role="status" className="border-l-4 border-primary bg-background p-6">
         {t("success")}
       </p>
     );
@@ -116,8 +116,8 @@ export function ReviewForm({ sessionId, playerTag }: ReviewFormProps) {
           {t(`errors.${status.key}`)}
         </p>
       )}
-      <Button type="submit" disabled={status.type === "sending"} className="self-start">
-        {status.type === "sending" ? t("submitting") : t("submit")}
+      <Button type="submit" disabled={status.type === "sending"} size="lg" className="-skew-x-12 self-start px-8 font-display text-base tracking-[0.2em] uppercase">
+        <span className="inline-block skew-x-12">{status.type === "sending" ? t("submitting") : t("submit")}</span>
       </Button>
     </form>
   );

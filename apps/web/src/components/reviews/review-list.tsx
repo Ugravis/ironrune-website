@@ -1,5 +1,4 @@
 import type { Review } from "@ironrune/shared";
-import { Card, CardContent, CardHeader } from "@ironrune/ui/components/card";
 import { Skeleton } from "@ironrune/ui/components/skeleton";
 import { Stars } from "@ironrune/ui/components/stars";
 import { getFormatter, getTranslations } from "next-intl/server";
@@ -11,34 +10,30 @@ async function ReviewCard({ review }: { review: Review }) {
   const { author } = review;
 
   return (
-    <Card className="gap-3">
-      <CardHeader className="flex flex-row flex-wrap items-center justify-between gap-2">
+    <article className="flex h-full flex-col gap-4 border-t-4 border-foreground bg-panel p-6">
+      <header className="flex flex-wrap items-center justify-between gap-2">
         {author.type === "player" ? (
-          <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
-            <span className="font-mono font-medium tracking-widest">{author.playerTag}</span>
+          <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+            <span className="font-display text-2xl font-bold tracking-[0.3em]">{author.playerTag}</span>
             {author.rank !== null && (
-              <span className="text-xs text-muted-foreground">{t("rank", { rank: author.rank })}</span>
+              <span className="font-display text-xs tracking-[0.2em] text-primary uppercase">{t("rank", { rank: author.rank })}</span>
             )}
           </div>
         ) : (
-          <span className="font-medium">{author.name}</span>
+          <span className="font-display text-2xl font-bold">{author.name}</span>
         )}
         <Stars value={review.rating} label={t("ratingValue", { value: review.rating })} />
-      </CardHeader>
-      <CardContent className="flex flex-col gap-2">
-        <p className="whitespace-pre-line break-words">{review.body}</p>
-        <div className="flex flex-wrap items-center justify-between gap-2 text-sm text-muted-foreground">
-          <time dateTime={review.createdAt}>
-            {format.dateTime(new Date(review.createdAt), { dateStyle: "medium" })}
-          </time>
-          {author.type === "player" && (
-            <Link href={`/sessions/${author.sessionId}`} className="hover:text-foreground hover:underline">
-              {t("seeGame")} →
-            </Link>
-          )}
-        </div>
-      </CardContent>
-    </Card>
+      </header>
+      <p className="flex-1 text-lg break-words whitespace-pre-line">{review.body}</p>
+      <footer className="flex flex-wrap items-center justify-between gap-2 font-display text-xs tracking-[0.2em] text-muted-foreground uppercase">
+        <time dateTime={review.createdAt}>{format.dateTime(new Date(review.createdAt), { dateStyle: "medium" })}</time>
+        {author.type === "player" && (
+          <Link href={`/sessions/${author.sessionId}`} className="text-primary hover:underline">
+            {t("seeGame")} →
+          </Link>
+        )}
+      </footer>
+    </article>
   );
 }
 
@@ -61,7 +56,7 @@ export function ReviewListSkeleton({ count = 4 }: { count?: number }) {
   return (
     <div className="grid gap-4 md:grid-cols-2">
       {Array.from({ length: count }, (_, i) => (
-        <Skeleton key={i} className="h-36" />
+        <Skeleton key={i} className="h-44" />
       ))}
     </div>
   );

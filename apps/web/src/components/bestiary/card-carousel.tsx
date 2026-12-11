@@ -28,7 +28,7 @@ export function CardCarousel({ children, labels }: { children: ReactNode; labels
             type="button"
             onClick={() => scroll(direction)}
             aria-label={direction < 0 ? labels.previous : labels.next}
-            className="-skew-x-12 border-2 border-foreground p-2 transition-colors hover:bg-foreground hover:text-background"
+            className="-skew-x-12 border-2 border-foreground p-2 hover:bg-foreground hover:text-background"
           >
             {direction < 0 ? <ChevronLeftIcon className="size-5 skew-x-12" /> : <ChevronRightIcon className="size-5 skew-x-12" />}
           </button>
