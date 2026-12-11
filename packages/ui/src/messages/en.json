@@ -178,6 +178,7 @@
       "switches": "Switches",
       "balancing": "Balancing",
       "team": "Team",
+      "audit": "Audit log",
       "account": "My account",
       "groupAnalytics": "Analytics",
       "groupGame": "Game",
@@ -661,6 +662,53 @@
         "mismatch": "The two passwords do not match.",
         "same": "The new password must differ from the current one.",
         "generic": "Could not update the password right now."
+      }
+    },
+    "audit": {
+      "title": "Audit log",
+      "description": "Who did what in the admin, newest first.",
+      "filter": "Filter by category",
+      "date": "Date",
+      "admin": "Admin",
+      "action": "Action",
+      "target": "Target",
+      "details": "Details",
+      "empty": "No action recorded.",
+      "groups": {
+        "all": "All",
+        "auth": "Sign-in",
+        "admin": "Accounts",
+        "invitation": "Invitations",
+        "config": "Game",
+        "review": "Reviews",
+        "tag": "Tags"
+      },
+      "actions": {
+        "auth": {
+          "sign_in": "Signed in",
+          "password_change": "Password changed"
+        },
+        "admin": {
+          "invite": "Invite link created",
+          "join": "Account created (invite)",
+          "remove": "Admin removed"
+        },
+        "invitation": {
+          "revoke": "Invite link revoked"
+        },
+        "config": {
+          "update": "Setting changed",
+          "reset": "Setting reset"
+        },
+        "review": {
+          "moderate": "Review moderated",
+          "delete": "Review deleted"
+        },
+        "tag": {
+          "visibility": "Tag visibility",
+          "ban": "Tag banned",
+          "unban": "Ban lifted"
+        }
       }
     }
   }

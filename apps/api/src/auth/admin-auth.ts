@@ -4,6 +4,7 @@ import { drizzleAdapter } from "better-auth/adapters/drizzle";
 import { and, eq, ne } from "drizzle-orm";
 import type { Database } from "../db/client.js";
 import { accounts, sessions, users, verifications } from "../db/schema/index.js";
+import { recordAudit } from "../services/admin/audit.js";
 
 export interface AdminAuthOptions {
   secret: string;
@@ -37,6 +38,21 @@ export function createAdminAuth(db: Database, opts: AdminAuthOptions) {
       maxPasswordLength: PASSWORD_MAX_LENGTH,
     },
     session: { expiresIn: 7 * DAY, updateAge: DAY },
+    databaseHooks: {
+      session: {
+        create: {
+          // A session is only created by a sign-in: log it.
+          async after(session) {
+            const [user] = await db
+              .select({ id: users.id, name: users.name, email: users.email })
+              .from(users)
+              .where(eq(users.id, session.userId));
+            if (!user) return;
+            await recordAudit(db, { admin: user, action: "auth.sign_in", details: { ip: session.ipAddress ?? null } });
+          },
+        },
+      },
+    },
     rateLimit: {
       enabled: opts.rateLimit ?? true,
       storage: "memory",

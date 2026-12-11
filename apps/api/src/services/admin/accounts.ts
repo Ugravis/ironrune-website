@@ -14,7 +14,7 @@ export async function listAdmins(db: Database): Promise<AdminsResponse> {
   return { items: rows.map(toAdmin) };
 }
 
-export type RemoveAdminResult = { ok: true } | { ok: false; error: "not_found" | "self" | "last_admin" };
+export type RemoveAdminResult = { ok: true; email: string } | { ok: false; error: "not_found" | "self" | "last_admin" };
 
 /** Deletes an account and its sessions. Nobody can remove themselves or the last admin. */
 export async function removeAdmin(db: Database, id: string, currentAdminId: string): Promise<RemoveAdminResult> {
@@ -22,7 +22,7 @@ export async function removeAdmin(db: Database, id: string, currentAdminId: stri
   return db.transaction(async (tx) => {
     const [total] = await tx.select({ n: count() }).from(users);
     if ((total?.n ?? 0) <= 1) return { ok: false, error: "last_admin" } as const;
-    const deleted = await tx.delete(users).where(eq(users.id, id)).returning({ id: users.id });
-    return deleted.length > 0 ? ({ ok: true } as const) : ({ ok: false, error: "not_found" } as const);
+    const [deleted] = await tx.delete(users).where(eq(users.id, id)).returning({ email: users.email });
+    return deleted ? ({ ok: true, email: deleted.email } as const) : ({ ok: false, error: "not_found" } as const);
   });
 }

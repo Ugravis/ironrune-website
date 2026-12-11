@@ -36,6 +36,7 @@ export const accountRoutes: FastifyPluginAsyncZod = async (app) => {
   app.post(
     "/me/password",
     {
+      config: { audit: "auth.password_change", auditBody: false },
       schema: {
         summary: "Change the signed-in admin's password (signs out their other sessions)",
         body: passwordChangeSchema,
@@ -62,6 +63,7 @@ export const accountRoutes: FastifyPluginAsyncZod = async (app) => {
   app.delete(
     "/admins/:id",
     {
+      config: { audit: "admin.remove" },
       schema: {
         summary: "Remove an admin",
         params: adminIdParamsSchema,
@@ -71,6 +73,7 @@ export const accountRoutes: FastifyPluginAsyncZod = async (app) => {
     async (req, reply) => {
       const result = await removeAdmin(db(), req.params.id, req.admin!.id);
       if (!result.ok) return reply.code(ERRORS[result.error].statusCode).send(ERRORS[result.error]);
+      req.auditTarget = result.email;
       return reply.code(204).send(null);
     },
   );
@@ -84,6 +87,7 @@ export const accountRoutes: FastifyPluginAsyncZod = async (app) => {
   app.post(
     "/invitations",
     {
+      config: { audit: "admin.invite" },
       schema: {
         summary: "Create an invite link (the token is returned once)",
         body: invitationCreateSchema,
@@ -100,6 +104,7 @@ export const accountRoutes: FastifyPluginAsyncZod = async (app) => {
   app.delete(
     "/invitations/:id",
     {
+      config: { audit: "invitation.revoke" },
       schema: {
         summary: "Revoke a pending invite link",
         params: idParamsSchema,
