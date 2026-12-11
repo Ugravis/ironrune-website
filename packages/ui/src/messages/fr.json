@@ -209,7 +209,36 @@
     },
     "overview": {
       "title": "Vue d'ensemble",
-      "description": "Bienvenue, {name}."
+      "description": "Bienvenue, {name}. L'activité de la borne en un coup d'œil.",
+      "games": "Parties",
+      "players": "Joueurs",
+      "avgDuration": "Durée moyenne",
+      "completionRate": "Taux de victoire",
+      "gamesCaption": "{best, select, none {Aucun score sur la période} other {Meilleur score : {best}}}",
+      "playersCaption": "Tags distincts (estimation)",
+      "durationCaption": "{time} de jeu au total",
+      "completionCaption": "Parties terminées jusqu'au bout",
+      "chartTitle": "Parties par jour",
+      "chartCompleted": "Gagnées",
+      "chartOther": "Autres",
+      "levels": "Progression par niveau",
+      "level": "Niveau",
+      "runs": "Tentatives",
+      "cleared": "Réussies",
+      "died": "Morts",
+      "abandoned": "Abandons",
+      "clearTime": "Temps moyen",
+      "deaths": "Causes de mort",
+      "abilities": "Capacités utilisées",
+      "outcomes": "Issues des parties",
+      "inProgress": "En cours",
+      "cabinets": "Bornes",
+      "online": "En ligne",
+      "offline": "Hors ligne",
+      "playing": "En partie",
+      "lastSeen": "Vue {time}",
+      "neverSeen": "Jamais vue",
+      "noData": "Aucune donnée sur la période."
     },
     "team": {
       "title": "Équipe",
@@ -286,6 +315,13 @@
         "fr": "Français",
         "en": "Anglais"
       }
-    }
+    },
+    "abilities": {
+      "basic": "Attaque de base",
+      "magnetic_pull": "Attraction magnétique",
+      "magnetic_push": "Répulsion magnétique",
+      "ultimate": "Ultime"
+    },
+    "duration": "{minutes} min {seconds} s"
   }
 }

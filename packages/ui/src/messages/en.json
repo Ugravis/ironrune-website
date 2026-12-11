@@ -209,7 +209,36 @@
     },
     "overview": {
       "title": "Overview",
-      "description": "Welcome, {name}."
+      "description": "Welcome, {name}. The cabinet's activity at a glance.",
+      "games": "Games",
+      "players": "Players",
+      "avgDuration": "Average length",
+      "completionRate": "Win rate",
+      "gamesCaption": "{best, select, none {No score in this period} other {Best score: {best}}}",
+      "playersCaption": "Distinct tags (estimate)",
+      "durationCaption": "{time} played in total",
+      "completionCaption": "Games played to the end",
+      "chartTitle": "Games per day",
+      "chartCompleted": "Won",
+      "chartOther": "Other",
+      "levels": "Progress per level",
+      "level": "Level",
+      "runs": "Attempts",
+      "cleared": "Cleared",
+      "died": "Deaths",
+      "abandoned": "Quits",
+      "clearTime": "Avg. time",
+      "deaths": "Causes of death",
+      "abilities": "Abilities used",
+      "outcomes": "Game outcomes",
+      "inProgress": "In progress",
+      "cabinets": "Cabinets",
+      "online": "Online",
+      "offline": "Offline",
+      "playing": "Playing",
+      "lastSeen": "Seen {time}",
+      "neverSeen": "Never seen",
+      "noData": "No data in this period."
     },
     "team": {
       "title": "Team",
@@ -286,6 +315,13 @@
         "fr": "French",
         "en": "English"
       }
-    }
+    },
+    "abilities": {
+      "basic": "Basic attack",
+      "magnetic_pull": "Magnetic pull",
+      "magnetic_push": "Magnetic push",
+      "ultimate": "Ultimate"
+    },
+    "duration": "{minutes} min {seconds} s"
   }
 }
