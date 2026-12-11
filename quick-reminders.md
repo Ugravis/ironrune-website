@@ -62,6 +62,8 @@ The API applies pending migrations itself at startup (dev and prod). DB tests (`
 pnpm --filter api cabinet:create <name>                         # prints the key once
 docker compose exec api pnpm --filter api cabinet:create <name>  # same, inside the dev container
 docker compose -f docker-compose.prod.yml exec api node dist/scripts/create-cabinet.js <name>
+pnpm --filter api cabinet:list                                  # name, id, games, last seen
+pnpm --filter api cabinet:delete <name> --yes                   # deletes the cabinet AND all its games
 ```
 
 Game routes (`/v1/game/*`) need `Authorization: Bearer <key>`.
