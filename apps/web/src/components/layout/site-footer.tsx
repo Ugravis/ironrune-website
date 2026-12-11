@@ -1,20 +1,12 @@
 import { getTranslations } from "next-intl/server";
 import { Logo } from "@/components/brand/logo";
 import { Link } from "@/i18n/navigation";
+import { AUTHORS, GITHUB_URL, MMI_URL, NAV, SPARKLY_URL } from "@/lib/project";
 import pkg from "../../../package.json";
 
-const SPARKLY_URL = "https://sparkly.lbalocchi.fr/p/ironrune";
-const GITHUB_URL = "https://github.com/Ugravis/ironrune-website";
-const MMI_URL =
-  "https://www.univ-reims.fr/iut-troyes/formations/b.u.t./metiers-du-multimedia-et-de-l-internet/b.u.t.-mmi,27547,45068.html";
-const AUTHORS = [
-  { name: "Valentin Babic", url: "https://www.linkedin.com/in/valentin-babic/" },
-  { name: "Etan Laurent", url: "https://www.linkedin.com/in/etan-laurent-1992ab332/" },
-  { name: "Ulysse Pennetier", url: "https://www.linkedin.com/in/ulysse-pennetier/" },
-] as const;
-const PAGES = ["play", "bestiary", "leaderboard", "stats", "reviews"] as const;
+const PAGES = ["play", ...NAV] as const;
 
-const linkClass = "text-background/70 transition-colors hover:text-background";
+const linkClass = "text-ink-foreground/70 transition-colors hover:text-ink-foreground";
 const headingClass = "mb-4 font-display text-xs tracking-[0.25em] text-primary uppercase";
 
 function GithubIcon() {
@@ -33,11 +25,11 @@ export async function SiteFooter() {
   ]);
 
   return (
-    <footer className="mt-16 bg-foreground text-background [clip-path:polygon(0_2.5rem,100%_0,100%_100%,0_100%)]">
+    <footer className="mt-16 bg-ink text-ink-foreground [clip-path:polygon(0_2.5rem,100%_0,100%_100%,0_100%)]">
       <div className="mx-auto grid max-w-6xl gap-10 px-4 pt-20 pb-12 sm:grid-cols-2 lg:flex lg:gap-16">
         <div className="flex flex-col gap-4 sm:col-span-2 lg:mr-auto lg:max-w-xs">
           <Logo alt={tm("title")} className="w-28" />
-          <p className="text-sm text-background/60">{t("tagline")}</p>
+          <p className="text-sm text-ink-foreground/60">{t("tagline")}</p>
         </div>
 
         <nav aria-label={t("pages")}>
@@ -94,8 +86,8 @@ export async function SiteFooter() {
         </div>
       </div>
 
-      <div className="border-t border-background/10">
-        <div className="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-6 text-xs text-background/50 sm:flex-row sm:items-center sm:justify-between">
+      <div className="border-t border-ink-foreground/10">
+        <div className="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-6 text-xs text-ink-foreground/50 sm:flex-row sm:items-center sm:justify-between">
           <p>{t("arcade")}</p>
           <p>{t("version", { version: pkg.version })}</p>
         </div>

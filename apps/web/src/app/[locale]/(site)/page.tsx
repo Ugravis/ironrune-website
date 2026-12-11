@@ -8,6 +8,7 @@ import { LiveCabinet, LiveCabinetSkeleton } from "@/components/home/live-cabinet
 import { StatsBand, StatsBandFrame, StatsBandSkeleton } from "@/components/home/stats-band";
 import { TopFive, TopFiveSkeleton } from "@/components/home/top-five";
 import { SectionTitle } from "@/components/layout/page-header";
+import { MemberList } from "@/components/team/member-list";
 import { Link } from "@/i18n/navigation";
 
 async function SeeAll({ href }: { href: string }) {
@@ -20,7 +21,7 @@ async function SeeAll({ href }: { href: string }) {
 }
 
 export default async function HomePage() {
-  const t = await getTranslations("Home");
+  const [t, tt] = await Promise.all([getTranslations("Home"), getTranslations("Team")]);
 
   return (
     <main className="overflow-x-clip">
@@ -60,6 +61,11 @@ export default async function HomePage() {
           <Suspense fallback={<LatestReviewsSkeleton />}>
             <LatestReviews />
           </Suspense>
+        </section>
+
+        <section>
+          <SectionTitle action={<SeeAll href="/team" />}>{t("teamTitle")}</SectionTitle>
+          <MemberList compact label={(name) => tt("linkedin", { name })} />
         </section>
       </div>
     </main>
