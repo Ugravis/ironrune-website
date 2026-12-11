@@ -164,5 +164,93 @@
     },
     "rank": "{rank, selectordinal, one {#st} two {#nd} few {#rd} other {#th}} on the leaderboard",
     "seeGame": "See the game"
+  },
+  "Admin": {
+    "metaTitle": "Admin",
+    "nav": {
+      "label": "Admin navigation",
+      "overview": "Overview",
+      "traffic": "Traffic",
+      "games": "Games",
+      "moderation": "Moderation",
+      "switches": "Switches",
+      "balancing": "Balancing",
+      "team": "Team",
+      "groupAnalytics": "Analytics",
+      "groupGame": "Game",
+      "groupCommunity": "Community",
+      "groupSettings": "Settings",
+      "viewSite": "View site",
+      "signOut": "Sign out",
+      "toggle": "Toggle menu"
+    },
+    "login": {
+      "title": "Sign in",
+      "description": "Reserved for the IronRune team.",
+      "email": "Email",
+      "password": "Password",
+      "submit": "Sign in",
+      "submitting": "Signing in…",
+      "invalid": "Wrong email or password.",
+      "rateLimited": "Too many attempts. Try again in a few minutes.",
+      "generic": "Cannot sign in right now."
+    },
+    "invite": {
+      "title": "Join the admin team",
+      "description": "Invitation for {email}. Pick your name and password.",
+      "name": "Name",
+      "password": "Password",
+      "passwordHint": "At least {min} characters.",
+      "submit": "Create my account",
+      "submitting": "Creating…",
+      "invalid": "This invite link is invalid, already used or expired.",
+      "generic": "Cannot create the account right now.",
+      "weakPassword": "The password needs at least {min} characters."
+    },
+    "overview": {
+      "title": "Overview",
+      "description": "Welcome, {name}."
+    },
+    "team": {
+      "title": "Team",
+      "description": "Admin accounts and invite links.",
+      "admins": "Admins",
+      "name": "Name",
+      "email": "Email",
+      "since": "Since",
+      "you": "you",
+      "remove": "Remove",
+      "removeConfirm": "Remove {email} from the admin team?",
+      "removed": "Account removed.",
+      "invitations": "Pending invitations",
+      "noInvitations": "No pending invitations.",
+      "expires": "Expires",
+      "revoke": "Revoke",
+      "revoked": "Invitation revoked.",
+      "inviteTitle": "Invite an admin",
+      "inviteDescription": "Creates a single-use link, valid for 7 days, that you send yourself.",
+      "invite": "Create link",
+      "inviting": "Creating…",
+      "linkReady": "Invite link",
+      "linkWarning": "Copy it now: it will not be shown again.",
+      "copy": "Copy",
+      "copied": "Copied!",
+      "errors": {
+        "already_admin": "This email already has an account.",
+        "self": "You cannot remove your own account.",
+        "last_admin": "The last admin cannot be removed.",
+        "invalid": "Invalid email.",
+        "generic": "Cannot do that right now."
+      }
+    },
+    "common": {
+      "unavailable": "Data unavailable right now.",
+      "cancel": "Cancel",
+      "confirm": "Confirm",
+      "actions": "Actions"
+    },
+    "delta": {
+      "vsPrevious": "vs previous period"
+    }
   }
 }

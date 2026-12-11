@@ -164,5 +164,93 @@
     },
     "rank": "{rank, selectordinal, one {#er} other {#e}} au classement",
     "seeGame": "Voir la partie"
+  },
+  "Admin": {
+    "metaTitle": "Administration",
+    "nav": {
+      "label": "Navigation de l'administration",
+      "overview": "Vue d'ensemble",
+      "traffic": "Fréquentation",
+      "games": "Parties",
+      "moderation": "Modération",
+      "switches": "Interrupteurs",
+      "balancing": "Équilibrage",
+      "team": "Équipe",
+      "groupAnalytics": "Analyse",
+      "groupGame": "Jeu",
+      "groupCommunity": "Communauté",
+      "groupSettings": "Réglages",
+      "viewSite": "Voir le site",
+      "signOut": "Se déconnecter",
+      "toggle": "Afficher / masquer le menu"
+    },
+    "login": {
+      "title": "Connexion",
+      "description": "Espace réservé à l'équipe IronRune.",
+      "email": "E-mail",
+      "password": "Mot de passe",
+      "submit": "Se connecter",
+      "submitting": "Connexion…",
+      "invalid": "E-mail ou mot de passe incorrect.",
+      "rateLimited": "Trop de tentatives. Réessaie dans quelques minutes.",
+      "generic": "Connexion impossible pour le moment."
+    },
+    "invite": {
+      "title": "Rejoindre l'administration",
+      "description": "Invitation pour {email}. Choisis ton nom et ton mot de passe.",
+      "name": "Nom",
+      "password": "Mot de passe",
+      "passwordHint": "{min} caractères minimum.",
+      "submit": "Créer mon compte",
+      "submitting": "Création…",
+      "invalid": "Ce lien d'invitation est invalide, déjà utilisé ou expiré.",
+      "generic": "Création du compte impossible pour le moment.",
+      "weakPassword": "Le mot de passe doit faire au moins {min} caractères."
+    },
+    "overview": {
+      "title": "Vue d'ensemble",
+      "description": "Bienvenue, {name}."
+    },
+    "team": {
+      "title": "Équipe",
+      "description": "Comptes administrateurs et liens d'invitation.",
+      "admins": "Administrateurs",
+      "name": "Nom",
+      "email": "E-mail",
+      "since": "Depuis",
+      "you": "toi",
+      "remove": "Retirer",
+      "removeConfirm": "Retirer {email} de l'administration ?",
+      "removed": "Compte retiré.",
+      "invitations": "Invitations en attente",
+      "noInvitations": "Aucune invitation en attente.",
+      "expires": "Expire",
+      "revoke": "Révoquer",
+      "revoked": "Invitation révoquée.",
+      "inviteTitle": "Inviter un administrateur",
+      "inviteDescription": "Génère un lien à usage unique, valable 7 jours, à envoyer toi-même.",
+      "invite": "Générer le lien",
+      "inviting": "Génération…",
+      "linkReady": "Lien d'invitation",
+      "linkWarning": "Copie-le maintenant : il ne sera plus affiché.",
+      "copy": "Copier",
+      "copied": "Copié !",
+      "errors": {
+        "already_admin": "Cet e-mail a déjà un compte.",
+        "self": "Tu ne peux pas retirer ton propre compte.",
+        "last_admin": "Impossible de retirer le dernier administrateur.",
+        "invalid": "E-mail invalide.",
+        "generic": "Action impossible pour le moment."
+      }
+    },
+    "common": {
+      "unavailable": "Données indisponibles pour le moment.",
+      "cancel": "Annuler",
+      "confirm": "Confirmer",
+      "actions": "Actions"
+    },
+    "delta": {
+      "vsPrevious": "vs période précédente"
+    }
   }
 }

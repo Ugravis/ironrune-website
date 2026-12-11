@@ -1,0 +1,28 @@
+import { errorResponseSchema } from "@ironrune/shared";
+import type { FastifyPluginAsyncZod } from "fastify-type-provider-zod";
+import { requireAdmin } from "../../plugins/admin-auth.js";
+import { accountRoutes } from "./accounts.js";
+
+export interface AdminRoutesOptions {
+  trustedOrigins: string[];
+}
+
+/** Admin API, mounted at `/v1/admin`: every route needs an admin session cookie. */
+export const adminRoutes: FastifyPluginAsyncZod<AdminRoutesOptions> = async (app, opts) => {
+  app.addHook("onRequest", requireAdmin(opts.trustedOrigins));
+  app.addHook("onRoute", (route) => {
+    route.schema = {
+      tags: ["admin"],
+      security: [{ adminSession: [] }],
+      ...route.schema,
+      response: {
+        400: errorResponseSchema,
+        401: errorResponseSchema,
+        403: errorResponseSchema,
+        ...(route.schema?.response as object),
+      },
+    };
+  });
+
+  await app.register(accountRoutes);
+};

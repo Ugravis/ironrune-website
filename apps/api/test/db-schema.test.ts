@@ -20,6 +20,8 @@ describe("database schema", () => {
       sql`select table_name from information_schema.tables where table_schema = 'public' order by table_name`,
     );
     expect(rows.map((r) => r.table_name)).toEqual([
+      "accounts",
+      "admin_invitations",
       "cabinets",
       "game_config",
       "game_events",
@@ -27,6 +29,9 @@ describe("database schema", () => {
       "level_runs",
       "position_samples",
       "reviews",
+      "sessions",
+      "users",
+      "verifications",
     ]);
   });
 

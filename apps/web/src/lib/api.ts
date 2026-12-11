@@ -19,7 +19,7 @@ import { env } from "@/env";
  * Server-side base URL: inside Docker the browser URL (localhost) does not
  * reach the API container, so `API_INTERNAL_URL` can override it.
  */
-const serverApiUrl = process.env.API_INTERNAL_URL ?? env.NEXT_PUBLIC_API_URL;
+export const serverApiUrl = process.env.API_INTERNAL_URL ?? env.NEXT_PUBLIC_API_URL;
 
 /** `null` when the API cannot be reached or answers with an unexpected body. */
 async function getJson<T>(path: string, schema: z.ZodType<T>): Promise<T | null> {

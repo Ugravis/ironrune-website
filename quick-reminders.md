@@ -74,6 +74,19 @@ pnpm --filter api simulate -- --sessions 50 --days 30   # backfill the last 30 d
 pnpm --filter api simulate -- --sessions 3 --live       # real time (add --speed 10 to go faster)
 ```
 
+## Admin
+
+| Page | URL |
+| ---- | --- |
+| Login | http://localhost:3000/fr/admin/login |
+| Dashboard | http://localhost:3000/fr/admin |
+
+First admin: set `ADMIN_EMAIL` and `ADMIN_PASSWORD` in a git-ignored root `.env` (read by docker compose) or in `apps/api/.env` (pnpm dev). Created at API startup only when the account does not exist: later password changes are kept.
+
+Other admins: Admin → Team → "Invite an admin" creates a single-use link (7 days) to send by hand. No public sign-up, no email.
+
+Production also needs `BETTER_AUTH_SECRET` (`openssl rand -base64 32`) and `SITE_URL` (public https URL) in the root `.env`.
+
 ## Deps
 
 ```bash

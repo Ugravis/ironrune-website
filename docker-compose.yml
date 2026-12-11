@@ -50,6 +50,11 @@ services:
       PORT: "4000"
       CORS_ORIGIN: http://localhost:3000
       DATABASE_URL: postgres://ironrune:ironrune@db:5432/ironrune
+      # Admin: the browser reaches Better Auth through the site's /api/auth proxy.
+      BETTER_AUTH_URL: http://localhost:3000
+      # First admin, read from a git-ignored root .env (see quick-reminders.md).
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
     volumes:
       - ./apps/api:/app/apps/api
       - ./packages/shared:/app/packages/shared
