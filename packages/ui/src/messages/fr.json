@@ -26,8 +26,8 @@
   },
   "Home": {
     "tagline": "Le dernier des anciens se réveille.",
-    "cta": "Voir le classement",
-    "ctaSecondary": "Statistiques",
+    "cta": "Jouer",
+    "ctaSecondary": "Classement",
     "pitchTitle": "Le jeu",
     "pitch": "Aventure en 3D sur borne d'arcade. Incarne le dernier des anciens et maîtrise le magnétisme : attire, projette et fais exploser les machines corrompues. Trois donjons, trois Piliers à abattre, et un quatrième qui ne se révèle qu'aux plus tenaces.",
     "liveTitle": "La borne en direct",
@@ -66,6 +66,11 @@
     "player": "Joueur",
     "score": "Score",
     "date": "Date"
+  },
+  "Play": {
+    "title": "Jouer",
+    "description": "Joue directement dans ton navigateur.",
+    "comingSoon": "Support web bientôt disponible"
   },
   "Stats": {
     "title": "Statistiques",

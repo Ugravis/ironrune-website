@@ -53,10 +53,10 @@ export default async function HomePage() {
         <p className="max-w-md text-lg text-muted-foreground">{t("Home.tagline")}</p>
         <div className="flex flex-wrap justify-center gap-3">
           <Button size="lg" asChild>
-            <Link href="/leaderboard">{t("Home.cta")}</Link>
+            <Link href="/play">{t("Home.cta")}</Link>
           </Button>
           <Button size="lg" variant="outline" asChild>
-            <Link href="/stats">{t("Home.ctaSecondary")}</Link>
+            <Link href="/leaderboard">{t("Home.ctaSecondary")}</Link>
           </Button>
         </div>
       </section>
