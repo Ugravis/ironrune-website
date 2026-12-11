@@ -26,8 +26,8 @@
   },
   "Home": {
     "tagline": "The last of the ancients awakens.",
-    "cta": "See the leaderboard",
-    "ctaSecondary": "Stats",
+    "cta": "Play",
+    "ctaSecondary": "Leaderboard",
     "pitchTitle": "The game",
     "pitch": "A 3D adventure on an arcade cabinet. Play the last of the ancients and master magnetism: pull, throw and blow up corrupted machines. Three dungeons, three Pillars to bring down, and a fourth that only reveals itself to the most stubborn.",
     "liveTitle": "Live cabinet",
@@ -66,6 +66,11 @@
     "player": "Player",
     "score": "Score",
     "date": "Date"
+  },
+  "Play": {
+    "title": "Play",
+    "description": "Play right in your browser.",
+    "comingSoon": "Web support coming soon"
   },
   "Stats": {
     "title": "Stats",
