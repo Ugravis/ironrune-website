@@ -34,8 +34,8 @@ export async function SiteFooter() {
 
   return (
     <footer className="mt-16 bg-foreground text-background [clip-path:polygon(0_2.5rem,100%_0,100%_100%,0_100%)]">
-      <div className="mx-auto grid max-w-6xl gap-10 px-4 pt-20 pb-12 sm:grid-cols-2 lg:grid-cols-4">
-        <div className="flex flex-col gap-4 sm:col-span-2 lg:col-span-1">
+      <div className="mx-auto grid max-w-6xl gap-10 px-4 pt-20 pb-12 sm:grid-cols-2 lg:flex lg:gap-16">
+        <div className="flex flex-col gap-4 sm:col-span-2 lg:mr-auto lg:max-w-xs">
           <Logo alt={tm("title")} className="w-28" />
           <p className="text-sm text-background/60">{t("tagline")}</p>
         </div>
