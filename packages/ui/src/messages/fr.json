@@ -8,7 +8,8 @@
     "home": "Accueil",
     "leaderboard": "Classement",
     "stats": "Stats",
-    "reviews": "Avis"
+    "reviews": "Avis",
+    "bestiary": "Bestiaire"
   },
   "LocaleSwitcher": {
     "label": "Langue",
@@ -33,7 +34,8 @@
     "liveTitle": "La borne en direct",
     "topTitle": "Top 5",
     "statsTitle": "En chiffres",
-    "reviewsTitle": "Derniers avis"
+    "reviewsTitle": "Derniers avis",
+    "bestiaryTitle": "Bestiaire"
   },
   "Dungeons": {
     "mine": "Site d'extraction perdu dans les fjords brumeux. Difficulté : facile.",
@@ -752,5 +754,59 @@
       "zRange": "z (m)",
       "count": "Points"
     }
+  },
+  "Bestiary": {
+    "title": "Bestiaire",
+    "description": "Les machines corrompues qui gardent les sites d'exploitation. Fais-les tourner, regarde-les bouger.",
+    "health": "Vie",
+    "speed": "Vitesse",
+    "numbers": "Nombre",
+    "habitat": "Où le croiser",
+    "attack": "Attaque",
+    "animations": "Animations",
+    "hint": "Glisse pour faire tourner le modèle.",
+    "previous": "Ennemi précédent",
+    "next": "Ennemi suivant",
+    "show": "Afficher {name}",
+    "details": "Voir la fiche",
+    "loading": "Chargement du modèle 3D…",
+    "anims": {
+      "Idle": "Repos",
+      "Walk": "Marche",
+      "Move": "Déplacement",
+      "Chase": "Poursuite",
+      "Idle_Walk": "Ronde",
+      "Charge": "Charge",
+      "Lift": "Soulève",
+      "Attack_Slam": "Frappe",
+      "Attack_Sweep": "Balayage",
+      "Attack_Punch": "Coup de poing",
+      "Death": "Mort",
+      "Attack_Shred": "Broyage"
+    },
+    "entries": {
+      "forger": {
+        "lore": "Sorte d'ogre cyclope transformé par la mécanique. Peu nombreux, ils tiennent les ateliers de la Fonderie.",
+        "attack": "Lent mais très résistant, il écrase tout ce qui passe à portée de son grand marteau."
+      },
+      "carrier": {
+        "lore": "Petit robot à chenilles, avec de petits bras et un plateau. Ils sont partout dans les zones de stockage.",
+        "attack": "Fragile mais nombreux, il fonce sur sa cible pour la percuter."
+      },
+      "founder": {
+        "lore": "Énorme robot rouillé, gardien de la Fonderie. On n'en croise qu'un, et c'est déjà beaucoup.",
+        "attack": "Extrêmement lent, mais chacun de ses coups de poing peut te mettre au tapis."
+      },
+      "crusher": {
+        "lore": "Cousin plus lourd du transporteur, il garde la décharge à l'entrée de la Fonderie.",
+        "attack": "Moins rapide, il avance sur toi et te passe dans son broyeur."
+      }
+    },
+    "strike": "Clique pour frapper !",
+    "ko": "K.O.",
+    "crit": "Critique",
+    "hp": "PV",
+    "soon": "À venir",
+    "fight": "Frappe-le, il se relèvera."
   }
 }

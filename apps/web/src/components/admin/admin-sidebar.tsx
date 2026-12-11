@@ -66,7 +66,7 @@ function AccountMenu({ admin }: { admin: Pick<Admin, "name" | "email"> }) {
           </span>
           <span className="grid flex-1 text-left text-sm leading-tight">
             <span className="truncate font-medium">{admin.name}</span>
-            <span className="truncate text-xs text-muted-foreground">{admin.email}</span>
+            <span className="truncate text-xs text-sidebar-foreground/60">{admin.email}</span>
           </span>
           <ChevronsUpDownIcon className="ml-auto size-4" />
         </SidebarMenuButton>
@@ -121,8 +121,8 @@ export function AdminSidebar({ admin }: { admin: Pick<Admin, "name" | "email"> }
                   <ShieldIcon className="size-4" />
                 </span>
                 <span className="grid flex-1 text-left leading-tight">
-                  <span className="truncate font-semibold">{t("Metadata.title")}</span>
-                  <span className="truncate text-xs text-muted-foreground">{t("Admin.metaTitle")}</span>
+                  <span className="truncate font-display text-base font-bold tracking-[0.2em] uppercase">{t("Metadata.title")}</span>
+                  <span className="truncate text-xs text-sidebar-foreground/60">{t("Admin.metaTitle")}</span>
                 </span>
               </Link>
             </SidebarMenuButton>

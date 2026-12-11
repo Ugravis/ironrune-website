@@ -8,48 +8,100 @@
 @custom-variant dark (&:is(.dark *));
 
 /*
- * IronRune theme: dark-first. Violet-black base (ancients, monoliths),
- * violet primary (corruption), neon green accent (forge lights, boss room).
+ * IronRune theme "Polarité", taken from the game logo: icy silver page,
+ * magnet red primary, charcoal ink. Shared by the public site and the admin.
  */
 :root {
-  --radius: 0.5rem;
-  --background: oklch(0.14 0.02 290);
-  --foreground: oklch(0.96 0.01 290);
-  --card: oklch(0.18 0.025 290);
-  --card-foreground: oklch(0.96 0.01 290);
-  --popover: oklch(0.18 0.025 290);
-  --popover-foreground: oklch(0.96 0.01 290);
-  --primary: oklch(0.62 0.22 295);
-  --primary-foreground: oklch(0.98 0.01 290);
-  --secondary: oklch(0.24 0.03 290);
-  --secondary-foreground: oklch(0.96 0.01 290);
-  --muted: oklch(0.22 0.02 290);
-  --muted-foreground: oklch(0.72 0.03 290);
-  --accent: oklch(0.86 0.21 150);
-  --accent-foreground: oklch(0.18 0.03 150);
-  --destructive: oklch(0.64 0.22 25);
-  --border: oklch(0.3 0.03 290);
-  --input: oklch(0.3 0.03 290);
-  --ring: oklch(0.62 0.22 295);
-  /* Categorical series (charts, KPI icons): violet, green, orange, blue, pink. */
-  --chart-1: oklch(0.68 0.2 295);
-  --chart-2: oklch(0.8 0.18 150);
-  --chart-3: oklch(0.74 0.16 55);
-  --chart-4: oklch(0.72 0.14 240);
-  --chart-5: oklch(0.72 0.18 350);
-  --success: oklch(0.78 0.17 150);
-  --sidebar: oklch(0.16 0.022 290);
-  --sidebar-foreground: oklch(0.9 0.015 290);
-  --sidebar-primary: oklch(0.62 0.22 295);
-  --sidebar-primary-foreground: oklch(0.98 0.01 290);
-  --sidebar-accent: oklch(0.24 0.03 290);
-  --sidebar-accent-foreground: oklch(0.96 0.01 290);
-  --sidebar-border: oklch(0.26 0.03 290);
-  --sidebar-ring: oklch(0.62 0.22 295);
+  --radius: 0rem;
+  --background: oklch(0.955 0.008 240);
+  --foreground: oklch(0.21 0.008 260);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.21 0.008 260);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.21 0.008 260);
+  --primary: oklch(0.5 0.19 25);
+  --primary-foreground: oklch(0.99 0 0);
+  --secondary: oklch(0.9 0.012 240);
+  --secondary-foreground: oklch(0.21 0.008 260);
+  --muted: oklch(0.92 0.01 240);
+  --muted-foreground: oklch(0.47 0.02 255);
+  --accent: oklch(0.9 0.015 240);
+  --accent-foreground: oklch(0.21 0.008 260);
+  --destructive: oklch(0.55 0.22 25);
+  --border: oklch(0.86 0.012 245);
+  --input: oklch(0.86 0.012 245);
+  --ring: oklch(0.5 0.19 25);
+  /* Magnet red, ice blue, charcoal, steel, deep red. */
+  --chart-1: oklch(0.5 0.19 25);
+  --chart-2: oklch(0.72 0.06 240);
+  --chart-3: oklch(0.3 0.01 260);
+  --chart-4: oklch(0.6 0.02 250);
+  --chart-5: oklch(0.36 0.13 20);
+  --success: oklch(0.62 0.15 150);
+  /* Logo ice tip, used in red-to-ice gradients. */
+  --ice: oklch(0.91 0.02 240);
+  /* Sidebar (admin): charcoal, like the site header. */
+  --sidebar: oklch(0.21 0.008 260);
+  --sidebar-foreground: oklch(0.9 0.01 240);
+  --sidebar-primary: oklch(0.5 0.19 25);
+  --sidebar-primary-foreground: oklch(0.99 0 0);
+  --sidebar-accent: oklch(0.29 0.01 260);
+  --sidebar-accent-foreground: oklch(0.99 0 0);
+  --sidebar-border: oklch(0.3 0.01 260);
+  --sidebar-ring: oklch(0.5 0.19 25);
+}
+
+/* Slow sway for the 3D logo. */
+@keyframes logo-sway {
+  0%,
+  100% {
+    transform: rotateY(-10deg) rotateX(4deg);
+  }
+  50% {
+    transform: rotateY(10deg) rotateX(-2deg);
+  }
+}
+
+/* Click-fight juice (3D enemies). */
+@keyframes dmg-rise {
+  0% {
+    opacity: 0;
+    transform: translate(var(--dx, 0), 0) scale(0.4);
+  }
+  15% {
+    opacity: 1;
+    transform: translate(var(--dx, 0), -10px) scale(1.25);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(calc(var(--dx, 0) * 2), -70px) scale(0.9);
+  }
+}
+
+@keyframes ko-pop {
+  0% {
+    opacity: 0;
+    transform: scale(2.5) rotate(-8deg);
+  }
+  30% {
+    opacity: 1;
+    transform: scale(0.9) rotate(-4deg);
+  }
+  45% {
+    transform: scale(1.05) rotate(-4deg);
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1) rotate(-4deg);
+  }
 }
 
 @theme inline {
-  --font-sans: var(--font-geist-sans);
+  --font-sans: var(--font-body);
+  --font-display: var(--font-antonio);
   --font-mono: var(--font-geist-mono);
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
@@ -79,6 +131,7 @@
   --color-chart-4: var(--chart-4);
   --color-chart-5: var(--chart-5);
   --color-success: var(--success);
+  --color-ice: var(--ice);
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);

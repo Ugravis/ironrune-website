@@ -8,7 +8,8 @@
     "home": "Home",
     "leaderboard": "Leaderboard",
     "stats": "Stats",
-    "reviews": "Reviews"
+    "reviews": "Reviews",
+    "bestiary": "Bestiary"
   },
   "LocaleSwitcher": {
     "label": "Language",
@@ -33,7 +34,8 @@
     "liveTitle": "Live cabinet",
     "topTitle": "Top 5",
     "statsTitle": "By the numbers",
-    "reviewsTitle": "Latest reviews"
+    "reviewsTitle": "Latest reviews",
+    "bestiaryTitle": "Bestiary"
   },
   "Dungeons": {
     "mine": "An extraction site lost in misty fjords. Difficulty: easy.",
@@ -752,5 +754,59 @@
       "zRange": "z (m)",
       "count": "Points"
     }
+  },
+  "Bestiary": {
+    "title": "Bestiary",
+    "description": "The corrupted machines guarding the mining sites. Spin them around, watch them move.",
+    "health": "Health",
+    "speed": "Speed",
+    "numbers": "Numbers",
+    "habitat": "Where to find it",
+    "attack": "Attack",
+    "animations": "Animations",
+    "hint": "Drag to rotate the model.",
+    "previous": "Previous enemy",
+    "next": "Next enemy",
+    "show": "Show {name}",
+    "details": "See the entry",
+    "loading": "Loading 3D model…",
+    "anims": {
+      "Idle": "Idle",
+      "Walk": "Walk",
+      "Move": "Move",
+      "Chase": "Chase",
+      "Idle_Walk": "Patrol",
+      "Charge": "Charge",
+      "Lift": "Lift",
+      "Attack_Slam": "Slam",
+      "Attack_Sweep": "Sweep",
+      "Attack_Punch": "Punch",
+      "Death": "Death",
+      "Attack_Shred": "Shred"
+    },
+    "entries": {
+      "forger": {
+        "lore": "A kind of cyclops ogre rebuilt with machinery. Few in number, they hold the Foundry's workshops.",
+        "attack": "Slow but very tough, it crushes anything within reach of its huge hammer."
+      },
+      "carrier": {
+        "lore": "A small tracked robot with little arms and a tray. They swarm the storage areas.",
+        "attack": "Fragile but numerous, it charges straight into its target."
+      },
+      "founder": {
+        "lore": "A huge rusted robot guarding the Foundry. You only ever meet one, and that is plenty.",
+        "attack": "Extremely slow, but every punch can knock you out."
+      },
+      "crusher": {
+        "lore": "The carrier's heavier cousin, guarding the scrapyard at the Foundry's entrance.",
+        "attack": "Slower, it rolls in and drags you into its shredder."
+      }
+    },
+    "strike": "Click to strike!",
+    "ko": "K.O.",
+    "crit": "Crit",
+    "hp": "HP",
+    "soon": "Coming soon",
+    "fight": "Hit it, it will get back up."
   }
 }

@@ -25,7 +25,7 @@ export async function AdminPage({ title, description, actions, children }: Admin
       <div className="mx-auto flex w-full max-w-7xl flex-col gap-8 p-4 sm:p-6 lg:p-8">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div className="flex flex-col gap-1">
-            <h2 className="text-2xl font-semibold tracking-tight">{title}</h2>
+            <h2 className="font-display text-3xl font-bold uppercase">{title}</h2>
             {description && <div className="text-sm text-muted-foreground">{description}</div>}
           </div>
           {actions}
