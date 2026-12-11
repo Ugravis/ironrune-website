@@ -5,6 +5,8 @@ import createNextIntlPlugin from "next-intl/plugin";
 const withNextIntl = createNextIntlPlugin("./src/i18n/request.ts");
 
 const nextConfig: NextConfig = {
+  // Sub-path deployment (e.g. `/ironrune`), read at build time like every NEXT_PUBLIC_* variable.
+  basePath: process.env.NEXT_PUBLIC_BASE_PATH || undefined,
   output: "standalone",
   outputFileTracingRoot: path.join(import.meta.dirname, "../.."),
   cacheComponents: true,

@@ -15,6 +15,7 @@ import { CheckIcon, CopyIcon, UserPlusIcon } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { type FormEvent, useId, useState, useTransition } from "react";
 import { inviteAdmin } from "@/app/[locale]/admin/(panel)/team/actions";
+import { withBasePath } from "@/env";
 import { getPathname, useRouter } from "@/i18n/navigation";
 
 export function InviteDialog() {
@@ -44,7 +45,7 @@ export function InviteDialog() {
       const result = await inviteAdmin(email);
       if (!result.ok) return setError(t(`errors.${result.error}`));
       const path = getPathname({ href: `/admin/invite/${result.token}`, locale });
-      setLink(`${window.location.origin}${path}`);
+      setLink(`${window.location.origin}${withBasePath(path)}`);
       router.refresh();
     });
   }

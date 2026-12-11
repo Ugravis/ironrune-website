@@ -35,6 +35,7 @@ import {
 } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { Link, usePathname, useRouter } from "@/i18n/navigation";
+import { withBasePath } from "@/env";
 import { routing } from "@/i18n/routing";
 import { toggleTheme } from "@/lib/theme";
 import { ADMIN_NAV } from "./nav";
@@ -51,7 +52,7 @@ function AccountMenu({ admin }: { admin: Pick<Admin, "name" | "email"> }) {
   const { isMobile } = useSidebar();
 
   async function signOut() {
-    await fetch("/api/auth/sign-out", {
+    await fetch(withBasePath("/api/auth/sign-out"), {
       method: "POST",
       headers: { "content-type": "application/json" },
       body: "{}",

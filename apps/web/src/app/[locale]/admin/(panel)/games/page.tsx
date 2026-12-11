@@ -13,6 +13,7 @@ import { Suspense } from "react";
 import { AdminPage } from "@/components/admin/admin-page";
 import { LinkTabs } from "@/components/admin/link-tabs";
 import { Pagination } from "@/components/admin/pagination";
+import { withBasePath } from "@/env";
 import { Link } from "@/i18n/navigation";
 import { adminGet } from "@/lib/admin-api";
 import { durationParts } from "@/lib/duration";
@@ -110,7 +111,7 @@ async function Games({ searchParams }: { searchParams: SearchParams }) {
           </form>
           <Button asChild variant="outline" size="sm">
             {/* Plain link: a route handler answers with the file, not a page. */}
-            <a href={`/api/admin/games/export?${exportSearch}`} download>
+            <a href={withBasePath(`/api/admin/games/export?${exportSearch}`)} download>
               <DownloadIcon />
               {t("Admin.games.export")}
             </a>

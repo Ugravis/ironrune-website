@@ -1,5 +1,6 @@
 import { adminGamesExportQuerySchema } from "@ironrune/shared";
 import { type NextRequest, NextResponse } from "next/server";
+import { withBasePath } from "@/env";
 import { adminFetch } from "@/lib/admin-api";
 
 /** Streams the games CSV from the API with the visitor's admin session (the API sets the file name). */
@@ -10,7 +11,8 @@ export async function GET(req: NextRequest) {
   const search = new URLSearchParams({ outcome: query.data.outcome });
   if (query.data.tag) search.set("tag", query.data.tag);
   const res = await adminFetch(`/games/export?${search}`);
-  if (res.status === 401) return NextResponse.redirect(new URL("/admin/login", req.url));
+  // Relative Location: behind a proxy `req.url` carries the container host, not the public one.
+  if (res.status === 401) return new NextResponse(null, { status: 307, headers: { location: withBasePath("/admin/login") } });
   if (!res.ok) return new NextResponse(null, { status: res.status });
 
   const headers = new Headers({ "cache-control": "no-store" });
