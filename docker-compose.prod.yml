@@ -2,6 +2,7 @@
 # Server deploy (images built here, shipped over SSH): scripts/deploy.sh, see docs/deploy.md.
 # Settings come from a git-ignored .env next to this file (template: deploy/.env.example).
 # Web and API only listen on the loopback: put the host's web server in front of them.
+# Memory caps: the server is small and shared with other stacks; a leak here must not starve them.
 name: ironrune
 
 x-logging: &logging
@@ -13,6 +14,9 @@ x-logging: &logging
 services:
   db:
     image: postgres:18-alpine
+    # Small instance: low traffic, little RAM to spare.
+    command: postgres -c shared_buffers=32MB -c max_connections=30 -c work_mem=4MB
+    mem_limit: 192m
     environment:
       POSTGRES_USER: ironrune
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-ironrune}
@@ -40,8 +44,10 @@ services:
         NEXT_PUBLIC_API_URL: ${PUBLIC_API_URL:-http://localhost:4000}
     ports:
       - "127.0.0.1:${WEB_PORT:-3000}:3000"
+    mem_limit: 256m
     environment:
       API_INTERNAL_URL: http://api:4000
+      NODE_OPTIONS: --max-old-space-size=160
     depends_on:
       - api
     restart: unless-stopped
@@ -55,7 +61,9 @@ services:
       target: prod
     ports:
       - "127.0.0.1:${API_PORT:-4000}:4000"
+    mem_limit: 256m
     environment:
+      NODE_OPTIONS: --max-old-space-size=160
       PORT: "4000"
       # Origin only (scheme + host), no path.
       CORS_ORIGIN: ${SITE_URL:-http://localhost:3000}

@@ -20,6 +20,7 @@ api → db (Postgres 18, Docker volume, not published)
 
 - The server has 1 GB of RAM and one CPU: it cannot build the images. `scripts/deploy.sh` builds them on your machine (`linux/amd64`), sends them with `docker save | ssh mmi docker load` and restarts the stack. The server never needs the source code.
 - `NEXT_PUBLIC_*` values (site URL, base path, API URL) are compiled into the web image. Changing the domain or the sub-path means a new deploy.
+- Memory caps (`mem_limit`: db 192 MB, web and api 256 MB each) and a small Postgres config: the server is shared, IronRune must not starve the other stacks. Apache rules stay inside `<Location /ironrune>`; the deploy script only removes `ironrune-*` images.
 - Web and API only listen on the server's loopback. Ports 3000, 3100, 3200, 4000 and 5432 are already used by another stack on the server, hence 3300 / 4300.
 - Server files live in `/opt/ironrune`: `docker-compose.prod.yml`, `.env` (secrets, `chmod 600`), `apache-ironrune.conf`, `backup.sh`. Deploys overwrite all of them except `.env`.
 

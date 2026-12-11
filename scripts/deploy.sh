@@ -57,9 +57,8 @@ for i in \$(seq 1 30); do
   [ "\$i" = 30 ] && { echo "API not ready after 60 s" >&2; docker compose -f docker-compose.prod.yml logs --tail 50 api; exit 1; }
   sleep 2
 done
-# Keep only the running version: the disk is small. Roll back by deploying an older tag.
+# Keep only the running version of our own images (the disk is small). Never prune globally: other stacks share the daemon. Roll back by deploying an older tag.
 docker image ls --format '{{.Repository}}:{{.Tag}}' | grep -E '^ironrune-(web|api):' | grep -v ':$VERSION\$' | xargs -r docker rmi || true
-docker image prune -f >/dev/null
 EOF
 
 step "Deployed $VERSION: $SITE_URL$BASE_PATH"
