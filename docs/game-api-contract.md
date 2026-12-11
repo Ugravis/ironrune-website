@@ -132,7 +132,7 @@ About one sample per second. A sample is identified by `(levelRunId, tMs)`: rese
 { "version": 3, "values": { "level.secret.enabled": true, "player.maxHp": 100, "boss.war_robot.hp": 5000 } }
 ```
 
-Feature flags and balancing variables edited from the admin. Keys are dot-separated names agreed between teams; values are any JSON. Keep local defaults in the game for keys that are missing.
+Feature flags and balancing variables edited from the admin (Switches and Balancing pages). Every key declared in `GAME_CONFIG` (`packages/shared/src/admin/config.ts`) is always present, with its default when the admin changed nothing; that file lists keys, defaults and bounds. Switches are booleans (`level.<level>.enabled`, `ability.<ability>.enabled`, `game.tutorial.enabled`, `game.reviewQrCode.enabled`), variables are numbers (`player.maxHp`, `enemy.hpMultiplier`, `boss.<boss>.hp`…). Keys starting with `site.` concern the website only. `version` grows on every admin change. Keep local defaults in the game anyway, for when the API cannot be reached.
 
 ## 4. Values
 

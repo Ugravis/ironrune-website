@@ -36,6 +36,13 @@
       "when": 1796975563586,
       "tag": "0004_page_views",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1796976175270,
+      "tag": "0005_config_updated_by",
+      "breakpoints": true
     }
   ]
 }

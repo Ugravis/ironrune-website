@@ -11,10 +11,16 @@ import { useRouter } from "next/navigation";
 import { type FormEvent, useId, useState } from "react";
 import { env } from "@/env";
 
-type ErrorKey = "generic" | "invalid" | "already" | "rateLimited" | "unknownSession";
+type ErrorKey = "generic" | "invalid" | "already" | "rateLimited" | "unknownSession" | "closed";
 type Status = { type: "idle" | "sending" | "sent" } | { type: "error"; key: ErrorKey };
 
-const ERROR_BY_STATUS: Record<number, ErrorKey> = { 400: "invalid", 404: "unknownSession", 409: "already", 429: "rateLimited" };
+const ERROR_BY_STATUS: Record<number, ErrorKey> = {
+  400: "invalid",
+  403: "closed",
+  404: "unknownSession",
+  409: "already",
+  429: "rateLimited",
+};
 
 interface ReviewFormProps {
   /** The reviewed game (QR code target). */

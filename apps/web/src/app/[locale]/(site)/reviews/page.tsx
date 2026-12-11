@@ -6,6 +6,7 @@ import { getFormatter, getTranslations } from "next-intl/server";
 import { Suspense } from "react";
 import { PageHeader, Unavailable } from "@/components/layout/page-header";
 import { ReviewForm } from "@/components/reviews/review-form";
+import { ReviewFormGate } from "@/components/reviews/review-form-gate";
 import { ReviewList, ReviewListSkeleton } from "@/components/reviews/review-list";
 import { getReviews } from "@/lib/api";
 
@@ -45,7 +46,11 @@ export default async function ReviewsPage() {
           <CardTitle>{t("formTitle")}</CardTitle>
         </CardHeader>
         <CardContent>
-          <ReviewForm />
+          <Suspense fallback={<Skeleton className="h-64" />}>
+            <ReviewFormGate>
+              <ReviewForm />
+            </ReviewFormGate>
+          </Suspense>
         </CardContent>
       </Card>
       <Suspense

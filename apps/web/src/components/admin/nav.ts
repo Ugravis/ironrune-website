@@ -1,4 +1,11 @@
-import { ActivityIcon, LayoutDashboardIcon, type LucideIcon, UsersIcon } from "lucide-react";
+import {
+  ActivityIcon,
+  LayoutDashboardIcon,
+  type LucideIcon,
+  SlidersHorizontalIcon,
+  ToggleRightIcon,
+  UsersIcon,
+} from "lucide-react";
 
 export type AdminNavKey = "overview" | "traffic" | "games" | "moderation" | "switches" | "balancing" | "team";
 export type AdminNavGroup = "groupAnalytics" | "groupGame" | "groupCommunity" | "groupSettings";
@@ -16,6 +23,13 @@ export const ADMIN_NAV: { group: AdminNavGroup; items: AdminNavItem[] }[] = [
     items: [
       { key: "overview", href: "/admin", icon: LayoutDashboardIcon },
       { key: "traffic", href: "/admin/traffic", icon: ActivityIcon },
+    ],
+  },
+  {
+    group: "groupGame",
+    items: [
+      { key: "switches", href: "/admin/switches", icon: ToggleRightIcon },
+      { key: "balancing", href: "/admin/balancing", icon: SlidersHorizontalIcon },
     ],
   },
   { group: "groupSettings", items: [{ key: "team", href: "/admin/team", icon: UsersIcon }] },

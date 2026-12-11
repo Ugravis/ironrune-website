@@ -8,6 +8,8 @@ import {
   type LeaderboardResponse,
   sessionSummarySchema,
   type SessionSummary,
+  siteFeaturesSchema,
+  type SiteFeatures,
   statsOverviewSchema,
   type StatsOverview,
 } from "@ironrune/shared";
@@ -58,4 +60,8 @@ export function getSessionSummary(id: string): Promise<SessionSummary | null> {
 
 export function getReviews(limit: number): Promise<ReviewsResponse | null> {
   return getJson(`/reviews?limit=${limit}`, reviewsResponseSchema);
+}
+
+export function getSiteFeatures(): Promise<SiteFeatures | null> {
+  return getJson("/features", siteFeaturesSchema);
 }
