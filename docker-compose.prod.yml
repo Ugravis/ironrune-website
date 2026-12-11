@@ -1,8 +1,22 @@
-# Prod-like stack. Run: docker compose -f docker-compose.prod.yml up --build
-# Override POSTGRES_PASSWORD (and DATABASE_URL) through a git-ignored .env file in real deployments.
+# Production stack. Local prod-like run: docker compose -f docker-compose.prod.yml up --build
+# Server deploy (images built here, shipped over SSH): scripts/deploy.sh, see docs/deploy.md.
+# Settings come from a git-ignored .env next to this file (template: deploy/.env.example).
+# Web and API only listen on the loopback: put the host's web server in front of them.
+# Memory caps: the server is small and shared with other stacks; a leak here must not starve them.
+name: ironrune
+
+x-logging: &logging
+  driver: json-file
+  options:
+    max-size: "10m"
+    max-file: "3"
+
 services:
   db:
     image: postgres:18-alpine
+    # Small instance: low traffic, little RAM to spare.
+    command: postgres -c shared_buffers=32MB -c max_connections=30 -c work_mem=4MB
+    mem_limit: 192m
     environment:
       POSTGRES_USER: ironrune
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-ironrune}
@@ -15,39 +29,56 @@ services:
       timeout: 3s
       retries: 10
     restart: unless-stopped
+    logging: *logging
 
   web:
+    image: ironrune-web:${IRONRUNE_VERSION:-local}
     build:
       context: .
       dockerfile: apps/web/Dockerfile
       target: prod
+      # Inlined in the client bundle: changing them needs a rebuild.
+      args:
+        NEXT_PUBLIC_SITE_URL: ${SITE_URL:-http://localhost:3000}${BASE_PATH:-}
+        NEXT_PUBLIC_BASE_PATH: ${BASE_PATH:-}
+        NEXT_PUBLIC_API_URL: ${PUBLIC_API_URL:-http://localhost:4000}
     ports:
-      - "3000:3000"
+      - "127.0.0.1:${WEB_PORT:-3000}:3000"
+    mem_limit: 256m
     environment:
       API_INTERNAL_URL: http://api:4000
+      NODE_OPTIONS: --max-old-space-size=160
     depends_on:
       - api
     restart: unless-stopped
+    logging: *logging
 
   api:
+    image: ironrune-api:${IRONRUNE_VERSION:-local}
     build:
       context: .
       dockerfile: apps/api/Dockerfile
       target: prod
     ports:
-      - "4000:4000"
+      - "127.0.0.1:${API_PORT:-4000}:4000"
+    mem_limit: 256m
     environment:
+      NODE_OPTIONS: --max-old-space-size=160
       PORT: "4000"
-      CORS_ORIGIN: http://localhost:3000
+      # Origin only (scheme + host), no path.
+      CORS_ORIGIN: ${SITE_URL:-http://localhost:3000}
       DATABASE_URL: postgres://ironrune:${POSTGRES_PASSWORD:-ironrune}@db:5432/ironrune
       BETTER_AUTH_URL: ${SITE_URL:-http://localhost:3000}
       BETTER_AUTH_SECRET: ${BETTER_AUTH_SECRET:?set BETTER_AUTH_SECRET in .env}
       ADMIN_EMAIL: ${ADMIN_EMAIL:-}
       ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
+      TRUST_PROXY: ${TRUST_PROXY:-false}
+      ENABLE_API_DOCS: ${ENABLE_API_DOCS:-false}
     depends_on:
       db:
         condition: service_healthy
     restart: unless-stopped
+    logging: *logging
 
 volumes:
   db-data:

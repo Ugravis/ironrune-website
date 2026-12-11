@@ -14,6 +14,8 @@
     "db:migrate": "drizzle-kit migrate",
     "db:studio": "drizzle-kit studio",
     "cabinet:create": "tsx --conditions=source --env-file-if-exists=.env src/scripts/create-cabinet.ts",
+    "cabinet:list": "tsx --conditions=source --env-file-if-exists=.env src/scripts/list-cabinets.ts",
+    "cabinet:delete": "tsx --conditions=source --env-file-if-exists=.env src/scripts/delete-cabinet.ts",
     "simulate": "tsx --conditions=source --env-file-if-exists=.env src/scripts/simulate.ts"
   },
   "dependencies": {

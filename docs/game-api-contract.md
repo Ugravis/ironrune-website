@@ -2,7 +2,7 @@
 
 Status: **draft v0**, written by the web team. Unity team: please review and comment on anything that does not match the game.
 
-Source of truth for payloads: the zod schemas in [`packages/shared/src/game/`](../packages/shared/src/game/). Once the API runs, the live OpenAPI reference is served at `/docs` (outside production).
+Source of truth for payloads: the zod schemas in [`packages/shared/src/game/`](../packages/shared/src/game/). The live OpenAPI reference is served at `/docs` by a local or dev API (see §7); it is off in production.
 
 ## 1. Overview
 
@@ -28,16 +28,24 @@ In parallel: `POST /v1/game/heartbeat` every ~30 s, and `GET /v1/game/config` at
 
 ## 2. Rules
 
-- **Base URL**: given per environment (local: `http://localhost:4000`). All game routes are under `/v1/game`.
-- **Auth**: every request sends `Authorization: Bearer <cabinet key>`. Each cabinet has its own key, created by the web team. Missing or wrong key: `401`. `GET /v1/game/whoami` returns `{ "id", "name" }` of the cabinet: use it to check a key.
+- **Base URL**: put it in the cabinet's config, not in code. Every route below is appended to it (`{baseUrl}/v1/game/…`).
+
+  | Environment | Base URL |
+  |---|---|
+  | Production | `https://mmi24c16.mmi-troyes.fr/ironrune/api` |
+  | Local stack (`docker compose up`, see §7) | `http://localhost:4000` |
+
+- **Auth**: every request sends `Authorization: Bearer <cabinet key>`. Missing or wrong key: `401`. `GET /v1/game/whoami` returns `{ "id", "name" }` of the cabinet: use it to check a key.
+- **Getting a key**: ask the web team. Each physical cabinet (and each dev machine that sends test games) gets its own named key, shown once when created. Keep it in a config file next to the build (e.g. `StreamingAssets/api.json` or `Application.persistentDataPath`), never in git or in the code. A lost key cannot be recovered: the web team creates a new cabinet.
 - **JSON**: `Content-Type: application/json`, UTF-8, camelCase fields.
 - **Ids**: the game generates a **UUID v4** for every session, level run and event (`System.Guid.NewGuid().ToString()`). Sending the same id twice is a no-op, so any request can be retried safely.
-- **Dates**: ISO 8601 with a timezone, e.g. `2026-12-10T14:03:00.000Z` (`DateTime.UtcNow.ToString("o")`).
+- **Dates**: ISO 8601 with a timezone, e.g. `2026-12-10T14:03:00.000Z` (`DateTime.UtcNow.ToString("o")`). The API stores the cabinet's dates as sent: keep the cabinet clock synced (NTP). The heartbeat returns `serverTime`; log a warning when the clock is off by more than a minute.
 - **Event time** (`tMs`): milliseconds since the start of the level run, integer ≥ 0.
 - **Positions**: Unity world coordinates (`x`, `y`, `z`, floats, 1 unit = 1 m), the player's position. The admin heatmaps add up every game of a level on one top-down map (`x` to the right, `z` up, `y` ignored): keep each level's world origin and scale fixed across game versions, or old and new games no longer line up.
 - **Score**: integers ≥ 0, computed by the game. The API trusts them and never recomputes them.
 - **Player tag**: exactly 3 uppercase letters `A–Z`, entered on the end screen. `null` if the player leaves without entering one.
 - **Batch limits**: max **500** events and **2000** position samples per request. Split bigger batches.
+- **HTTPS**: production is HTTPS only (Let's Encrypt certificate); `UnityWebRequest` handles it with no extra setup.
 
 ## 3. Endpoints
 
@@ -132,9 +140,38 @@ About one sample per second, during the whole level run (they feed the presence 
 { "version": 3, "values": { "level.secret.enabled": true, "player.maxHp": 100, "boss.war_robot.hp": 5000 } }
 ```
 
-Feature flags and balancing variables edited from the admin (Switches and Balancing pages). Every key declared in `GAME_CONFIG` (`packages/shared/src/admin/config.ts`) is always present, with its default when the admin changed nothing; that file lists keys, defaults and bounds. Switches are booleans (`level.<level>.enabled`, `ability.<ability>.enabled`, `game.tutorial.enabled`, `game.reviewQrCode.enabled`), variables are numbers (`player.maxHp`, `enemy.hpMultiplier`, `boss.<boss>.hp`…). Keys starting with `site.` concern the website only. `version` grows on every admin change. Keep local defaults in the game anyway, for when the API cannot be reached.
+Feature flags and balancing variables edited from the admin (Switches and Balancing pages). Every key below is always present, with its default when the admin changed nothing. `version` grows on every admin change. Keep these defaults in the game too, for when the API cannot be reached. Unknown keys: ignore them (new ones may appear). Source: `GAME_CONFIG` in [`packages/shared/src/admin/config.ts`](../packages/shared/src/admin/config.ts).
 
-## 4. Values
+| Key | Type | Default | Range | Meaning |
+|---|---|---|---|---|
+| `level.mine.enabled`, `level.lab.enabled`, `level.forge.enabled`, `level.secret.enabled` | bool | `true` | | Level playable (the lobby is always on) |
+| `ability.magnetic_pull.enabled`, `ability.magnetic_push.enabled`, `ability.ultimate.enabled` | bool | `true` | | Ability available (`basic` is always on) |
+| `game.tutorial.enabled` | bool | `true` | | Show the tutorial |
+| `game.reviewQrCode.enabled` | bool | `true` | | Show the QR code on the end screen (§4) |
+| `player.maxHp` | number | 100 | 50–500 | Player HP |
+| `player.damageMultiplier` | number | 1 | 0.25–3 | × damage dealt by the player |
+| `enemy.hpMultiplier` | number | 1 | 0.25–3 | × enemy HP |
+| `enemy.damageMultiplier` | number | 1 | 0.25–3 | × damage dealt by enemies |
+| `boss.proto_skormr.hp` | number | 3000 | 500–20000 | Lab boss HP |
+| `boss.war_robot.hp` | number | 5000 | 500–20000 | Forge boss HP |
+| `boss.skatkrormr.hp` | number | 8000 | 500–20000 | Secret boss HP |
+| `ability.magnetic.range` | number | 8 | 2–20 (m) | Pull/push range |
+| `ability.ultimate.cooldownS` | number | 60 | 10–180 (s) | Ultimate cooldown |
+| `score.killPoints` | number | 100 | 0–1000 | Points per kill |
+| `score.timeBonusMultiplier` | number | 1 | 0–5 | × time bonus |
+| `site.*` | bool | | | Website only: ignore |
+
+## 4. End screen: QR code
+
+After the player enters their tag (and the session `PATCH` is queued), show a QR code to the game summary page, unless `game.reviewQrCode.enabled` is `false`:
+
+```
+https://mmi24c16.mmi-troyes.fr/ironrune/{locale}/sessions/{sessionId}
+```
+
+`{locale}`: `fr` or `en` (the cabinet's language). Build it from a configurable site URL, like the API base URL. The page shows the score, levels and kills of that game, its leaderboard rank, and a form to leave a review linked to it. It works as soon as the session start reached the API; rank and score appear once the end has arrived. If the cabinet is offline, the page fills in when the queue is sent.
+
+## 5. Values
 
 | Kind | Values |
 |---|---|
@@ -145,7 +182,7 @@ Feature flags and balancing variables edited from the admin (Switches and Balanc
 
 Open questions for the Unity team: the mine boss and the lab enemies are not named yet; tell us and we add them (adding a value is backward compatible).
 
-## 5. Errors and retries
+## 6. Errors and retries
 
 | Status | Meaning | What the game does |
 |---|---|---|
@@ -164,3 +201,24 @@ Recommended client behaviour:
 - Send in order: session start before its level runs, a level run before its events.
 - Backoff: 1 s, 2 s, 4 s… up to 60 s, with some random jitter. Never block gameplay on the API.
 - Timeout of ~10 s per request.
+
+Edge cases:
+
+- **Crash or power cut mid-game**: the API never closes a session by itself (it stays "in progress" in the admin). At boot, for every session or level run left open in the queue, queue a `PATCH` with `outcome: "abandoned"` and the last known time as `endedAt`.
+- **Events after the level end**: accepted, so a late batch can still be flushed after the level `PATCH`.
+- **Several cabinets**: ids are UUIDs, no coordination needed. A cabinet can only read and change its own sessions (`404` otherwise).
+
+## 7. Testing the integration
+
+1. **Local stack** (no server needed): clone this repo, `docker compose up --build`, create a key with `docker compose exec api pnpm --filter api cabinet:create unity-dev`. Base URL `http://localhost:4000`, OpenAPI reference at http://localhost:4000/docs, the site at http://localhost:3000 shows what you send (leaderboard, `/fr/sessions/{id}`, admin heatmaps).
+2. **Reference client**: [`apps/api/src/simulator/`](../apps/api/src/simulator/) plays fake games through these exact routes (queue order, batches, heartbeat). Read it when in doubt; `pnpm --filter api simulate -- --sessions 1 --live` shows the traffic of one game.
+3. **Production**: ask for a test key (e.g. `unity-test`). Its games show on the live site; the web team deletes the cabinet and all its games afterwards.
+
+Checklist before the cabinet goes live:
+
+- [ ] `whoami` answers with the cabinet's name.
+- [ ] A full game shows up on the leaderboard and on `/fr/sessions/{id}` (score, levels, kills).
+- [ ] `enemy_killed` and `player_died` carry a `position`; samples are sent about once a second: the admin heatmaps fill in.
+- [ ] Unplugging the network mid-game loses nothing: the queue flushes on reconnect, in order.
+- [ ] Heartbeat every ~30 s: the cabinet shows "online" on the site; config changes in the admin reach the game.
+- [ ] The QR code opens the right game summary on a phone.

@@ -15,6 +15,7 @@ import {
   Vector3,
 } from "three";
 import { clone } from "three/examples/jsm/utils/SkeletonUtils.js";
+import { withBasePath } from "@/env";
 
 /** Every model is scaled so its largest side has this size, feet on the ground. */
 const TARGET_SIZE = 2.4;
@@ -80,7 +81,7 @@ if (typeof window !== "undefined") {
 }
 
 export function EnemyModel({ url, clip, onClipEnd, hitSignal = 0, vanish = false, followPointer = false, onStrike, onHover, overhead }: EnemyModelProps) {
-  const { scene, animations } = useGLTF(url);
+  const { scene, animations } = useGLTF(withBasePath(url));
 
   // Skinned meshes need a skeleton-aware clone to be shown more than once.
   const { model, materials, size } = useMemo(() => {

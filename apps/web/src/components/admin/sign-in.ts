@@ -1,9 +1,11 @@
+import { withBasePath } from "@/env";
+
 export type SignInResult = "ok" | "invalid" | "rateLimited" | "generic";
 
 /** Signs in through the site's `/api/auth` proxy: the session cookie lands on the site origin. */
 export async function signIn(email: string, password: string): Promise<SignInResult> {
   try {
-    const res = await fetch("/api/auth/sign-in/email", {
+    const res = await fetch(withBasePath("/api/auth/sign-in/email"), {
       method: "POST",
       headers: { "content-type": "application/json" },
       body: JSON.stringify({ email, password }),

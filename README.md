@@ -23,6 +23,8 @@ Docker (OrbStack): `docker compose up --build`. See `quick-reminders.md`.
 
 API env: copy `apps/api/.env.example` to `apps/api/.env` (needs a Postgres, e.g. `docker compose up -d db`).
 
+Deploy (server, sub-path, backups, cabinets): [`docs/deploy.md`](docs/deploy.md). Game integration: [`docs/game-api-contract.md`](docs/game-api-contract.md).
+
 ## Conventions
 
 - Workspace packages are consumed as TypeScript sources (`source` export condition; Turbopack alias in `next.config.ts`). Inside `packages/shared`, relative imports use the `.ts` extension (rewritten to `.js` on build).

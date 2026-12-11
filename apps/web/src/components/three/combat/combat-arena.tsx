@@ -4,6 +4,7 @@ import { Skeleton } from "@ironrune/ui/components/skeleton";
 import { cn } from "@ironrune/ui/lib/utils";
 import dynamic from "next/dynamic";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { withBasePath } from "@/env";
 import { useInView } from "@/lib/hooks/use-in-view";
 import { useReducedMotion } from "@/lib/hooks/use-reduced-motion";
 import type { Clip } from "../enemy-model";
@@ -117,7 +118,7 @@ export function CombatArena({ enemies, mode, labels, autoAttack = false, zoom = 
   // Warm the next model so the swap is instant.
   useEffect(() => {
     const next = enemies[(index + 1) % enemies.length];
-    if (mode === "cycle" && seen && next) void import("@react-three/drei").then(({ useGLTF }) => useGLTF.preload(next.model));
+    if (mode === "cycle" && seen && next) void import("@react-three/drei").then(({ useGLTF }) => useGLTF.preload(withBasePath(next.model)));
   }, [mode, seen, index, enemies]);
 
   const strike = useCallback(
