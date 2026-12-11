@@ -15,7 +15,7 @@ export async function BestiaryEntry({ entry, index }: { entry: Entry; index: num
 
   return (
     <article id={entry.slug} className="grid scroll-mt-24 gap-8 lg:grid-cols-2">
-      <div className={`bg-foreground p-6 ${index % 2 ? "lg:order-2" : ""} [clip-path:polygon(0_0,100%_0,100%_94%,90%_100%,0_100%)]`}>
+      <div className={`bg-ink p-6 ${index % 2 ? "lg:order-2" : ""} [clip-path:polygon(0_0,100%_0,100%_94%,90%_100%,0_100%)]`}>
         <CombatArena
           {...arena}
           mode="revive"
@@ -25,7 +25,7 @@ export async function BestiaryEntry({ entry, index }: { entry: Entry; index: num
           pickerLabel={t("Bestiary.animations")}
           className="aspect-square w-full"
         />
-        <p className="mt-3 text-center text-sm text-background/50">
+        <p className="mt-3 text-center text-sm text-ink-foreground/50">
           {t("Bestiary.fight")} {t("Bestiary.hint")}
         </p>
       </div>

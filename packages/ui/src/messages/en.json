@@ -9,7 +9,10 @@
     "leaderboard": "Leaderboard",
     "stats": "Stats",
     "reviews": "Reviews",
-    "bestiary": "Bestiary"
+    "bestiary": "Bestiary",
+    "team": "Team",
+    "theme": "Toggle theme",
+    "menu": "Menu"
   },
   "LocaleSwitcher": {
     "label": "Language",
@@ -43,7 +46,8 @@
     "topTitle": "Top 5",
     "statsTitle": "By the numbers",
     "reviewsTitle": "Latest reviews",
-    "bestiaryTitle": "Bestiary"
+    "bestiaryTitle": "Bestiary",
+    "teamTitle": "The team"
   },
   "Dungeons": {
     "mine": "An extraction site lost in misty fjords. Difficulty: easy.",
@@ -59,7 +63,10 @@
     "attendanceTitle": "Attendance",
     "attendanceDescription": "Games started per hour, over the last {days} days.",
     "games": "Games",
-    "hour": "{hour}:00"
+    "hour": "{hour}:00",
+    "perHour": "Games per hour",
+    "peak": "Peak: {count, plural, one {# game} other {# games}}",
+    "barTitle": "{hour}:00 · {count, plural, one {# game} other {# games}}"
   },
   "Leaderboard": {
     "title": "Leaderboard",
@@ -93,7 +100,10 @@
     "deadliestFoe": "Deadliest foe",
     "deadliestLevel": "Deadliest level",
     "deaths": "{count, plural, one {# death} other {# deaths}}",
-    "none": "Nobody has fallen yet."
+    "none": "Nobody has fallen yet.",
+    "recordsTitle": "Records",
+    "cabinetTitle": "The cabinet",
+    "bestScoreHint": "The score to beat on the cabinet."
   },
   "Session": {
     "title": "Game summary",
@@ -119,7 +129,8 @@
   },
   "NotFound": {
     "title": "Page not found",
-    "back": "Back to home"
+    "back": "Back to home",
+    "text": "This page got pulled away by a magnetic field. It does not exist, or no longer does."
   },
   "Levels": {
     "lobby": "The Town",
@@ -180,7 +191,8 @@
     },
     "rank": "{rank, selectordinal, one {#st} two {#nd} few {#rd} other {#th}} on the leaderboard",
     "seeGame": "See the game",
-    "closed": "Reviews are closed for now."
+    "closed": "Reviews are closed for now.",
+    "count": "{total, plural, one {# review} other {# reviews}}"
   },
   "Admin": {
     "metaTitle": "Admin",
@@ -816,5 +828,21 @@
     "hp": "HP",
     "soon": "Coming soon",
     "fight": "Hit it, it will get back up."
+  },
+  "Team": {
+    "title": "The team",
+    "description": "Three MMI students behind IronRune, from the game to this site.",
+    "projectTitle": "The project",
+    "projectIntro": "IronRune is a 3D adventure game made for the custom arcade cabinet of the IUT de Troyes, as part of the <mmi>BUT in Multimedia and Internet (MMI)</mmi>.",
+    "projectSite": "Every game played on the cabinet is sent to this site: leaderboard, stats, game summaries and player reviews update live.",
+    "factDevs": "Developers",
+    "factLevels": "Levels",
+    "factFoes": "3D enemies",
+    "membersTitle": "Built by",
+    "linkedin": "{name}'s LinkedIn profile",
+    "moreTitle": "See more",
+    "moreText": "Screenshots, behind the scenes and project details are on its Sparkly page.",
+    "sparkly": "Sparkly page",
+    "github": "Site source code"
   }
 }

@@ -22,16 +22,16 @@ export function HealthBar({ name, hp, maxHp, hitSignal, label }: { name: string;
 
   return (
     <div ref={box} className={cn("pointer-events-none flex min-w-44 flex-col gap-1 transition-opacity duration-500 select-none", hp <= 0 && "opacity-0")}>
-      <div className="flex items-baseline justify-between gap-2 bg-foreground/85 px-2 py-0.5 font-display text-xs font-bold tracking-[0.2em] whitespace-nowrap text-background uppercase">
+      <div className="flex items-baseline justify-between gap-2 bg-ink/85 px-2 py-0.5 font-display text-xs font-bold tracking-[0.2em] whitespace-nowrap text-ink-foreground uppercase">
         <span>{name}</span>
         <span className="tabular-nums">
           {hp} / {maxHp} {label}
         </span>
       </div>
-      <div className="relative h-3.5 -skew-x-12 overflow-hidden bg-foreground ring-2 ring-foreground">
+      <div className="relative h-3.5 -skew-x-12 overflow-hidden bg-ink ring-2 ring-ink">
         <div className="absolute inset-y-0 left-0 bg-white transition-[width] delay-200 duration-700 ease-out" style={{ width: percent }} />
         <div
-          className={cn("absolute inset-y-0 left-0 bg-gradient-to-r from-primary to-[oklch(0.65_0.22_25)] transition-[width] duration-150", low && "animate-pulse")}
+          className={cn("absolute inset-y-0 left-0 bg-linear-to-r from-primary to-[oklch(0.65_0.22_25)] transition-[width] duration-150", low && "animate-pulse")}
           style={{ width: percent }}
         />
       </div>

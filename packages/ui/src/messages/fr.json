@@ -9,7 +9,10 @@
     "leaderboard": "Classement",
     "stats": "Stats",
     "reviews": "Avis",
-    "bestiary": "Bestiaire"
+    "bestiary": "Bestiaire",
+    "team": "Équipe",
+    "theme": "Changer de thème",
+    "menu": "Menu"
   },
   "LocaleSwitcher": {
     "label": "Langue",
@@ -43,7 +46,8 @@
     "topTitle": "Top 5",
     "statsTitle": "En chiffres",
     "reviewsTitle": "Derniers avis",
-    "bestiaryTitle": "Bestiaire"
+    "bestiaryTitle": "Bestiaire",
+    "teamTitle": "L'équipe"
   },
   "Dungeons": {
     "mine": "Site d'extraction perdu dans les fjords brumeux. Difficulté : facile.",
@@ -59,7 +63,10 @@
     "attendanceTitle": "Affluence",
     "attendanceDescription": "Parties lancées par heure, sur les {days} derniers jours.",
     "games": "Parties",
-    "hour": "{hour} h"
+    "hour": "{hour} h",
+    "perHour": "Parties par heure",
+    "peak": "Pic : {count, plural, one {# partie} other {# parties}}",
+    "barTitle": "{hour} h · {count, plural, one {# partie} other {# parties}}"
   },
   "Leaderboard": {
     "title": "Classement",
@@ -93,7 +100,10 @@
     "deadliestFoe": "Ennemi le plus mortel",
     "deadliestLevel": "Niveau le plus mortel",
     "deaths": "{count, plural, one {# mort} other {# morts}}",
-    "none": "Personne n'est encore tombé."
+    "none": "Personne n'est encore tombé.",
+    "recordsTitle": "Records",
+    "cabinetTitle": "La borne",
+    "bestScoreHint": "Le score à battre sur la borne."
   },
   "Session": {
     "title": "Résumé de partie",
@@ -119,7 +129,8 @@
   },
   "NotFound": {
     "title": "Page introuvable",
-    "back": "Retour à l'accueil"
+    "back": "Retour à l'accueil",
+    "text": "Cette page a été aspirée par un champ magnétique. Elle n'existe pas, ou plus."
   },
   "Levels": {
     "lobby": "La Ville",
@@ -180,7 +191,8 @@
     },
     "rank": "{rank, selectordinal, one {#er} other {#e}} au classement",
     "seeGame": "Voir la partie",
-    "closed": "Les avis sont fermés pour le moment."
+    "closed": "Les avis sont fermés pour le moment.",
+    "count": "{total, plural, one {# avis} other {# avis}}"
   },
   "Admin": {
     "metaTitle": "Administration",
@@ -816,5 +828,21 @@
     "hp": "PV",
     "soon": "À venir",
     "fight": "Frappe-le, il se relèvera."
+  },
+  "Team": {
+    "title": "L'équipe",
+    "description": "Trois étudiants en BUT MMI derrière IronRune, du jeu à ce site.",
+    "projectTitle": "Le projet",
+    "projectIntro": "IronRune est un jeu d'aventure en 3D conçu pour la borne d'arcade custom de l'IUT de Troyes, dans le cadre du <mmi>BUT Métiers du Multimédia et de l'Internet</mmi>.",
+    "projectSite": "Chaque partie jouée sur la borne est envoyée à ce site : classement, statistiques, résumés de partie et avis des joueurs se mettent à jour en direct.",
+    "factDevs": "Développeurs",
+    "factLevels": "Niveaux",
+    "factFoes": "Ennemis en 3D",
+    "membersTitle": "Développé par",
+    "linkedin": "Profil LinkedIn de {name}",
+    "moreTitle": "En voir plus",
+    "moreText": "Captures, coulisses et détails du projet sont sur sa fiche Sparkly.",
+    "sparkly": "Fiche Sparkly",
+    "github": "Code du site"
   }
 }

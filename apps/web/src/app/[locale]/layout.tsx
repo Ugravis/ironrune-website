@@ -5,6 +5,7 @@ import { getTranslations } from "next-intl/server";
 import { Antonio, Geist_Mono, IBM_Plex_Sans_Condensed } from "next/font/google";
 import { notFound } from "next/navigation";
 import { locale as rootLocale } from "next/root-params";
+import { ThemeScript } from "@/components/theme/theme-script";
 import { env } from "@/env";
 import { routing } from "@/i18n/routing";
 
@@ -36,7 +37,12 @@ export default async function LocaleLayout({ children }: LayoutProps<"/[locale]"
     <html
       lang={locale}
       className={`${body.variable} ${display.variable} ${geistMono.variable} h-full antialiased`}
+      // The theme script sets the `dark` class before hydration.
+      suppressHydrationWarning
     >
+      <head>
+        <ThemeScript />
+      </head>
       <body className="flex min-h-full flex-col">
         <NextIntlClientProvider>
           <div className="flex flex-1 flex-col">{children}</div>

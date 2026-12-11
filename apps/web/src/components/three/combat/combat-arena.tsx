@@ -137,7 +137,7 @@ export function CombatArena({ enemies, mode, labels, autoAttack = false, zoom = 
     } else playClip({ name: id, once: !loop });
   };
 
-  const ink = tone === "light" ? "text-foreground" : "text-background";
+  const ink = tone === "light" ? "text-foreground" : "text-ink-foreground";
 
   return (
     <div className={cn("flex flex-col gap-4", className)}>
@@ -190,8 +190,8 @@ export function CombatArena({ enemies, mode, labels, autoAttack = false, zoom = 
               aria-pressed={p.id === clip.name}
               onClick={() => pick(p.id, p.loop)}
               className={cn(
-                "-skew-x-12 border border-background/30 px-3 py-1 font-display text-sm tracking-[0.15em] uppercase transition-colors",
-                p.id === clip.name ? "border-primary bg-primary text-primary-foreground" : "text-background/80 hover:border-background",
+                "-skew-x-12 border border-ink-foreground/30 px-3 py-1 font-display text-sm tracking-[0.15em] uppercase transition-colors",
+                p.id === clip.name ? "border-primary bg-primary text-primary-foreground" : "text-ink-foreground/80 hover:border-ink-foreground",
               )}
             >
               <span className="inline-block skew-x-12">{p.label}</span>

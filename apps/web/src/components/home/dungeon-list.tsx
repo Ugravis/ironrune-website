@@ -10,7 +10,7 @@ export async function DungeonList() {
       {DUNGEONS.map((level, i) => (
         <div
           key={level}
-          className={`-skew-x-6 border-l-8 ${i % 2 ? "border-primary" : "border-ice"} bg-card p-6 shadow-sm transition-colors hover:bg-foreground hover:text-background`}
+          className={`-skew-x-6 border-l-8 ${i % 2 ? "border-primary" : "border-ice"} bg-panel p-6`}
         >
           <div className="skew-x-6">
             <p className="font-display text-sm tracking-[0.3em] text-primary">

@@ -14,22 +14,22 @@ export async function BestiaryPreview() {
         <Link
           key={entry.slug}
           href={`/bestiary#${entry.slug}`}
-          className="group flex h-full flex-col bg-card shadow-sm transition-colors hover:bg-foreground hover:text-background"
+          className="group flex h-full flex-col bg-panel"
         >
-          <div className="bg-foreground">
+          <div className="bg-ink">
             <EnemyViewer url={entry.model} animation={entry.idle} className="aspect-[4/3] w-full" />
           </div>
           <div className="flex flex-1 flex-col gap-2 border-t-4 border-primary p-5">
-            <h3 className="font-display text-3xl font-bold uppercase">{t(`Foes.${entry.slug}`)}</h3>
+            <h3 className="font-display text-3xl font-bold uppercase transition-colors group-hover:text-primary">{t(`Foes.${entry.slug}`)}</h3>
             <p className="flex-1 opacity-80">{t(`Bestiary.entries.${entry.slug}.lore`)}</p>
-            <span className="font-display text-sm tracking-[0.3em] text-primary uppercase">{t("Bestiary.details")} →</span>
+            <span className="font-display text-sm tracking-[0.3em] text-primary uppercase transition-transform group-hover:translate-x-1">{t("Bestiary.details")} →</span>
           </div>
         </Link>
       ))}
       {UPCOMING_FOES.map((foe) => (
-        <div key={foe} aria-disabled className="flex h-full flex-col bg-card/60 shadow-sm">
-          <div className="flex aspect-[4/3] items-center justify-center bg-foreground/90">
-            <span aria-hidden className="font-display text-8xl font-bold text-background/15">?</span>
+        <div key={foe} aria-disabled className="flex h-full flex-col bg-panel/60">
+          <div className="flex aspect-[4/3] items-center justify-center bg-ink/90">
+            <span aria-hidden className="font-display text-8xl font-bold text-ink-foreground/15">?</span>
           </div>
           <div className="flex flex-1 flex-col gap-2 border-t-4 border-border p-5">
             <h3 className="font-display text-3xl font-bold text-muted-foreground uppercase">{t(`Foes.${foe}`)}</h3>

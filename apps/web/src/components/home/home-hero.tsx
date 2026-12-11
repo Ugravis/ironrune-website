@@ -9,7 +9,7 @@ export async function HomeHero() {
   return (
     <section className="relative grid overflow-hidden lg:min-h-[calc(100svh-4.25rem)] lg:grid-cols-[3fr_2fr]">
       {/* Ice glow and a floor line, so the enemy stands in the page rather than in a box. */}
-      <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_30%_55%,var(--ice),transparent_60%)]" />
+      <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_30%_55%,var(--glow),transparent_60%)]" />
       <CombatArena
         {...arena}
         mode="cycle"
@@ -26,13 +26,13 @@ export async function HomeHero() {
         <div className="flex flex-wrap gap-4">
           <Link
             href="/play"
-            className="-skew-x-12 bg-primary px-10 py-4 font-display text-2xl font-bold tracking-widest text-primary-foreground uppercase transition-colors hover:bg-foreground"
+            className="-skew-x-12 bg-primary px-10 py-4 font-display text-2xl font-bold tracking-widest text-primary-foreground uppercase transition-colors hover:bg-ink"
           >
             <span className="inline-block skew-x-12">{t("Home.cta")} →</span>
           </Link>
           <Link
             href="/leaderboard"
-            className="-skew-x-12 border-2 border-foreground px-10 py-4 font-display text-2xl tracking-widest uppercase transition-colors hover:bg-foreground hover:text-background"
+            className="-skew-x-12 border-2 border-foreground px-10 py-4 font-display text-2xl tracking-widest uppercase hover:bg-foreground hover:text-background"
           >
             <span className="inline-block skew-x-12">{t("Home.ctaSecondary")}</span>
           </Link>
