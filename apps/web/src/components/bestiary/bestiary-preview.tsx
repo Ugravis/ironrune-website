@@ -1,0 +1,42 @@
+import { getTranslations } from "next-intl/server";
+import { EnemyViewer } from "@/components/three/enemy-viewer";
+import { Link } from "@/i18n/navigation";
+import { BESTIARY, UPCOMING_FOES } from "@/lib/bestiary";
+import { CardCarousel } from "./card-carousel";
+
+/** Home teaser: a carousel of enemy cards, each with a small turning model. */
+export async function BestiaryPreview() {
+  const t = await getTranslations();
+
+  return (
+    <CardCarousel labels={{ previous: t("Bestiary.previous"), next: t("Bestiary.next") }}>
+      {BESTIARY.map((entry) => (
+        <Link
+          key={entry.slug}
+          href={`/bestiary#${entry.slug}`}
+          className="group flex h-full flex-col bg-card shadow-sm transition-colors hover:bg-foreground hover:text-background"
+        >
+          <div className="bg-foreground">
+            <EnemyViewer url={entry.model} animation={entry.idle} className="aspect-[4/3] w-full" />
+          </div>
+          <div className="flex flex-1 flex-col gap-2 border-t-4 border-primary p-5">
+            <h3 className="font-display text-3xl font-bold uppercase">{t(`Foes.${entry.slug}`)}</h3>
+            <p className="flex-1 opacity-80">{t(`Bestiary.entries.${entry.slug}.lore`)}</p>
+            <span className="font-display text-sm tracking-[0.3em] text-primary uppercase">{t("Bestiary.details")} →</span>
+          </div>
+        </Link>
+      ))}
+      {UPCOMING_FOES.map((foe) => (
+        <div key={foe} aria-disabled className="flex h-full flex-col bg-card/60 shadow-sm">
+          <div className="flex aspect-[4/3] items-center justify-center bg-foreground/90">
+            <span aria-hidden className="font-display text-8xl font-bold text-background/15">?</span>
+          </div>
+          <div className="flex flex-1 flex-col gap-2 border-t-4 border-border p-5">
+            <h3 className="font-display text-3xl font-bold text-muted-foreground uppercase">{t(`Foes.${foe}`)}</h3>
+            <span className="font-display text-sm tracking-[0.3em] text-muted-foreground uppercase">{t("Bestiary.soon")}</span>
+          </div>
+        </div>
+      ))}
+    </CardCarousel>
+  );
+}

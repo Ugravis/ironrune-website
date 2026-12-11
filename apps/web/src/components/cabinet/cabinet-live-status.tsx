@@ -48,12 +48,12 @@ export function CabinetLiveStatus({ initial }: { initial: CabinetStatusResponse 
       <p className="flex items-center gap-2 text-lg font-medium">
         <span className="relative flex size-3" aria-hidden>
           {state === "playing" && (
-            <span className="absolute inline-flex size-full animate-ping rounded-full bg-accent opacity-75" />
+            <span className="absolute inline-flex size-full animate-ping rounded-full bg-primary opacity-75" />
           )}
           <span
             className={cn(
               "relative inline-flex size-3 rounded-full",
-              state === "offline" ? "bg-muted-foreground" : state === "playing" ? "bg-accent" : "bg-primary",
+              state === "offline" ? "bg-muted-foreground" : state === "playing" ? "bg-primary" : "bg-success",
             )}
           />
         </span>

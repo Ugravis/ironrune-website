@@ -5,7 +5,7 @@ import { SiteHeader } from "@/components/layout/site-header";
 
 export default function SiteLayout({ children }: LayoutProps<"/[locale]">) {
   return (
-    <>
+    <div className="flex flex-1 flex-col">
       <SiteHeader />
       <div className="flex flex-1 flex-col">{children}</div>
       <SiteFooter />
@@ -13,6 +13,6 @@ export default function SiteLayout({ children }: LayoutProps<"/[locale]">) {
       <Suspense>
         <PageViewTracker />
       </Suspense>
-    </>
+    </div>
   );
 }

@@ -19,7 +19,7 @@ export function LocaleSwitcher() {
           hrefLang={locale}
           aria-current={locale === current ? "true" : undefined}
           title={t(locale)}
-          className="rounded px-1.5 py-0.5 uppercase text-muted-foreground transition-colors hover:text-foreground aria-[current]:text-foreground aria-[current]:font-medium"
+          className="px-1.5 py-0.5 uppercase opacity-60 transition-opacity hover:opacity-100 aria-[current]:font-semibold aria-[current]:opacity-100"
         >
           {locale}
         </Link>
