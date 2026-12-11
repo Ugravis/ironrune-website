@@ -2,8 +2,9 @@ import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { Suspense } from "react";
 import { CabinetSection, CabinetSectionSkeleton } from "@/components/cabinet/cabinet-section";
-import { PageHeader, Unavailable } from "@/components/layout/page-header";
-import { StatsGrid, StatsGridSkeleton } from "@/components/stats/stats-grid";
+import { StatsBand, StatsBandFrame, StatsBandSkeleton } from "@/components/home/stats-band";
+import { PageHeader, SectionTitle, Unavailable } from "@/components/layout/page-header";
+import { StatsRecords, StatsRecordsSkeleton } from "@/components/stats/stats-grid";
 import { getStatsOverview } from "@/lib/api";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -11,23 +12,39 @@ export async function generateMetadata(): Promise<Metadata> {
   return { title: t("title"), description: t("description") };
 }
 
-async function Overview() {
+async function Records() {
   const [t, stats] = await Promise.all([getTranslations("Common"), getStatsOverview()]);
-  return stats ? <StatsGrid stats={stats} full /> : <Unavailable>{t("unavailable")}</Unavailable>;
+  return stats ? <StatsRecords stats={stats} /> : <Unavailable>{t("unavailable")}</Unavailable>;
 }
 
 export default async function StatsPage() {
   const t = await getTranslations("Stats");
 
   return (
-    <main className="mx-auto flex w-full max-w-5xl flex-col gap-8 px-4 py-12">
-      <PageHeader title={t("title")} description={t("description")} />
-      <Suspense fallback={<StatsGridSkeleton cards={7} />}>
-        <Overview />
-      </Suspense>
-      <Suspense fallback={<CabinetSectionSkeleton />}>
-        <CabinetSection />
-      </Suspense>
+    <main className="flex flex-col gap-16 pb-12">
+      <div className="mx-auto w-full max-w-6xl px-4 pt-12">
+        <PageHeader title={t("title")} description={t("description")} />
+      </div>
+
+      <StatsBandFrame>
+        <Suspense fallback={<StatsBandSkeleton />}>
+          <StatsBand />
+        </Suspense>
+      </StatsBandFrame>
+
+      <section className="mx-auto w-full max-w-6xl px-4">
+        <SectionTitle>{t("recordsTitle")}</SectionTitle>
+        <Suspense fallback={<StatsRecordsSkeleton />}>
+          <Records />
+        </Suspense>
+      </section>
+
+      <section className="mx-auto w-full max-w-6xl px-4">
+        <SectionTitle>{t("cabinetTitle")}</SectionTitle>
+        <Suspense fallback={<CabinetSectionSkeleton />}>
+          <CabinetSection />
+        </Suspense>
+      </section>
     </main>
   );
 }
