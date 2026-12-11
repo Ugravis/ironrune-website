@@ -1,5 +1,6 @@
 import {
   ActivityIcon,
+  Gamepad2Icon,
   LayoutDashboardIcon,
   MessageSquareWarningIcon,
   type LucideIcon,
@@ -29,6 +30,7 @@ export const ADMIN_NAV: { group: AdminNavGroup; items: AdminNavItem[] }[] = [
   {
     group: "groupGame",
     items: [
+      { key: "games", href: "/admin/games", icon: Gamepad2Icon },
       { key: "switches", href: "/admin/switches", icon: ToggleRightIcon },
       { key: "balancing", href: "/admin/balancing", icon: SlidersHorizontalIcon },
     ],
