@@ -5,3 +5,4 @@ export * from "./config.ts";
 export * from "./moderation.ts";
 export * from "./games.ts";
 export * from "./audit.ts";
+export * from "./heatmap.ts";

@@ -3,15 +3,23 @@ import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { ADMIN_PERIODS } from "@/lib/admin-format";
 
-/** 7 / 30 / 90 days switch, kept in the URL (`?days=`). */
-export async function PeriodTabs({ pathname, current }: { pathname: string; current: AdminPeriod }) {
+/** 7 / 30 / 90 days switch, kept in the URL (`?days=`) with the other `query` parameters. */
+export async function PeriodTabs({
+  pathname,
+  current,
+  query,
+}: {
+  pathname: string;
+  current: AdminPeriod;
+  query?: Record<string, string>;
+}) {
   const t = await getTranslations("Admin.period");
   return (
     <nav aria-label={t("label")} className="inline-flex w-fit self-start rounded-lg bg-muted p-1 text-sm">
       {ADMIN_PERIODS.map((days) => (
         <Link
           key={days}
-          href={{ pathname, query: { days } }}
+          href={{ pathname, query: { ...query, days } }}
           aria-current={days === current ? "page" : undefined}
           title={t("last", { days })}
           scroll={false}

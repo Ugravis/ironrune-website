@@ -174,6 +174,7 @@
       "overview": "Overview",
       "traffic": "Traffic",
       "games": "Games",
+      "heatmaps": "Heatmaps",
       "moderation": "Moderation",
       "switches": "Switches",
       "balancing": "Balancing",
@@ -715,6 +716,36 @@
           "export": "Games CSV export"
         }
       }
+    },
+    "heatmaps": {
+      "title": "Heatmaps",
+      "description": "Where players go, kill and die, across every game, level by level.",
+      "level": "Level",
+      "layer": "Layer",
+      "layers": {
+        "presence": "Presence",
+        "kills": "Enemies killed",
+        "deaths": "Deaths"
+      },
+      "runs": "Runs analysed",
+      "runsCaption": "{level} runs in the period",
+      "points": "Points",
+      "pointsCaption": {
+        "presence": "Positions sampled (~1 per second)",
+        "kills": "Kills with a position",
+        "deaths": "Deaths with a position"
+      },
+      "hottest": "Hottest cell",
+      "hottestCaption": "Points in one {size} m cell",
+      "mapTitle": "{layer} · {level}",
+      "empty": "No data for this level in the period yet.",
+      "legend": "Points per cell",
+      "orientation": "Top-down view: x to the right, z up.",
+      "cellTitle": "{count, plural, one {# point} other {# points}}",
+      "hotspots": "Busiest cells",
+      "xRange": "x (m)",
+      "zRange": "z (m)",
+      "count": "Points"
     }
   }
 }

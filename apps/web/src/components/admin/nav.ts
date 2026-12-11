@@ -1,6 +1,7 @@
 import {
   ActivityIcon,
   ScrollTextIcon,
+  FlameIcon,
   Gamepad2Icon,
   LayoutDashboardIcon,
   MessageSquareWarningIcon,
@@ -11,7 +12,7 @@ import {
   UsersIcon,
 } from "lucide-react";
 
-export type AdminNavKey = "overview" | "traffic" | "games" | "moderation" | "switches" | "balancing" | "team" | "audit" | "account";
+export type AdminNavKey = "overview" | "traffic" | "games" | "heatmaps" | "moderation" | "switches" | "balancing" | "team" | "audit" | "account";
 export type AdminNavGroup = "groupAnalytics" | "groupGame" | "groupCommunity" | "groupSettings";
 
 export interface AdminNavItem {
@@ -33,6 +34,7 @@ export const ADMIN_NAV: { group: AdminNavGroup; items: AdminNavItem[] }[] = [
     group: "groupGame",
     items: [
       { key: "games", href: "/admin/games", icon: Gamepad2Icon },
+      { key: "heatmaps", href: "/admin/heatmaps", icon: FlameIcon },
       { key: "switches", href: "/admin/switches", icon: ToggleRightIcon },
       { key: "balancing", href: "/admin/balancing", icon: SlidersHorizontalIcon },
     ],
