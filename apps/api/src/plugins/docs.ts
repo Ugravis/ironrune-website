@@ -17,6 +17,7 @@ export async function registerDocs(app: FastifyInstance): Promise<void> {
       components: {
         securitySchemes: {
           cabinetKey: { type: "http", scheme: "bearer", description: "Cabinet API key" },
+          adminSession: { type: "apiKey", in: "cookie", name: "ironrune.session_token", description: "Admin session (Better Auth)" },
         },
       },
     },

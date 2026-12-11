@@ -6,11 +6,15 @@ import {
   validatorCompiler,
   type ZodTypeProvider,
 } from "fastify-type-provider-zod";
+import { createAdminAuth, type AdminAuthOptions } from "./auth/admin-auth.js";
 import type { DatabaseConnection } from "./db/client.js";
+import { adminAuthPlugin } from "./plugins/admin-auth.js";
 import { databasePlugin } from "./plugins/database.js";
 import { registerDocs } from "./plugins/docs.js";
+import { adminRoutes } from "./routes/admin/index.js";
 import { gameRoutes, type RateLimitOptions } from "./routes/game/index.js";
 import { healthRoutes } from "./routes/health.js";
+import { invitationRoutes } from "./routes/invitations.js";
 import { publicRoutes } from "./routes/public.js";
 import { reviewRoutes } from "./routes/reviews.js";
 
@@ -28,6 +32,10 @@ export interface AppOptions {
   publicCache?: boolean;
   /** Override the per-IP limit on `POST /v1/reviews` (tests). */
   reviewRateLimit?: RateLimitOptions;
+  /** Admin area (Better Auth). Off when omitted. */
+  adminAuth?: AdminAuthOptions;
+  /** Override the per-IP limit on `/v1/invitations/*` (tests). */
+  invitationRateLimit?: RateLimitOptions;
 }
 
 export async function buildApp(opts: AppOptions = {}): Promise<FastifyInstance> {
@@ -57,6 +65,11 @@ export async function buildApp(opts: AppOptions = {}): Promise<FastifyInstance> 
       rateLimit: opts.reviewRateLimit,
       cache: opts.publicCache,
     });
+    if (opts.adminAuth) {
+      await app.register(adminAuthPlugin, { auth: createAdminAuth(opts.database.db, opts.adminAuth) });
+      await app.register(adminRoutes, { prefix: "/v1/admin", trustedOrigins: opts.adminAuth.trustedOrigins });
+      await app.register(invitationRoutes, { prefix: "/v1/invitations", rateLimit: opts.invitationRateLimit });
+    }
   }
 
   return app;

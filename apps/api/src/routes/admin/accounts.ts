@@ -1,0 +1,93 @@
+import {
+  adminIdParamsSchema,
+  adminSchema,
+  adminsResponseSchema,
+  errorResponseSchema,
+  idParamsSchema,
+  invitationCreatedSchema,
+  invitationCreateSchema,
+  invitationsResponseSchema,
+} from "@ironrune/shared";
+import type { FastifyPluginAsyncZod } from "fastify-type-provider-zod";
+import { z } from "zod";
+import { listAdmins, removeAdmin } from "../../services/admin/accounts.js";
+import { createInvitation, listInvitations, revokeInvitation } from "../../services/admin/invitations.js";
+
+const ERRORS = {
+  not_found: { statusCode: 404, error: "Not Found", message: "Unknown admin" },
+  self: { statusCode: 409, error: "Conflict", message: "You cannot remove your own account" },
+  last_admin: { statusCode: 409, error: "Conflict", message: "The last admin cannot be removed" },
+  already_admin: { statusCode: 409, error: "Conflict", message: "This email already has an account" },
+} as const;
+
+/** Signed-in admin, other admins and invite links. */
+export const accountRoutes: FastifyPluginAsyncZod = async (app) => {
+  const db = () => app.database.db;
+
+  app.get(
+    "/me",
+    { schema: { summary: "Signed-in admin", response: { 200: adminSchema.omit({ createdAt: true }) } } },
+    async (req) => req.admin!,
+  );
+
+  app.get(
+    "/admins",
+    { schema: { summary: "List admins", response: { 200: adminsResponseSchema } } },
+    async () => listAdmins(db()),
+  );
+
+  app.delete(
+    "/admins/:id",
+    {
+      schema: {
+        summary: "Remove an admin",
+        params: adminIdParamsSchema,
+        response: { 204: z.null(), 404: errorResponseSchema, 409: errorResponseSchema },
+      },
+    },
+    async (req, reply) => {
+      const result = await removeAdmin(db(), req.params.id, req.admin!.id);
+      if (!result.ok) return reply.code(ERRORS[result.error].statusCode).send(ERRORS[result.error]);
+      return reply.code(204).send(null);
+    },
+  );
+
+  app.get(
+    "/invitations",
+    { schema: { summary: "Pending invite links", response: { 200: invitationsResponseSchema } } },
+    async () => listInvitations(db()),
+  );
+
+  app.post(
+    "/invitations",
+    {
+      schema: {
+        summary: "Create an invite link (the token is returned once)",
+        body: invitationCreateSchema,
+        response: { 201: invitationCreatedSchema, 409: errorResponseSchema },
+      },
+    },
+    async (req, reply) => {
+      const result = await createInvitation(db(), req.body.email, req.admin!.id);
+      if (!result.ok) return reply.code(409).send(ERRORS[result.error]);
+      return reply.code(201).send(result.invitation);
+    },
+  );
+
+  app.delete(
+    "/invitations/:id",
+    {
+      schema: {
+        summary: "Revoke a pending invite link",
+        params: idParamsSchema,
+        response: { 204: z.null(), 404: errorResponseSchema },
+      },
+    },
+    async (req, reply) => {
+      if (!(await revokeInvitation(db(), req.params.id))) {
+        return reply.code(404).send({ statusCode: 404, error: "Not Found", message: "Unknown invitation" });
+      }
+      return reply.code(204).send(null);
+    },
+  );
+};

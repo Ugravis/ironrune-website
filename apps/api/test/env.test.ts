@@ -18,7 +18,20 @@ describe("parseEnv", () => {
   it("enables API docs outside production unless overridden", () => {
     const url = "postgres://u:p@localhost:5432/db";
     expect(parseEnv({ DATABASE_URL: url }).ENABLE_API_DOCS).toBe(true);
-    expect(parseEnv({ DATABASE_URL: url, NODE_ENV: "production" }).ENABLE_API_DOCS).toBe(false);
-    expect(parseEnv({ DATABASE_URL: url, NODE_ENV: "production", ENABLE_API_DOCS: "true" }).ENABLE_API_DOCS).toBe(true);
+    const prod = { DATABASE_URL: url, NODE_ENV: "production", BETTER_AUTH_SECRET: "x".repeat(32) };
+    expect(parseEnv(prod).ENABLE_API_DOCS).toBe(false);
+    expect(parseEnv({ ...prod, ENABLE_API_DOCS: "true" }).ENABLE_API_DOCS).toBe(true);
+  });
+
+  it("requires an auth secret in production only", () => {
+    const url = "postgres://u:p@localhost:5432/db";
+    expect(() => parseEnv({ DATABASE_URL: url, NODE_ENV: "production" })).toThrow(/BETTER_AUTH_SECRET/);
+    expect(parseEnv({ DATABASE_URL: url }).BETTER_AUTH_SECRET.length).toBeGreaterThanOrEqual(32);
+  });
+
+  it("needs the bootstrap admin email and password together, empty meaning unset", () => {
+    const url = "postgres://u:p@localhost:5432/db";
+    expect(() => parseEnv({ DATABASE_URL: url, ADMIN_EMAIL: "a@b.dev" })).toThrow(/ADMIN_PASSWORD/);
+    expect(parseEnv({ DATABASE_URL: url, ADMIN_EMAIL: "", ADMIN_PASSWORD: "" }).ADMIN_EMAIL).toBeUndefined();
   });
 });
