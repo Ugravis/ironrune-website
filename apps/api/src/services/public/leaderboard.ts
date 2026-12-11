@@ -37,6 +37,7 @@ export async function getLeaderboard(
             isNotNull(levelRuns.score),
             isNotNull(levelRuns.endedAt),
             isNotNull(gameSessions.playerTag),
+            eq(gameSessions.tagHidden, false),
             since(levelRuns.endedAt, period, timezone),
           ),
         )
@@ -55,6 +56,7 @@ export async function getLeaderboard(
             isNotNull(gameSessions.finalScore),
             isNotNull(gameSessions.endedAt),
             isNotNull(gameSessions.playerTag),
+            eq(gameSessions.tagHidden, false),
             since(gameSessions.endedAt, period, timezone),
           ),
         )

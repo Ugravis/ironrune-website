@@ -154,7 +154,7 @@
     "signedAs": "Signed {tag}, with a link to your game.",
     "submit": "Post",
     "submitting": "Posting…",
-    "success": "Thanks, your review is live!",
+    "success": "Thanks, your review is sent! It shows here once published.",
     "errors": {
       "generic": "Could not send it, try again later.",
       "invalid": "Check the rating, the name (2 to 24 characters) and the comment (3 to 1000 characters).",
@@ -452,6 +452,10 @@
             "enabled": {
               "label": "Review posting",
               "description": "Website review form. Off: existing reviews stay visible."
+            },
+            "premoderation": {
+              "label": "Review pre-moderation",
+              "description": "New reviews wait for approval before being published."
             }
           }
         },
@@ -506,6 +510,74 @@
           }
         }
       }
+    },
+    "moderation": {
+      "title": "Moderation",
+      "description": "Player reviews and tags shown on the public site. Public pages update within a minute.",
+      "tabs": {
+        "label": "Sections",
+        "reviews": "Reviews",
+        "tags": "Player tags"
+      },
+      "pending": "Pending",
+      "approved": "Published",
+      "rejected": "Hidden",
+      "all": "All",
+      "pendingCaption": "{premoderation, select, true {Pre-moderation on} other {Published at once (pre-moderation off)}}",
+      "approvedCaption": "{average, select, none {No rating} other {Average rating {average} / 5}}",
+      "rejectedCaption": "Removed from the site, kept here",
+      "filter": "Filter by status",
+      "empty": "No reviews here.",
+      "approve": "Publish",
+      "reject": "Hide",
+      "delete": "Delete",
+      "deleteConfirm": "Delete this review for good?",
+      "approvedDone": "Review published.",
+      "rejectedDone": "Review hidden.",
+      "deletedDone": "Review deleted.",
+      "error": "Cannot do that right now.",
+      "guest": "Guest",
+      "hiddenTag": "hidden tag",
+      "game": "View game",
+      "stars": "{value} stars out of 5",
+      "status": {
+        "pending": "Pending",
+        "approved": "Published",
+        "rejected": "Hidden"
+      },
+      "page": "Page {page} of {pages}",
+      "previous": "Previous",
+      "next": "Next",
+      "hiddenGames": "Hidden games",
+      "hiddenGamesCaption": "Tag hidden from the leaderboard and public pages",
+      "bannedCount": "Banned tags",
+      "bannedCaption": "Hidden automatically, past and future",
+      "search": "Search a tag",
+      "searchPlaceholder": "ABC",
+      "searchSubmit": "Search",
+      "onlyHidden": "Hidden only",
+      "tag": "Tag",
+      "score": "Score",
+      "date": "Date",
+      "visibility": "Visibility",
+      "visible": "Visible",
+      "hidden": "Hidden",
+      "banned": "Banned",
+      "hide": "Hide",
+      "show": "Show",
+      "hiddenDone": "Tag hidden.",
+      "shownDone": "Tag shown.",
+      "noGames": "No tagged games.",
+      "bannedTitle": "Banned tags",
+      "bannedEmpty": "No banned tags.",
+      "ban": "Ban",
+      "banPlaceholder": "Tag (3 letters)",
+      "banDone": "Tag banned: its games are hidden.",
+      "unban": "Lift the ban on {tag}",
+      "unbanDone": "Ban lifted.",
+      "banInvalid": "3 letters A-Z expected.",
+      "bannedBy": "by {by}",
+      "inProgress": "In progress"
     }
   }
 }

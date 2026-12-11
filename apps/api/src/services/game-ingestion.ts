@@ -12,7 +12,7 @@ import type {
 } from "@ironrune/shared";
 import { and, eq, isNull, max, sql } from "drizzle-orm";
 import type { Database } from "../db/client.js";
-import { cabinets, gameConfig, gameEvents, gameSessions, levelRuns, positionSamples } from "../db/schema/index.js";
+import { bannedTags, cabinets, gameConfig, gameEvents, gameSessions, levelRuns, positionSamples } from "../db/schema/index.js";
 
 /** Writes from one cabinet. Every write is idempotent; `null` means the parent is unknown (404). */
 export class GameIngestionService {
@@ -40,6 +40,10 @@ export class GameIngestionService {
       .update(gameSessions)
       .set({
         playerTag: input.playerTag,
+        // A banned tag is stored (stats) but hidden from every public page.
+        tagHidden: input.playerTag
+          ? sql`exists (select 1 from ${bannedTags} where ${bannedTags.tag} = ${input.playerTag})`
+          : false,
         finalScore: input.finalScore,
         outcome: input.outcome,
         endedAt: new Date(input.endedAt),

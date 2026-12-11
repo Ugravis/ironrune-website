@@ -63,7 +63,7 @@ export const reviewRoutes: FastifyPluginAsyncZod<ReviewRoutesOptions> = async (a
     {
       config: { rateLimit: opts.rateLimit ?? REVIEW_RATE_LIMIT },
       schema: {
-        summary: "Post a review (live at once, moderated afterwards)",
+        summary: "Post a review (live at once, or pending when pre-moderation is on)",
         body: reviewCreateSchema,
         response: {
           201: reviewSchema,
