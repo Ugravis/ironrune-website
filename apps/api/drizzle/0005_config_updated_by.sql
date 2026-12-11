@@ -1,0 +1,2 @@
+ALTER TABLE "game_config" ADD COLUMN "updated_by" text;--> statement-breakpoint
+ALTER TABLE "game_config" ADD CONSTRAINT "game_config_updated_by_users_id_fk" FOREIGN KEY ("updated_by") REFERENCES "public"."users"("id") ON DELETE set null ON UPDATE no action;

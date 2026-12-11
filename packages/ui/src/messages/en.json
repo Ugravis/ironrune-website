@@ -160,10 +160,12 @@
       "invalid": "Check the rating, the name (2 to 24 characters) and the comment (3 to 1000 characters).",
       "already": "This game already has a review.",
       "rateLimited": "Too many reviews sent, try again in a few minutes.",
-      "unknownSession": "Game not found."
+      "unknownSession": "Game not found.",
+      "closed": "Reviews are closed for now."
     },
     "rank": "{rank, selectordinal, one {#st} two {#nd} few {#rd} other {#th}} on the leaderboard",
-    "seeGame": "See the game"
+    "seeGame": "See the game",
+    "closed": "Reviews are closed for now."
   },
   "Admin": {
     "metaTitle": "Admin",
@@ -322,6 +324,188 @@
       "magnetic_push": "Magnetic push",
       "ultimate": "Ultimate"
     },
-    "duration": "{minutes} min {seconds} s"
+    "duration": "{minutes} min {seconds} s",
+    "switches": {
+      "title": "Switches",
+      "description": "Turn levels and features on or off. Applied to the cabinet at its next heartbeat (≈ 30 s).",
+      "enabled": "On",
+      "levelsOn": "Levels on",
+      "featuresOn": "Features on",
+      "version": "Config version",
+      "versionCaption": "Sent to the cabinet on every heartbeat",
+      "lastChange": "Last change",
+      "lastChangeCaption": "{by, select, none {No change yet} other {By {by}}}",
+      "never": "Never",
+      "on": "Turned on {label}",
+      "off": "Turned off {label}",
+      "saved": "Saved.",
+      "error": "Cannot save.",
+      "modified": "Changed",
+      "updated": "Changed {time} by {by}"
+    },
+    "balancing": {
+      "title": "Balancing",
+      "description": "Game variables sent to the cabinet. Min / max bounds enforced.",
+      "modified": "Changed variables",
+      "modifiedCaption": "out of {total} variables",
+      "save": "Save",
+      "reset": "Default",
+      "resetDone": "Default value restored.",
+      "default": "Default: {value}",
+      "range": "{min} – {max}",
+      "saved": "Saved.",
+      "error": "Value refused.",
+      "unsaved": "Not saved"
+    },
+    "config": {
+      "groups": {
+        "levels": "Levels",
+        "abilities": "Abilities",
+        "features": "Cabinet",
+        "site": "Website",
+        "player": "Player",
+        "enemies": "Enemies",
+        "bosses": "Bosses",
+        "score": "Score"
+      },
+      "units": {
+        "x": "×{value}",
+        "hp": "{value} HP",
+        "s": "{value} s",
+        "m": "{value} m",
+        "pts": "{value} pts",
+        "none": "{value}"
+      },
+      "items": {
+        "level": {
+          "mine": {
+            "enabled": {
+              "label": "The Mine",
+              "description": "Playable level on the cabinet."
+            }
+          },
+          "lab": {
+            "enabled": {
+              "label": "Genesia Cenote",
+              "description": "Playable level on the cabinet."
+            }
+          },
+          "forge": {
+            "enabled": {
+              "label": "The Foundry",
+              "description": "Playable level on the cabinet."
+            }
+          },
+          "secret": {
+            "enabled": {
+              "label": "Aglaia (secret)",
+              "description": "Secret level unlocked after the three bosses."
+            }
+          }
+        },
+        "ability": {
+          "magnetic_pull": {
+            "enabled": {
+              "label": "Magnetic pull",
+              "description": "The player can pull objects."
+            }
+          },
+          "magnetic_push": {
+            "enabled": {
+              "label": "Magnetic push",
+              "description": "The player can push objects."
+            }
+          },
+          "ultimate": {
+            "enabled": {
+              "label": "Ultimate",
+              "description": "Ultimate ability available."
+            },
+            "cooldownS": {
+              "label": "Ultimate cooldown",
+              "description": "Delay between two ultimates."
+            }
+          },
+          "magnetic": {
+            "range": {
+              "label": "Magnetic range",
+              "description": "Pull and push distance."
+            }
+          }
+        },
+        "game": {
+          "tutorial": {
+            "enabled": {
+              "label": "Tutorial",
+              "description": "Tutorial at the start of a game."
+            }
+          },
+          "reviewQrCode": {
+            "enabled": {
+              "label": "Review QR code",
+              "description": "QR code shown at the end of a game to leave a review."
+            }
+          }
+        },
+        "site": {
+          "reviews": {
+            "enabled": {
+              "label": "Review posting",
+              "description": "Website review form. Off: existing reviews stay visible."
+            }
+          }
+        },
+        "player": {
+          "maxHp": {
+            "label": "Player health",
+            "description": "HP at the start of each level."
+          },
+          "damageMultiplier": {
+            "label": "Player damage",
+            "description": "Multiplies every damage dealt by the player."
+          }
+        },
+        "enemy": {
+          "hpMultiplier": {
+            "label": "Enemy health",
+            "description": "Multiplies enemy HP (bosses excluded)."
+          },
+          "damageMultiplier": {
+            "label": "Enemy damage",
+            "description": "Multiplies damage taken from enemies and bosses."
+          }
+        },
+        "boss": {
+          "proto_skormr": {
+            "hp": {
+              "label": "Proto-Skörmr health",
+              "description": "Cenote boss."
+            }
+          },
+          "war_robot": {
+            "hp": {
+              "label": "War Robot health",
+              "description": "Foundry boss."
+            }
+          },
+          "skatkrormr": {
+            "hp": {
+              "label": "Skatkrörmr health",
+              "description": "Secret level boss."
+            }
+          }
+        },
+        "score": {
+          "killPoints": {
+            "label": "Points per kill",
+            "description": "Score earned per defeated enemy."
+          },
+          "timeBonusMultiplier": {
+            "label": "Time bonus",
+            "description": "Multiplies the end-of-level speed bonus."
+          }
+        }
+      }
+    }
   }
 }

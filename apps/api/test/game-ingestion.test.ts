@@ -1,4 +1,4 @@
-import { MAX_EVENTS_PER_BATCH } from "@ironrune/shared";
+import { configDefaults, MAX_EVENTS_PER_BATCH } from "@ironrune/shared";
 import { eq } from "drizzle-orm";
 import type { FastifyInstance } from "fastify";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
@@ -171,14 +171,14 @@ describe("game ingestion", () => {
 
   describe("cabinet", () => {
     it("serves the game config", async () => {
-      expect((await send("GET", "/config")).json()).toEqual({ version: 0, values: {} });
+      expect((await send("GET", "/config")).json()).toEqual({ version: 0, values: configDefaults() });
       await testDb.connection.db.insert(gameConfig).values([
         { key: "level.secret.enabled", value: false, version: 2 },
         { key: "player.maxHp", value: 100, version: 5 },
       ]);
       expect((await send("GET", "/config")).json()).toEqual({
         version: 5,
-        values: { "level.secret.enabled": false, "player.maxHp": 100 },
+        values: { ...configDefaults(), "level.secret.enabled": false, "player.maxHp": 100 },
       });
     });
 

@@ -5,11 +5,13 @@ import {
   leaderboardQuerySchema,
   leaderboardResponseSchema,
   sessionSummarySchema,
+  siteFeaturesSchema,
   statsOverviewSchema,
 } from "@ironrune/shared";
 import type { FastifyReply } from "fastify";
 import type { FastifyPluginAsyncZod } from "fastify-type-provider-zod";
 import { TtlCache } from "../lib/ttl-cache.js";
+import { getSiteFeatures } from "../services/game-config.js";
 import { getCabinetStatus } from "../services/public/cabinet-status.js";
 import { getLeaderboard } from "../services/public/leaderboard.js";
 import { getSessionSummary } from "../services/public/session-summary.js";
@@ -38,6 +40,16 @@ export const publicRoutes: FastifyPluginAsyncZod<PublicRoutesOptions> = async (a
   app.addHook("onRoute", (route) => {
     route.schema = { tags: ["public"], ...route.schema };
   });
+
+  app.get(
+    "/features",
+    { schema: { summary: "Website switches set in the admin", response: { 200: siteFeaturesSchema } } },
+    // Not cached: a switch must apply at once.
+    async (_req, reply) => {
+      reply.header("cache-control", "no-store");
+      return getSiteFeatures(db());
+    },
+  );
 
   app.get(
     "/leaderboard",

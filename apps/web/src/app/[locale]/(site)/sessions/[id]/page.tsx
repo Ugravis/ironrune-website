@@ -15,6 +15,7 @@ import { getFormatter, getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { ReviewForm } from "@/components/reviews/review-form";
+import { ReviewFormGate } from "@/components/reviews/review-form-gate";
 import { Link } from "@/i18n/navigation";
 import { getSessionSummary } from "@/lib/api";
 
@@ -84,7 +85,9 @@ async function Summary({ params }: { params: PageProps<"/[locale]/sessions/[id]"
           <CardTitle>{t("Reviews.formTitleSession")}</CardTitle>
         </CardHeader>
         <CardContent>
-          <ReviewForm sessionId={session.id} playerTag={session.playerTag} />
+          <ReviewFormGate>
+            <ReviewForm sessionId={session.id} playerTag={session.playerTag} />
+          </ReviewFormGate>
         </CardContent>
       </Card>
     </>

@@ -160,10 +160,12 @@
       "invalid": "Vérifie la note, le pseudo (2 à 24 caractères) et le commentaire (3 à 1000 caractères).",
       "already": "Cette partie a déjà un avis.",
       "rateLimited": "Trop d'avis envoyés, réessaie dans quelques minutes.",
-      "unknownSession": "Partie introuvable."
+      "unknownSession": "Partie introuvable.",
+      "closed": "Les avis sont fermés pour le moment."
     },
     "rank": "{rank, selectordinal, one {#er} other {#e}} au classement",
-    "seeGame": "Voir la partie"
+    "seeGame": "Voir la partie",
+    "closed": "Les avis sont fermés pour le moment."
   },
   "Admin": {
     "metaTitle": "Administration",
@@ -322,6 +324,188 @@
       "magnetic_push": "Répulsion magnétique",
       "ultimate": "Ultime"
     },
-    "duration": "{minutes} min {seconds} s"
+    "duration": "{minutes} min {seconds} s",
+    "switches": {
+      "title": "Interrupteurs",
+      "description": "Activer ou couper des niveaux et fonctionnalités. Appliqué à la borne au prochain battement (≈ 30 s).",
+      "enabled": "Activés",
+      "levelsOn": "Niveaux actifs",
+      "featuresOn": "Fonctionnalités actives",
+      "version": "Version de config",
+      "versionCaption": "Envoyée à la borne à chaque battement",
+      "lastChange": "Dernier changement",
+      "lastChangeCaption": "{by, select, none {Aucun changement} other {Par {by}}}",
+      "never": "Jamais",
+      "on": "Activé {label}",
+      "off": "Coupé {label}",
+      "saved": "Enregistré.",
+      "error": "Enregistrement impossible.",
+      "modified": "Modifié",
+      "updated": "Modifié {time} par {by}"
+    },
+    "balancing": {
+      "title": "Équilibrage",
+      "description": "Variables de jeu envoyées à la borne. Bornes min / max imposées.",
+      "modified": "Variables modifiées",
+      "modifiedCaption": "sur {total} variables",
+      "save": "Enregistrer",
+      "reset": "Défaut",
+      "resetDone": "Valeur par défaut rétablie.",
+      "default": "Défaut : {value}",
+      "range": "{min} – {max}",
+      "saved": "Enregistré.",
+      "error": "Valeur refusée.",
+      "unsaved": "Non enregistré"
+    },
+    "config": {
+      "groups": {
+        "levels": "Niveaux",
+        "abilities": "Capacités",
+        "features": "Borne",
+        "site": "Site web",
+        "player": "Joueur",
+        "enemies": "Ennemis",
+        "bosses": "Boss",
+        "score": "Score"
+      },
+      "units": {
+        "x": "×{value}",
+        "hp": "{value} PV",
+        "s": "{value} s",
+        "m": "{value} m",
+        "pts": "{value} pts",
+        "none": "{value}"
+      },
+      "items": {
+        "level": {
+          "mine": {
+            "enabled": {
+              "label": "La Mine",
+              "description": "Niveau jouable sur la borne."
+            }
+          },
+          "lab": {
+            "enabled": {
+              "label": "Cénote de Génésia",
+              "description": "Niveau jouable sur la borne."
+            }
+          },
+          "forge": {
+            "enabled": {
+              "label": "La Fonderie",
+              "description": "Niveau jouable sur la borne."
+            }
+          },
+          "secret": {
+            "enabled": {
+              "label": "Aglaïa (secret)",
+              "description": "Niveau secret débloqué après les trois boss."
+            }
+          }
+        },
+        "ability": {
+          "magnetic_pull": {
+            "enabled": {
+              "label": "Attraction magnétique",
+              "description": "Le joueur peut attirer les objets."
+            }
+          },
+          "magnetic_push": {
+            "enabled": {
+              "label": "Répulsion magnétique",
+              "description": "Le joueur peut repousser les objets."
+            }
+          },
+          "ultimate": {
+            "enabled": {
+              "label": "Ultime",
+              "description": "Capacité ultime disponible."
+            },
+            "cooldownS": {
+              "label": "Recharge de l'ultime",
+              "description": "Délai entre deux ultimes."
+            }
+          },
+          "magnetic": {
+            "range": {
+              "label": "Portée magnétique",
+              "description": "Distance d'attraction et de répulsion."
+            }
+          }
+        },
+        "game": {
+          "tutorial": {
+            "enabled": {
+              "label": "Tutoriel",
+              "description": "Tutoriel au début de la partie."
+            }
+          },
+          "reviewQrCode": {
+            "enabled": {
+              "label": "QR code d'avis",
+              "description": "QR code affiché en fin de partie pour laisser un avis."
+            }
+          }
+        },
+        "site": {
+          "reviews": {
+            "enabled": {
+              "label": "Dépôt d'avis",
+              "description": "Formulaire d'avis du site. Coupé : les avis existants restent visibles."
+            }
+          }
+        },
+        "player": {
+          "maxHp": {
+            "label": "Points de vie du joueur",
+            "description": "PV au début de chaque niveau."
+          },
+          "damageMultiplier": {
+            "label": "Dégâts du joueur",
+            "description": "Multiplie tous les dégâts infligés par le joueur."
+          }
+        },
+        "enemy": {
+          "hpMultiplier": {
+            "label": "PV des ennemis",
+            "description": "Multiplie les PV des ennemis (hors boss)."
+          },
+          "damageMultiplier": {
+            "label": "Dégâts des ennemis",
+            "description": "Multiplie les dégâts reçus des ennemis et boss."
+          }
+        },
+        "boss": {
+          "proto_skormr": {
+            "hp": {
+              "label": "PV de Proto-Skörmr",
+              "description": "Boss du Cénote."
+            }
+          },
+          "war_robot": {
+            "hp": {
+              "label": "PV du Robot de guerre",
+              "description": "Boss de la Fonderie."
+            }
+          },
+          "skatkrormr": {
+            "hp": {
+              "label": "PV de Skatkrörmr",
+              "description": "Boss du niveau secret."
+            }
+          }
+        },
+        "score": {
+          "killPoints": {
+            "label": "Points par ennemi",
+            "description": "Score gagné pour chaque ennemi vaincu."
+          },
+          "timeBonusMultiplier": {
+            "label": "Bonus de temps",
+            "description": "Multiplie le bonus de fin de niveau lié à la rapidité."
+          }
+        }
+      }
+    }
   }
 }
