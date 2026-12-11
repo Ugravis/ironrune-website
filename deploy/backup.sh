@@ -3,6 +3,7 @@
 # Cron (/etc/cron.d/ironrune-backup): 30 3 * * * root /opt/ironrune/backup.sh >> /var/log/ironrune-backup.log 2>&1
 # Restore: docker compose -f docker-compose.prod.yml exec -T db pg_restore -U ironrune -d ironrune --clean --if-exists < FILE
 set -eu
+umask 077 # dumps hold password hashes
 cd "$(dirname "$0")"
 dir=${BACKUP_DIR:-/opt/backups/ironrune}
 mkdir -p "$dir"
