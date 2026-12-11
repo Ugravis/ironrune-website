@@ -178,6 +178,7 @@
       "switches": "Interrupteurs",
       "balancing": "Équilibrage",
       "team": "Équipe",
+      "audit": "Journal",
       "account": "Mon compte",
       "groupAnalytics": "Analyse",
       "groupGame": "Jeu",
@@ -661,6 +662,53 @@
         "mismatch": "Les deux mots de passe ne correspondent pas.",
         "same": "Le nouveau mot de passe doit être différent de l'actuel.",
         "generic": "Mise à jour impossible pour le moment."
+      }
+    },
+    "audit": {
+      "title": "Journal des actions",
+      "description": "Qui a fait quoi dans l'administration, du plus récent au plus ancien.",
+      "filter": "Filtrer par catégorie",
+      "date": "Date",
+      "admin": "Admin",
+      "action": "Action",
+      "target": "Cible",
+      "details": "Détails",
+      "empty": "Aucune action enregistrée.",
+      "groups": {
+        "all": "Tout",
+        "auth": "Connexion",
+        "admin": "Comptes",
+        "invitation": "Invitations",
+        "config": "Jeu",
+        "review": "Avis",
+        "tag": "Tags"
+      },
+      "actions": {
+        "auth": {
+          "sign_in": "Connexion",
+          "password_change": "Mot de passe changé"
+        },
+        "admin": {
+          "invite": "Invitation créée",
+          "join": "Compte créé (invitation)",
+          "remove": "Admin retiré"
+        },
+        "invitation": {
+          "revoke": "Invitation révoquée"
+        },
+        "config": {
+          "update": "Réglage modifié",
+          "reset": "Réglage réinitialisé"
+        },
+        "review": {
+          "moderate": "Avis modéré",
+          "delete": "Avis supprimé"
+        },
+        "tag": {
+          "visibility": "Visibilité du tag",
+          "ban": "Tag banni",
+          "unban": "Bannissement levé"
+        }
       }
     }
   }

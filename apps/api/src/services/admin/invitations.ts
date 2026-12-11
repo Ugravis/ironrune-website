@@ -10,6 +10,7 @@ import { createHash, randomBytes } from "node:crypto";
 import { createAdminAccount, type AdminAuth } from "../../auth/admin-auth.js";
 import type { Database } from "../../db/client.js";
 import { adminInvitations, users } from "../../db/schema/index.js";
+import { recordAudit } from "./audit.js";
 
 export const INVITATION_TTL_MS = 7 * 24 * 60 * 60 * 1000;
 
@@ -90,6 +91,7 @@ export async function acceptInvitation(
   const [existing] = await db.select({ id: users.id }).from(users).where(eq(users.email, row.email));
   if (existing) return { ok: false, error: "already_admin" };
 
-  await createAdminAccount(auth, { email: row.email, name: input.name, password: input.password });
+  const user = await createAdminAccount(auth, { email: row.email, name: input.name, password: input.password });
+  await recordAudit(db, { admin: user, action: "admin.join", target: user.email });
   return { ok: true, email: row.email };
 }

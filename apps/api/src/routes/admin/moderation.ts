@@ -45,6 +45,7 @@ export const moderationRoutes: FastifyPluginAsyncZod = async (app) => {
   app.patch(
     "/reviews/:id",
     {
+      config: { audit: "review.moderate" },
       schema: {
         summary: "Approve or reject a review",
         params: idParamsSchema,
@@ -60,7 +61,7 @@ export const moderationRoutes: FastifyPluginAsyncZod = async (app) => {
 
   app.delete(
     "/reviews/:id",
-    { schema: { summary: "Delete a review", params: idParamsSchema, response: { 204: z.null(), 404: errorResponseSchema } } },
+    { config: { audit: "review.delete" }, schema: { summary: "Delete a review", params: idParamsSchema, response: { 204: z.null(), 404: errorResponseSchema } } },
     async (req, reply) => {
       if (!(await deleteReview(db(), req.params.id))) return reply.code(404).send(notFound("Unknown review"));
       return reply.code(204).send(null);
@@ -78,6 +79,7 @@ export const moderationRoutes: FastifyPluginAsyncZod = async (app) => {
   app.patch(
     "/sessions/:id/tag",
     {
+      config: { audit: "tag.visibility" },
       schema: {
         summary: "Hide or show the player tag of a game",
         params: idParamsSchema,
@@ -100,6 +102,7 @@ export const moderationRoutes: FastifyPluginAsyncZod = async (app) => {
   app.post(
     "/banned-tags",
     {
+      config: { audit: "tag.ban" },
       schema: {
         summary: "Ban a tag (hides past and future games under it)",
         body: bannedTagCreateSchema,
@@ -115,6 +118,7 @@ export const moderationRoutes: FastifyPluginAsyncZod = async (app) => {
   app.delete(
     "/banned-tags/:tag",
     {
+      config: { audit: "tag.unban" },
       schema: {
         summary: "Lift a ban (games under the tag become visible)",
         params: bannedTagParamsSchema,

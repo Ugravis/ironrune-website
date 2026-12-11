@@ -22,6 +22,7 @@ export const configRoutes: FastifyPluginAsyncZod = async (app) => {
   app.put(
     "/config/:key",
     {
+      config: { audit: "config.update" },
       schema: {
         summary: "Change a switch or a variable (bumps the config version)",
         params: configKeyParamsSchema,
@@ -39,6 +40,7 @@ export const configRoutes: FastifyPluginAsyncZod = async (app) => {
   app.delete(
     "/config/:key",
     {
+      config: { audit: "config.reset" },
       schema: {
         summary: "Reset a switch or a variable to its default",
         params: configKeyParamsSchema,

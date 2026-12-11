@@ -1,7 +1,9 @@
 import { errorResponseSchema } from "@ironrune/shared";
 import type { FastifyPluginAsyncZod } from "fastify-type-provider-zod";
 import { requireAdmin } from "../../plugins/admin-auth.js";
+import { registerAuditHook } from "../../plugins/audit.js";
 import { accountRoutes } from "./accounts.js";
+import { auditRoutes } from "./audit.js";
 import { configRoutes } from "./config.js";
 import { gameRoutes } from "./games.js";
 import { moderationRoutes } from "./moderation.js";
@@ -17,6 +19,7 @@ export interface AdminRoutesOptions {
 /** Admin API, mounted at `/v1/admin`: every route needs an admin session cookie. */
 export const adminRoutes: FastifyPluginAsyncZod<AdminRoutesOptions> = async (app, opts) => {
   app.addHook("onRequest", requireAdmin(opts.trustedOrigins));
+  registerAuditHook(app);
   app.addHook("onRoute", (route) => {
     route.schema = {
       tags: ["admin"],
@@ -37,4 +40,5 @@ export const adminRoutes: FastifyPluginAsyncZod<AdminRoutesOptions> = async (app
   await app.register(configRoutes);
   await app.register(moderationRoutes);
   await app.register(gameRoutes, { timezone: opts.timezone });
+  await app.register(auditRoutes);
 };
