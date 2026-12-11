@@ -1,0 +1,848 @@
+{
+  "Metadata": {
+    "title": "IronRune",
+    "description": "Magnetic adventure game on an arcade cabinet. Defeat the three Pillars of corrosion."
+  },
+  "Nav": {
+    "label": "Main navigation",
+    "home": "Home",
+    "leaderboard": "Leaderboard",
+    "stats": "Stats",
+    "reviews": "Reviews",
+    "bestiary": "Bestiary",
+    "team": "Team",
+    "theme": "Toggle theme",
+    "menu": "Menu"
+  },
+  "LocaleSwitcher": {
+    "label": "Language",
+    "fr": "Français",
+    "en": "English"
+  },
+  "Footer": {
+    "tagline": "Magnetic adventure game for arcade cabinets. Face the three Pillars of corrosion.",
+    "pages": "Pages",
+    "play": "Play",
+    "project": "The project",
+    "sparkly": "Sparkly page",
+    "github": "GitHub",
+    "mmi": "BUT MMI · IUT de Troyes",
+    "team": "Developed by",
+    "arcade": "Game built for the custom arcade cabinet of IUT de Troyes, MMI department",
+    "version": "Website v{version}"
+  },
+  "Common": {
+    "unavailable": "Data unavailable right now.",
+    "seeAll": "See all",
+    "empty": "No games recorded yet."
+  },
+  "Home": {
+    "tagline": "The last of the ancients awakens.",
+    "cta": "Play",
+    "ctaSecondary": "Leaderboard",
+    "pitchTitle": "The game",
+    "pitch": "A 3D adventure on an arcade cabinet. Play the last of the ancients and master magnetism: pull, throw and blow up corrupted machines. Three dungeons, three Pillars to bring down, and a fourth that only reveals itself to the most stubborn.",
+    "liveTitle": "Live cabinet",
+    "topTitle": "Top 5",
+    "statsTitle": "By the numbers",
+    "reviewsTitle": "Latest reviews",
+    "bestiaryTitle": "Bestiary",
+    "teamTitle": "The team"
+  },
+  "Dungeons": {
+    "mine": "An extraction site lost in misty fjords. Difficulty: easy.",
+    "lab": "The ruined lab of the ancients, where Proto-Skörmr sleeps. Difficulty: medium.",
+    "forge": "A military alloy forge and its war robot. Difficulty: hard.",
+    "secret": "The city of the ancients. Unlocks after the three Pillars."
+  },
+  "Cabinet": {
+    "playing": "Game in progress",
+    "idle": "Online, free to play",
+    "offline": "Offline",
+    "lastSeen": "Last signal: {time}",
+    "attendanceTitle": "Attendance",
+    "attendanceDescription": "Games started per hour, over the last {days} days.",
+    "games": "Games",
+    "hour": "{hour}:00",
+    "perHour": "Games per hour",
+    "peak": "Peak: {count, plural, one {# game} other {# games}}",
+    "barTitle": "{hour}:00 · {count, plural, one {# game} other {# games}}"
+  },
+  "Leaderboard": {
+    "title": "Leaderboard",
+    "description": "The best scores on the cabinet, overall or per level.",
+    "scope": "Level",
+    "global": "Overall",
+    "period": "Period",
+    "periods": {
+      "all": "All time",
+      "month": "This month",
+      "week": "This week"
+    },
+    "rank": "Rank",
+    "player": "Player",
+    "score": "Score",
+    "date": "Date"
+  },
+  "Play": {
+    "title": "Play",
+    "description": "Play right in your browser.",
+    "comingSoon": "Web support coming soon"
+  },
+  "Stats": {
+    "title": "Stats",
+    "description": "What happens on the cabinet, in numbers.",
+    "gamesPlayed": "Games played",
+    "playTime": "Play time",
+    "enemiesKilled": "Enemies taken apart",
+    "bossesDefeated": "Bosses defeated",
+    "bestScore": "Best score",
+    "deadliestFoe": "Deadliest foe",
+    "deadliestLevel": "Deadliest level",
+    "deaths": "{count, plural, one {# death} other {# deaths}}",
+    "none": "Nobody has fallen yet.",
+    "recordsTitle": "Records",
+    "cabinetTitle": "The cabinet",
+    "bestScoreHint": "The score to beat on the cabinet."
+  },
+  "Session": {
+    "title": "Game summary",
+    "description": "The details of a game played on the IronRune cabinet.",
+    "notFoundTitle": "Game not found",
+    "notFoundText": "This link does not match any recorded game.",
+    "anonymous": "Anonymous player",
+    "finalScore": "Final score",
+    "rank": "Overall rank",
+    "outcome": "Outcome",
+    "startedAt": "Played on",
+    "inProgress": "In progress",
+    "levels": "Levels",
+    "level": "Level",
+    "score": "Score",
+    "duration": "Duration",
+    "damageDealt": "Damage dealt",
+    "damageTaken": "Damage taken",
+    "kills": "Kills",
+    "bosses": "Bosses defeated",
+    "noBoss": "No boss defeated.",
+    "backToLeaderboard": "Back to the leaderboard"
+  },
+  "NotFound": {
+    "title": "Page not found",
+    "back": "Back to home",
+    "text": "This page got pulled away by a magnetic field. It does not exist, or no longer does."
+  },
+  "Levels": {
+    "lobby": "The Town",
+    "mine": "The Mine",
+    "lab": "Genesia Cenote",
+    "forge": "The Foundry",
+    "secret": "Aglaia"
+  },
+  "Foes": {
+    "surveillance": "Surveillance robot",
+    "miner": "Mining robot",
+    "intervention": "Response robot",
+    "forger": "Forger",
+    "carrier": "Carrier",
+    "crusher": "Crusher",
+    "founder": "Founder",
+    "guardian_light": "Guardian (light)",
+    "guardian_heavy": "Guardian (heavy)",
+    "proto_skormr": "Proto-Skörmr",
+    "war_robot": "War robot",
+    "skatkrormr": "Skatkrörmr",
+    "environment": "The environment"
+  },
+  "SessionOutcomes": {
+    "completed": "Completed",
+    "game_over": "Game over",
+    "abandoned": "Abandoned"
+  },
+  "LevelOutcomes": {
+    "cleared": "Cleared",
+    "died": "Died",
+    "abandoned": "Abandoned"
+  },
+  "Reviews": {
+    "title": "Reviews",
+    "description": "What players think of IronRune.",
+    "summary": "{average} / 5 · {total, plural, one {# review} other {# reviews}}",
+    "empty": "No reviews yet. Be the first!",
+    "latest": "Latest reviews",
+    "formTitle": "Leave a review",
+    "formTitleSession": "Your review of this game",
+    "rating": "Rating",
+    "ratingValue": "{value, plural, one {# star} other {# stars}}",
+    "body": "Comment",
+    "bodyPlaceholder": "What did you think of the game?",
+    "authorName": "Name",
+    "signedAs": "Signed {tag}, with a link to your game.",
+    "submit": "Post",
+    "submitting": "Posting…",
+    "success": "Thanks, your review is sent! It shows here once published.",
+    "errors": {
+      "generic": "Could not send it, try again later.",
+      "invalid": "Check the rating, the name (2 to 24 characters) and the comment (3 to 1000 characters).",
+      "already": "This game already has a review.",
+      "rateLimited": "Too many reviews sent, try again in a few minutes.",
+      "unknownSession": "Game not found.",
+      "closed": "Reviews are closed for now."
+    },
+    "rank": "{rank, selectordinal, one {#st} two {#nd} few {#rd} other {#th}} on the leaderboard",
+    "seeGame": "See the game",
+    "closed": "Reviews are closed for now.",
+    "count": "{total, plural, one {# review} other {# reviews}}"
+  },
+  "Admin": {
+    "metaTitle": "Admin",
+    "nav": {
+      "label": "Admin navigation",
+      "overview": "Overview",
+      "traffic": "Traffic",
+      "games": "Games",
+      "heatmaps": "Heatmaps",
+      "moderation": "Moderation",
+      "switches": "Switches",
+      "balancing": "Balancing",
+      "team": "Team",
+      "audit": "Audit log",
+      "account": "My account",
+      "groupAnalytics": "Analytics",
+      "groupGame": "Game",
+      "groupCommunity": "Community",
+      "groupSettings": "Settings",
+      "viewSite": "View site",
+      "signOut": "Sign out",
+      "toggle": "Toggle menu"
+    },
+    "login": {
+      "title": "Sign in",
+      "description": "Reserved for the IronRune team.",
+      "email": "Email",
+      "password": "Password",
+      "submit": "Sign in",
+      "submitting": "Signing in…",
+      "invalid": "Wrong email or password.",
+      "rateLimited": "Too many attempts. Try again in a few minutes.",
+      "generic": "Cannot sign in right now."
+    },
+    "invite": {
+      "title": "Join the admin team",
+      "description": "Invitation for {email}. Pick your name and password.",
+      "name": "Name",
+      "password": "Password",
+      "passwordHint": "At least {min} characters.",
+      "submit": "Create my account",
+      "submitting": "Creating…",
+      "invalid": "This invite link is invalid, already used or expired.",
+      "generic": "Cannot create the account right now.",
+      "weakPassword": "The password needs at least {min} characters."
+    },
+    "overview": {
+      "title": "Overview",
+      "description": "Welcome, {name}. The cabinet's activity at a glance.",
+      "games": "Games",
+      "players": "Players",
+      "avgDuration": "Average length",
+      "completionRate": "Win rate",
+      "gamesCaption": "{best, select, none {No score in this period} other {Best score: {best}}}",
+      "playersCaption": "Distinct tags (estimate)",
+      "durationCaption": "{time} played in total",
+      "completionCaption": "Games played to the end",
+      "chartTitle": "Games per day",
+      "chartCompleted": "Won",
+      "chartOther": "Other",
+      "levels": "Progress per level",
+      "level": "Level",
+      "runs": "Attempts",
+      "cleared": "Cleared",
+      "died": "Deaths",
+      "abandoned": "Quits",
+      "clearTime": "Avg. time",
+      "deaths": "Causes of death",
+      "abilities": "Abilities used",
+      "outcomes": "Game outcomes",
+      "inProgress": "In progress",
+      "cabinets": "Cabinets",
+      "online": "Online",
+      "offline": "Offline",
+      "playing": "Playing",
+      "lastSeen": "Seen {time}",
+      "neverSeen": "Never seen",
+      "noData": "No data in this period."
+    },
+    "team": {
+      "title": "Team",
+      "description": "Admin accounts and invite links.",
+      "admins": "Admins",
+      "name": "Name",
+      "email": "Email",
+      "since": "Since",
+      "you": "you",
+      "remove": "Remove",
+      "removeConfirm": "Remove {email} from the admin team?",
+      "removed": "Account removed.",
+      "invitations": "Pending invitations",
+      "noInvitations": "No pending invitations.",
+      "expires": "Expires",
+      "revoke": "Revoke",
+      "revoked": "Invitation revoked.",
+      "inviteTitle": "Invite an admin",
+      "inviteDescription": "Creates a single-use link, valid for 7 days, that you send yourself.",
+      "invite": "Create link",
+      "inviting": "Creating…",
+      "linkReady": "Invite link",
+      "linkWarning": "Copy it now: it will not be shown again.",
+      "copy": "Copy",
+      "copied": "Copied!",
+      "errors": {
+        "already_admin": "This email already has an account.",
+        "self": "You cannot remove your own account.",
+        "last_admin": "The last admin cannot be removed.",
+        "invalid": "Invalid email.",
+        "generic": "Cannot do that right now."
+      }
+    },
+    "common": {
+      "unavailable": "Data unavailable right now.",
+      "cancel": "Cancel",
+      "confirm": "Confirm",
+      "actions": "Actions"
+    },
+    "delta": {
+      "vsPrevious": "vs previous period"
+    },
+    "period": {
+      "label": "Period",
+      "days": "{days} d",
+      "last": "Last {days} days"
+    },
+    "traffic": {
+      "title": "Traffic",
+      "description": "Public site visits: no cookie, no third-party tool.",
+      "views": "Page views",
+      "visits": "Visits",
+      "viewsPerVisit": "Pages per visit",
+      "topPage": "Top page",
+      "viewsCaption": "{count, plural, =0 {No views in the previous period} other {Against # in the previous period}}",
+      "visitsCaption": "Unique visitors per day, added up",
+      "perVisitCaption": "{views} views for {visits} visits",
+      "topPageCaption": "{count, plural, =0 {No views} one {# view} other {# views}}",
+      "none": "—",
+      "chartTitle": "Views and visits per day",
+      "pages": "Top pages",
+      "path": "Page",
+      "referrers": "Referrers",
+      "noReferrers": "No referrer in this period.",
+      "devices": "Devices",
+      "locales": "Languages",
+      "noData": "No visits in this period.",
+      "deviceNames": {
+        "mobile": "Mobile",
+        "tablet": "Tablet",
+        "desktop": "Desktop"
+      },
+      "localeNames": {
+        "fr": "French",
+        "en": "English"
+      }
+    },
+    "abilities": {
+      "basic": "Basic attack",
+      "magnetic_pull": "Magnetic pull",
+      "magnetic_push": "Magnetic push",
+      "ultimate": "Ultimate"
+    },
+    "duration": "{minutes} min {seconds} s",
+    "switches": {
+      "title": "Switches",
+      "description": "Turn levels and features on or off. Applied to the cabinet at its next heartbeat (≈ 30 s).",
+      "enabled": "On",
+      "levelsOn": "Levels on",
+      "featuresOn": "Features on",
+      "version": "Config version",
+      "versionCaption": "Sent to the cabinet on every heartbeat",
+      "lastChange": "Last change",
+      "lastChangeCaption": "{by, select, none {No change yet} other {By {by}}}",
+      "never": "Never",
+      "on": "Turned on {label}",
+      "off": "Turned off {label}",
+      "saved": "Saved.",
+      "error": "Cannot save.",
+      "modified": "Changed",
+      "updated": "Changed {time} by {by}"
+    },
+    "balancing": {
+      "title": "Balancing",
+      "description": "Game variables sent to the cabinet. Min / max bounds enforced.",
+      "modified": "Changed variables",
+      "modifiedCaption": "out of {total} variables",
+      "save": "Save",
+      "reset": "Default",
+      "resetDone": "Default value restored.",
+      "default": "Default: {value}",
+      "range": "{min} – {max}",
+      "saved": "Saved.",
+      "error": "Value refused.",
+      "unsaved": "Not saved"
+    },
+    "config": {
+      "groups": {
+        "levels": "Levels",
+        "abilities": "Abilities",
+        "features": "Cabinet",
+        "site": "Website",
+        "player": "Player",
+        "enemies": "Enemies",
+        "bosses": "Bosses",
+        "score": "Score"
+      },
+      "units": {
+        "x": "×{value}",
+        "hp": "{value} HP",
+        "s": "{value} s",
+        "m": "{value} m",
+        "pts": "{value} pts",
+        "none": "{value}"
+      },
+      "items": {
+        "level": {
+          "mine": {
+            "enabled": {
+              "label": "The Mine",
+              "description": "Playable level on the cabinet."
+            }
+          },
+          "lab": {
+            "enabled": {
+              "label": "Genesia Cenote",
+              "description": "Playable level on the cabinet."
+            }
+          },
+          "forge": {
+            "enabled": {
+              "label": "The Foundry",
+              "description": "Playable level on the cabinet."
+            }
+          },
+          "secret": {
+            "enabled": {
+              "label": "Aglaia (secret)",
+              "description": "Secret level unlocked after the three bosses."
+            }
+          }
+        },
+        "ability": {
+          "magnetic_pull": {
+            "enabled": {
+              "label": "Magnetic pull",
+              "description": "The player can pull objects."
+            }
+          },
+          "magnetic_push": {
+            "enabled": {
+              "label": "Magnetic push",
+              "description": "The player can push objects."
+            }
+          },
+          "ultimate": {
+            "enabled": {
+              "label": "Ultimate",
+              "description": "Ultimate ability available."
+            },
+            "cooldownS": {
+              "label": "Ultimate cooldown",
+              "description": "Delay between two ultimates."
+            }
+          },
+          "magnetic": {
+            "range": {
+              "label": "Magnetic range",
+              "description": "Pull and push distance."
+            }
+          }
+        },
+        "game": {
+          "tutorial": {
+            "enabled": {
+              "label": "Tutorial",
+              "description": "Tutorial at the start of a game."
+            }
+          },
+          "reviewQrCode": {
+            "enabled": {
+              "label": "Review QR code",
+              "description": "QR code shown at the end of a game to leave a review."
+            }
+          }
+        },
+        "site": {
+          "reviews": {
+            "enabled": {
+              "label": "Review posting",
+              "description": "Website review form. Off: existing reviews stay visible."
+            },
+            "premoderation": {
+              "label": "Review pre-moderation",
+              "description": "New reviews wait for approval before being published."
+            }
+          }
+        },
+        "player": {
+          "maxHp": {
+            "label": "Player health",
+            "description": "HP at the start of each level."
+          },
+          "damageMultiplier": {
+            "label": "Player damage",
+            "description": "Multiplies every damage dealt by the player."
+          }
+        },
+        "enemy": {
+          "hpMultiplier": {
+            "label": "Enemy health",
+            "description": "Multiplies enemy HP (bosses excluded)."
+          },
+          "damageMultiplier": {
+            "label": "Enemy damage",
+            "description": "Multiplies damage taken from enemies and bosses."
+          }
+        },
+        "boss": {
+          "proto_skormr": {
+            "hp": {
+              "label": "Proto-Skörmr health",
+              "description": "Cenote boss."
+            }
+          },
+          "war_robot": {
+            "hp": {
+              "label": "War Robot health",
+              "description": "Foundry boss."
+            }
+          },
+          "skatkrormr": {
+            "hp": {
+              "label": "Skatkrörmr health",
+              "description": "Secret level boss."
+            }
+          }
+        },
+        "score": {
+          "killPoints": {
+            "label": "Points per kill",
+            "description": "Score earned per defeated enemy."
+          },
+          "timeBonusMultiplier": {
+            "label": "Time bonus",
+            "description": "Multiplies the end-of-level speed bonus."
+          }
+        }
+      }
+    },
+    "moderation": {
+      "title": "Moderation",
+      "description": "Player reviews and tags shown on the public site. Public pages update within a minute.",
+      "tabs": {
+        "label": "Sections",
+        "reviews": "Reviews",
+        "tags": "Player tags"
+      },
+      "pending": "Pending",
+      "approved": "Published",
+      "rejected": "Hidden",
+      "all": "All",
+      "pendingCaption": "{premoderation, select, true {Pre-moderation on} other {Published at once (pre-moderation off)}}",
+      "approvedCaption": "{average, select, none {No rating} other {Average rating {average} / 5}}",
+      "rejectedCaption": "Removed from the site, kept here",
+      "filter": "Filter by status",
+      "empty": "No reviews here.",
+      "approve": "Publish",
+      "reject": "Hide",
+      "delete": "Delete",
+      "deleteConfirm": "Delete this review for good?",
+      "approvedDone": "Review published.",
+      "rejectedDone": "Review hidden.",
+      "deletedDone": "Review deleted.",
+      "error": "Cannot do that right now.",
+      "guest": "Guest",
+      "hiddenTag": "hidden tag",
+      "game": "View game",
+      "stars": "{value} stars out of 5",
+      "status": {
+        "pending": "Pending",
+        "approved": "Published",
+        "rejected": "Hidden"
+      },
+      "page": "Page {page} of {pages}",
+      "previous": "Previous",
+      "next": "Next",
+      "hiddenGames": "Hidden games",
+      "hiddenGamesCaption": "Tag hidden from the leaderboard and public pages",
+      "bannedCount": "Banned tags",
+      "bannedCaption": "Hidden automatically, past and future",
+      "search": "Search a tag",
+      "searchPlaceholder": "ABC",
+      "searchSubmit": "Search",
+      "onlyHidden": "Hidden only",
+      "tag": "Tag",
+      "score": "Score",
+      "date": "Date",
+      "visibility": "Visibility",
+      "visible": "Visible",
+      "hidden": "Hidden",
+      "banned": "Banned",
+      "hide": "Hide",
+      "show": "Show",
+      "hiddenDone": "Tag hidden.",
+      "shownDone": "Tag shown.",
+      "noGames": "No tagged games.",
+      "bannedTitle": "Banned tags",
+      "bannedEmpty": "No banned tags.",
+      "ban": "Ban",
+      "banPlaceholder": "Tag (3 letters)",
+      "banDone": "Tag banned: its games are hidden.",
+      "unban": "Lift the ban on {tag}",
+      "unbanDone": "Ban lifted.",
+      "banInvalid": "3 letters A-Z expected.",
+      "bannedBy": "by {by}",
+      "inProgress": "In progress"
+    },
+    "games": {
+      "title": "Games",
+      "description": "Every game played on the cabinets, with full details.",
+      "today": "Today",
+      "todayCaption": "Games started since midnight",
+      "inProgress": "In progress",
+      "inProgressCaption": "Games not over yet",
+      "avgScore": "Average score",
+      "avgScoreCaption": "Finished games",
+      "avgDuration": "Average length",
+      "avgDurationCaption": "From start to end",
+      "filter": "Filter by outcome",
+      "all": "All",
+      "searchTag": "Tag",
+      "search": "Search",
+      "date": "Start",
+      "tag": "Tag",
+      "outcome": "Outcome",
+      "score": "Score",
+      "duration": "Length",
+      "levels": "Levels",
+      "cabinet": "Cabinet",
+      "noGames": "No games.",
+      "noTag": "No tag",
+      "inProgressBadge": "In progress",
+      "back": "All games",
+      "detailTitle": "Game {tag}",
+      "version": "Version {version}",
+      "publicPage": "Public page",
+      "runs": "Run by run",
+      "runScore": "{score} pts",
+      "kills": "{count, plural, =0 {No enemies} one {# enemy} other {# enemies}}",
+      "damage": "Damage {dealt} dealt · {taken} taken",
+      "noRuns": "No level started.",
+      "map": "Paths (top view)",
+      "mapCaption": "Start ● · end ■",
+      "noPath": "No positions recorded.",
+      "events": "Events",
+      "eventsTruncated": "Only the first {max} events are shown.",
+      "eventType": "Type",
+      "time": "Time",
+      "level": "Level",
+      "details": "Details",
+      "allTypes": "All types",
+      "allLevels": "All levels",
+      "noEvents": "No events.",
+      "review": "Review left",
+      "noReview": "No review for this game.",
+      "showMore": "Show more",
+      "eventTypes": {
+        "enemy_killed": "Enemy killed",
+        "player_hit": "Player hit",
+        "player_died": "Player died",
+        "ability_used": "Ability",
+        "object_thrown": "Object thrown",
+        "zone_entered": "Zone",
+        "boss_phase": "Boss phase"
+      },
+      "tagHiddenBadge": "Tag hidden",
+      "export": "Export CSV"
+    },
+    "account": {
+      "title": "My account",
+      "description": "Your profile and password.",
+      "profile": "Profile",
+      "name": "Name",
+      "email": "Email",
+      "changePassword": "Change password",
+      "passwordDescription": "Your other sessions (other browsers, devices) will be signed out.",
+      "currentPassword": "Current password",
+      "newPassword": "New password",
+      "confirmPassword": "Confirm new password",
+      "passwordHint": "At least {min} characters.",
+      "submit": "Update",
+      "submitting": "Updating…",
+      "saved": "Password updated.",
+      "errors": {
+        "wrong_password": "Current password is incorrect.",
+        "weak": "The new password needs at least {min} characters.",
+        "mismatch": "The two passwords do not match.",
+        "same": "The new password must differ from the current one.",
+        "generic": "Could not update the password right now."
+      }
+    },
+    "audit": {
+      "title": "Audit log",
+      "description": "Who did what in the admin, newest first.",
+      "filter": "Filter by category",
+      "date": "Date",
+      "admin": "Admin",
+      "action": "Action",
+      "target": "Target",
+      "details": "Details",
+      "empty": "No action recorded.",
+      "groups": {
+        "all": "All",
+        "auth": "Sign-in",
+        "admin": "Accounts",
+        "invitation": "Invitations",
+        "config": "Game",
+        "review": "Reviews",
+        "tag": "Tags",
+        "games": "Exports"
+      },
+      "actions": {
+        "auth": {
+          "sign_in": "Signed in",
+          "password_change": "Password changed"
+        },
+        "admin": {
+          "invite": "Invite link created",
+          "join": "Account created (invite)",
+          "remove": "Admin removed"
+        },
+        "invitation": {
+          "revoke": "Invite link revoked"
+        },
+        "config": {
+          "update": "Setting changed",
+          "reset": "Setting reset"
+        },
+        "review": {
+          "moderate": "Review moderated",
+          "delete": "Review deleted"
+        },
+        "tag": {
+          "visibility": "Tag visibility",
+          "ban": "Tag banned",
+          "unban": "Ban lifted"
+        },
+        "games": {
+          "export": "Games CSV export"
+        }
+      }
+    },
+    "heatmaps": {
+      "title": "Heatmaps",
+      "description": "Where players go, kill and die, across every game, level by level.",
+      "level": "Level",
+      "layer": "Layer",
+      "layers": {
+        "presence": "Presence",
+        "kills": "Enemies killed",
+        "deaths": "Deaths"
+      },
+      "runs": "Runs analysed",
+      "runsCaption": "{level} runs in the period",
+      "points": "Points",
+      "pointsCaption": {
+        "presence": "Positions sampled (~1 per second)",
+        "kills": "Kills with a position",
+        "deaths": "Deaths with a position"
+      },
+      "hottest": "Hottest cell",
+      "hottestCaption": "Points in one {size} m cell",
+      "mapTitle": "{layer} · {level}",
+      "empty": "No data for this level in the period yet.",
+      "legend": "Points per cell",
+      "orientation": "Top-down view: x to the right, z up.",
+      "cellTitle": "{count, plural, one {# point} other {# points}}",
+      "hotspots": "Busiest cells",
+      "xRange": "x (m)",
+      "zRange": "z (m)",
+      "count": "Points"
+    }
+  },
+  "Bestiary": {
+    "title": "Bestiary",
+    "description": "The corrupted machines guarding the mining sites. Spin them around, watch them move.",
+    "health": "Health",
+    "speed": "Speed",
+    "numbers": "Numbers",
+    "habitat": "Where to find it",
+    "attack": "Attack",
+    "animations": "Animations",
+    "hint": "Drag to rotate the model.",
+    "previous": "Previous enemy",
+    "next": "Next enemy",
+    "show": "Show {name}",
+    "details": "See the entry",
+    "loading": "Loading 3D model…",
+    "anims": {
+      "Idle": "Idle",
+      "Walk": "Walk",
+      "Move": "Move",
+      "Chase": "Chase",
+      "Idle_Walk": "Patrol",
+      "Charge": "Charge",
+      "Lift": "Lift",
+      "Attack_Slam": "Slam",
+      "Attack_Sweep": "Sweep",
+      "Attack_Punch": "Punch",
+      "Death": "Death",
+      "Attack_Shred": "Shred"
+    },
+    "entries": {
+      "forger": {
+        "lore": "A kind of cyclops ogre rebuilt with machinery. Few in number, they hold the Foundry's workshops.",
+        "attack": "Slow but very tough, it crushes anything within reach of its huge hammer."
+      },
+      "carrier": {
+        "lore": "A small tracked robot with little arms and a tray. They swarm the storage areas.",
+        "attack": "Fragile but numerous, it charges straight into its target."
+      },
+      "founder": {
+        "lore": "A huge rusted robot guarding the Foundry. You only ever meet one, and that is plenty.",
+        "attack": "Extremely slow, but every punch can knock you out."
+      },
+      "crusher": {
+        "lore": "The carrier's heavier cousin, guarding the scrapyard at the Foundry's entrance.",
+        "attack": "Slower, it rolls in and drags you into its shredder."
+      }
+    },
+    "strike": "Click to strike!",
+    "ko": "K.O.",
+    "crit": "Crit",
+    "hp": "HP",
+    "soon": "Coming soon",
+    "fight": "Hit it, it will get back up."
+  },
+  "Team": {
+    "title": "The team",
+    "description": "Three MMI students behind IronRune, from the game to this site.",
+    "projectTitle": "The project",
+    "projectIntro": "IronRune is a 3D adventure game made for the custom arcade cabinet of the IUT de Troyes, as part of the <mmi>BUT in Multimedia and Internet (MMI)</mmi>.",
+    "projectSite": "Every game played on the cabinet is sent to this site: leaderboard, stats, game summaries and player reviews update live.",
+    "factDevs": "Developers",
+    "factLevels": "Levels",
+    "factFoes": "3D enemies",
+    "membersTitle": "Built by",
+    "linkedin": "{name}'s LinkedIn profile",
+    "moreTitle": "See more",
+    "moreText": "Screenshots, behind the scenes and project details are on its Sparkly page.",
+    "sparkly": "Sparkly page",
+    "github": "Site source code"
+  }
+}

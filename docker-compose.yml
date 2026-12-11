@@ -1,0 +1,68 @@
+# Dev stack. Run: docker compose up --build
+services:
+  db:
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_USER: ironrune
+      POSTGRES_PASSWORD: ironrune
+      POSTGRES_DB: ironrune
+    ports:
+      - "5432:5432"
+    volumes:
+      - db-data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ironrune -d ironrune"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  web:
+    build:
+      context: .
+      dockerfile: apps/web/Dockerfile
+      target: dev
+    ports:
+      - "3000:3000"
+    environment:
+      NEXT_PUBLIC_API_URL: http://localhost:4000
+      # Server-side fetches run inside the container: reach the API by service name.
+      API_INTERNAL_URL: http://api:4000
+      NEXT_PUBLIC_SITE_URL: http://localhost:3000
+    volumes:
+      - ./apps/web:/app/apps/web
+      - ./packages/ui:/app/packages/ui
+      - ./packages/shared:/app/packages/shared
+      - /app/apps/web/node_modules
+      - /app/apps/web/.next
+      - /app/packages/ui/node_modules
+      - /app/packages/shared/node_modules
+    depends_on:
+      - api
+
+  api:
+    build:
+      context: .
+      dockerfile: apps/api/Dockerfile
+      target: dev
+    ports:
+      - "4000:4000"
+    environment:
+      PORT: "4000"
+      CORS_ORIGIN: http://localhost:3000
+      DATABASE_URL: postgres://ironrune:ironrune@db:5432/ironrune
+      # Admin: the browser reaches Better Auth through the site's /api/auth proxy.
+      BETTER_AUTH_URL: http://localhost:3000
+      # First admin, read from a git-ignored root .env (see quick-reminders.md).
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
+    volumes:
+      - ./apps/api:/app/apps/api
+      - ./packages/shared:/app/packages/shared
+      - /app/apps/api/node_modules
+      - /app/packages/shared/node_modules
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  db-data:

@@ -1,0 +1,848 @@
+{
+  "Metadata": {
+    "title": "IronRune",
+    "description": "Jeu d'aventure magnétique sur borne d'arcade. Affronte les trois Piliers de la corrosion."
+  },
+  "Nav": {
+    "label": "Navigation principale",
+    "home": "Accueil",
+    "leaderboard": "Classement",
+    "stats": "Stats",
+    "reviews": "Avis",
+    "bestiary": "Bestiaire",
+    "team": "Équipe",
+    "theme": "Changer de thème",
+    "menu": "Menu"
+  },
+  "LocaleSwitcher": {
+    "label": "Langue",
+    "fr": "Français",
+    "en": "English"
+  },
+  "Footer": {
+    "tagline": "Jeu d'aventure magnétique sur borne d'arcade. Affronte les trois Piliers de la corrosion.",
+    "pages": "Pages",
+    "play": "Jouer",
+    "project": "Le projet",
+    "sparkly": "Fiche Sparkly",
+    "github": "GitHub",
+    "mmi": "BUT MMI · IUT de Troyes",
+    "team": "Développé par",
+    "arcade": "Jeu conçu pour la borne d'arcade custom de l'IUT de Troyes, département MMI",
+    "version": "Site v{version}"
+  },
+  "Common": {
+    "unavailable": "Données indisponibles pour le moment.",
+    "seeAll": "Tout voir",
+    "empty": "Aucune partie enregistrée pour l'instant."
+  },
+  "Home": {
+    "tagline": "Le dernier des anciens se réveille.",
+    "cta": "Jouer",
+    "ctaSecondary": "Classement",
+    "pitchTitle": "Le jeu",
+    "pitch": "Aventure en 3D sur borne d'arcade. Incarne le dernier des anciens et maîtrise le magnétisme : attire, projette et fais exploser les machines corrompues. Trois donjons, trois Piliers à abattre, et un quatrième qui ne se révèle qu'aux plus tenaces.",
+    "liveTitle": "La borne en direct",
+    "topTitle": "Top 5",
+    "statsTitle": "En chiffres",
+    "reviewsTitle": "Derniers avis",
+    "bestiaryTitle": "Bestiaire",
+    "teamTitle": "L'équipe"
+  },
+  "Dungeons": {
+    "mine": "Site d'extraction perdu dans les fjords brumeux. Difficulté : facile.",
+    "lab": "Laboratoire en ruine des anciens, où dort Proto-Skörmr. Difficulté : moyenne.",
+    "forge": "Forge d'alliage militaire et son robot de guerre. Difficulté : difficile.",
+    "secret": "La cité des anciens. Se débloque après les trois Piliers."
+  },
+  "Cabinet": {
+    "playing": "Partie en cours",
+    "idle": "En ligne, libre",
+    "offline": "Hors ligne",
+    "lastSeen": "Dernier signal : {time}",
+    "attendanceTitle": "Affluence",
+    "attendanceDescription": "Parties lancées par heure, sur les {days} derniers jours.",
+    "games": "Parties",
+    "hour": "{hour} h",
+    "perHour": "Parties par heure",
+    "peak": "Pic : {count, plural, one {# partie} other {# parties}}",
+    "barTitle": "{hour} h · {count, plural, one {# partie} other {# parties}}"
+  },
+  "Leaderboard": {
+    "title": "Classement",
+    "description": "Les meilleurs scores de la borne, au global ou par niveau.",
+    "scope": "Niveau",
+    "global": "Global",
+    "period": "Période",
+    "periods": {
+      "all": "Depuis toujours",
+      "month": "Ce mois-ci",
+      "week": "Cette semaine"
+    },
+    "rank": "Rang",
+    "player": "Joueur",
+    "score": "Score",
+    "date": "Date"
+  },
+  "Play": {
+    "title": "Jouer",
+    "description": "Joue directement dans ton navigateur.",
+    "comingSoon": "Support web bientôt disponible"
+  },
+  "Stats": {
+    "title": "Statistiques",
+    "description": "Ce qui se passe sur la borne, en chiffres.",
+    "gamesPlayed": "Parties jouées",
+    "playTime": "Temps de jeu",
+    "enemiesKilled": "Ennemis démontés",
+    "bossesDefeated": "Boss vaincus",
+    "bestScore": "Meilleur score",
+    "deadliestFoe": "Ennemi le plus mortel",
+    "deadliestLevel": "Niveau le plus mortel",
+    "deaths": "{count, plural, one {# mort} other {# morts}}",
+    "none": "Personne n'est encore tombé.",
+    "recordsTitle": "Records",
+    "cabinetTitle": "La borne",
+    "bestScoreHint": "Le score à battre sur la borne."
+  },
+  "Session": {
+    "title": "Résumé de partie",
+    "description": "Le détail d'une partie jouée sur la borne IronRune.",
+    "notFoundTitle": "Partie introuvable",
+    "notFoundText": "Ce lien ne correspond à aucune partie enregistrée.",
+    "anonymous": "Joueur anonyme",
+    "finalScore": "Score final",
+    "rank": "Rang global",
+    "outcome": "Issue",
+    "startedAt": "Jouée le",
+    "inProgress": "En cours",
+    "levels": "Niveaux",
+    "level": "Niveau",
+    "score": "Score",
+    "duration": "Durée",
+    "damageDealt": "Dégâts infligés",
+    "damageTaken": "Dégâts subis",
+    "kills": "Éliminations",
+    "bosses": "Boss vaincus",
+    "noBoss": "Aucun boss vaincu.",
+    "backToLeaderboard": "Retour au classement"
+  },
+  "NotFound": {
+    "title": "Page introuvable",
+    "back": "Retour à l'accueil",
+    "text": "Cette page a été aspirée par un champ magnétique. Elle n'existe pas, ou plus."
+  },
+  "Levels": {
+    "lobby": "La Ville",
+    "mine": "La Mine",
+    "lab": "Cénote de Génésia",
+    "forge": "La Fonderie",
+    "secret": "Aglaïa"
+  },
+  "Foes": {
+    "surveillance": "Robot de surveillance",
+    "miner": "Robot minier",
+    "intervention": "Robot d'intervention",
+    "forger": "Forgeur",
+    "carrier": "Transporteur",
+    "crusher": "Broyeur",
+    "founder": "Fondeur",
+    "guardian_light": "Gardien (léger)",
+    "guardian_heavy": "Gardien (lourd)",
+    "proto_skormr": "Proto-Skörmr",
+    "war_robot": "Robot de guerre",
+    "skatkrormr": "Skatkrörmr",
+    "environment": "L'environnement"
+  },
+  "SessionOutcomes": {
+    "completed": "Terminée",
+    "game_over": "Game over",
+    "abandoned": "Abandonnée"
+  },
+  "LevelOutcomes": {
+    "cleared": "Réussi",
+    "died": "Mort",
+    "abandoned": "Abandonné"
+  },
+  "Reviews": {
+    "title": "Avis",
+    "description": "Ce que les joueurs pensent d'IronRune.",
+    "summary": "{average} / 5 · {total, plural, one {# avis} other {# avis}}",
+    "empty": "Aucun avis pour l'instant. Sois le premier !",
+    "latest": "Derniers avis",
+    "formTitle": "Laisser un avis",
+    "formTitleSession": "Ton avis sur cette partie",
+    "rating": "Note",
+    "ratingValue": "{value, plural, one {# étoile} other {# étoiles}}",
+    "body": "Commentaire",
+    "bodyPlaceholder": "Qu'as-tu pensé du jeu ?",
+    "authorName": "Pseudo",
+    "signedAs": "Signé {tag}, lien vers ta partie inclus.",
+    "submit": "Publier",
+    "submitting": "Publication…",
+    "success": "Merci, ton avis est envoyé ! Il apparaît ici dès qu'il est publié.",
+    "errors": {
+      "generic": "Échec de l'envoi, réessaie plus tard.",
+      "invalid": "Vérifie la note, le pseudo (2 à 24 caractères) et le commentaire (3 à 1000 caractères).",
+      "already": "Cette partie a déjà un avis.",
+      "rateLimited": "Trop d'avis envoyés, réessaie dans quelques minutes.",
+      "unknownSession": "Partie introuvable.",
+      "closed": "Les avis sont fermés pour le moment."
+    },
+    "rank": "{rank, selectordinal, one {#er} other {#e}} au classement",
+    "seeGame": "Voir la partie",
+    "closed": "Les avis sont fermés pour le moment.",
+    "count": "{total, plural, one {# avis} other {# avis}}"
+  },
+  "Admin": {
+    "metaTitle": "Administration",
+    "nav": {
+      "label": "Navigation de l'administration",
+      "overview": "Vue d'ensemble",
+      "traffic": "Fréquentation",
+      "games": "Parties",
+      "heatmaps": "Heatmaps",
+      "moderation": "Modération",
+      "switches": "Interrupteurs",
+      "balancing": "Équilibrage",
+      "team": "Équipe",
+      "audit": "Journal",
+      "account": "Mon compte",
+      "groupAnalytics": "Analyse",
+      "groupGame": "Jeu",
+      "groupCommunity": "Communauté",
+      "groupSettings": "Réglages",
+      "viewSite": "Voir le site",
+      "signOut": "Se déconnecter",
+      "toggle": "Afficher / masquer le menu"
+    },
+    "login": {
+      "title": "Connexion",
+      "description": "Espace réservé à l'équipe IronRune.",
+      "email": "E-mail",
+      "password": "Mot de passe",
+      "submit": "Se connecter",
+      "submitting": "Connexion…",
+      "invalid": "E-mail ou mot de passe incorrect.",
+      "rateLimited": "Trop de tentatives. Réessaie dans quelques minutes.",
+      "generic": "Connexion impossible pour le moment."
+    },
+    "invite": {
+      "title": "Rejoindre l'administration",
+      "description": "Invitation pour {email}. Choisis ton nom et ton mot de passe.",
+      "name": "Nom",
+      "password": "Mot de passe",
+      "passwordHint": "{min} caractères minimum.",
+      "submit": "Créer mon compte",
+      "submitting": "Création…",
+      "invalid": "Ce lien d'invitation est invalide, déjà utilisé ou expiré.",
+      "generic": "Création du compte impossible pour le moment.",
+      "weakPassword": "Le mot de passe doit faire au moins {min} caractères."
+    },
+    "overview": {
+      "title": "Vue d'ensemble",
+      "description": "Bienvenue, {name}. L'activité de la borne en un coup d'œil.",
+      "games": "Parties",
+      "players": "Joueurs",
+      "avgDuration": "Durée moyenne",
+      "completionRate": "Taux de victoire",
+      "gamesCaption": "{best, select, none {Aucun score sur la période} other {Meilleur score : {best}}}",
+      "playersCaption": "Tags distincts (estimation)",
+      "durationCaption": "{time} de jeu au total",
+      "completionCaption": "Parties terminées jusqu'au bout",
+      "chartTitle": "Parties par jour",
+      "chartCompleted": "Gagnées",
+      "chartOther": "Autres",
+      "levels": "Progression par niveau",
+      "level": "Niveau",
+      "runs": "Tentatives",
+      "cleared": "Réussies",
+      "died": "Morts",
+      "abandoned": "Abandons",
+      "clearTime": "Temps moyen",
+      "deaths": "Causes de mort",
+      "abilities": "Capacités utilisées",
+      "outcomes": "Issues des parties",
+      "inProgress": "En cours",
+      "cabinets": "Bornes",
+      "online": "En ligne",
+      "offline": "Hors ligne",
+      "playing": "En partie",
+      "lastSeen": "Vue {time}",
+      "neverSeen": "Jamais vue",
+      "noData": "Aucune donnée sur la période."
+    },
+    "team": {
+      "title": "Équipe",
+      "description": "Comptes administrateurs et liens d'invitation.",
+      "admins": "Administrateurs",
+      "name": "Nom",
+      "email": "E-mail",
+      "since": "Depuis",
+      "you": "toi",
+      "remove": "Retirer",
+      "removeConfirm": "Retirer {email} de l'administration ?",
+      "removed": "Compte retiré.",
+      "invitations": "Invitations en attente",
+      "noInvitations": "Aucune invitation en attente.",
+      "expires": "Expire",
+      "revoke": "Révoquer",
+      "revoked": "Invitation révoquée.",
+      "inviteTitle": "Inviter un administrateur",
+      "inviteDescription": "Génère un lien à usage unique, valable 7 jours, à envoyer toi-même.",
+      "invite": "Générer le lien",
+      "inviting": "Génération…",
+      "linkReady": "Lien d'invitation",
+      "linkWarning": "Copie-le maintenant : il ne sera plus affiché.",
+      "copy": "Copier",
+      "copied": "Copié !",
+      "errors": {
+        "already_admin": "Cet e-mail a déjà un compte.",
+        "self": "Tu ne peux pas retirer ton propre compte.",
+        "last_admin": "Impossible de retirer le dernier administrateur.",
+        "invalid": "E-mail invalide.",
+        "generic": "Action impossible pour le moment."
+      }
+    },
+    "common": {
+      "unavailable": "Données indisponibles pour le moment.",
+      "cancel": "Annuler",
+      "confirm": "Confirmer",
+      "actions": "Actions"
+    },
+    "delta": {
+      "vsPrevious": "vs période précédente"
+    },
+    "period": {
+      "label": "Période",
+      "days": "{days} j",
+      "last": "{days} derniers jours"
+    },
+    "traffic": {
+      "title": "Fréquentation",
+      "description": "Visites du site public : sans cookie ni outil tiers.",
+      "views": "Pages vues",
+      "visits": "Visites",
+      "viewsPerVisit": "Pages par visite",
+      "topPage": "Page la plus vue",
+      "viewsCaption": "{count, plural, =0 {Aucune vue sur la période précédente} other {Contre # sur la période précédente}}",
+      "visitsCaption": "Visiteurs uniques par jour, cumulés",
+      "perVisitCaption": "{views} vues pour {visits} visites",
+      "topPageCaption": "{count, plural, =0 {Aucune vue} one {# vue} other {# vues}}",
+      "none": "—",
+      "chartTitle": "Vues et visites par jour",
+      "pages": "Pages les plus vues",
+      "path": "Page",
+      "referrers": "Sites référents",
+      "noReferrers": "Aucun site référent sur la période.",
+      "devices": "Appareils",
+      "locales": "Langues",
+      "noData": "Aucune visite sur la période.",
+      "deviceNames": {
+        "mobile": "Mobile",
+        "tablet": "Tablette",
+        "desktop": "Ordinateur"
+      },
+      "localeNames": {
+        "fr": "Français",
+        "en": "Anglais"
+      }
+    },
+    "abilities": {
+      "basic": "Attaque de base",
+      "magnetic_pull": "Attraction magnétique",
+      "magnetic_push": "Répulsion magnétique",
+      "ultimate": "Ultime"
+    },
+    "duration": "{minutes} min {seconds} s",
+    "switches": {
+      "title": "Interrupteurs",
+      "description": "Activer ou couper des niveaux et fonctionnalités. Appliqué à la borne au prochain battement (≈ 30 s).",
+      "enabled": "Activés",
+      "levelsOn": "Niveaux actifs",
+      "featuresOn": "Fonctionnalités actives",
+      "version": "Version de config",
+      "versionCaption": "Envoyée à la borne à chaque battement",
+      "lastChange": "Dernier changement",
+      "lastChangeCaption": "{by, select, none {Aucun changement} other {Par {by}}}",
+      "never": "Jamais",
+      "on": "Activé {label}",
+      "off": "Coupé {label}",
+      "saved": "Enregistré.",
+      "error": "Enregistrement impossible.",
+      "modified": "Modifié",
+      "updated": "Modifié {time} par {by}"
+    },
+    "balancing": {
+      "title": "Équilibrage",
+      "description": "Variables de jeu envoyées à la borne. Bornes min / max imposées.",
+      "modified": "Variables modifiées",
+      "modifiedCaption": "sur {total} variables",
+      "save": "Enregistrer",
+      "reset": "Défaut",
+      "resetDone": "Valeur par défaut rétablie.",
+      "default": "Défaut : {value}",
+      "range": "{min} – {max}",
+      "saved": "Enregistré.",
+      "error": "Valeur refusée.",
+      "unsaved": "Non enregistré"
+    },
+    "config": {
+      "groups": {
+        "levels": "Niveaux",
+        "abilities": "Capacités",
+        "features": "Borne",
+        "site": "Site web",
+        "player": "Joueur",
+        "enemies": "Ennemis",
+        "bosses": "Boss",
+        "score": "Score"
+      },
+      "units": {
+        "x": "×{value}",
+        "hp": "{value} PV",
+        "s": "{value} s",
+        "m": "{value} m",
+        "pts": "{value} pts",
+        "none": "{value}"
+      },
+      "items": {
+        "level": {
+          "mine": {
+            "enabled": {
+              "label": "La Mine",
+              "description": "Niveau jouable sur la borne."
+            }
+          },
+          "lab": {
+            "enabled": {
+              "label": "Cénote de Génésia",
+              "description": "Niveau jouable sur la borne."
+            }
+          },
+          "forge": {
+            "enabled": {
+              "label": "La Fonderie",
+              "description": "Niveau jouable sur la borne."
+            }
+          },
+          "secret": {
+            "enabled": {
+              "label": "Aglaïa (secret)",
+              "description": "Niveau secret débloqué après les trois boss."
+            }
+          }
+        },
+        "ability": {
+          "magnetic_pull": {
+            "enabled": {
+              "label": "Attraction magnétique",
+              "description": "Le joueur peut attirer les objets."
+            }
+          },
+          "magnetic_push": {
+            "enabled": {
+              "label": "Répulsion magnétique",
+              "description": "Le joueur peut repousser les objets."
+            }
+          },
+          "ultimate": {
+            "enabled": {
+              "label": "Ultime",
+              "description": "Capacité ultime disponible."
+            },
+            "cooldownS": {
+              "label": "Recharge de l'ultime",
+              "description": "Délai entre deux ultimes."
+            }
+          },
+          "magnetic": {
+            "range": {
+              "label": "Portée magnétique",
+              "description": "Distance d'attraction et de répulsion."
+            }
+          }
+        },
+        "game": {
+          "tutorial": {
+            "enabled": {
+              "label": "Tutoriel",
+              "description": "Tutoriel au début de la partie."
+            }
+          },
+          "reviewQrCode": {
+            "enabled": {
+              "label": "QR code d'avis",
+              "description": "QR code affiché en fin de partie pour laisser un avis."
+            }
+          }
+        },
+        "site": {
+          "reviews": {
+            "enabled": {
+              "label": "Dépôt d'avis",
+              "description": "Formulaire d'avis du site. Coupé : les avis existants restent visibles."
+            },
+            "premoderation": {
+              "label": "Pré-modération des avis",
+              "description": "Les nouveaux avis attendent une validation avant d'être publiés."
+            }
+          }
+        },
+        "player": {
+          "maxHp": {
+            "label": "Points de vie du joueur",
+            "description": "PV au début de chaque niveau."
+          },
+          "damageMultiplier": {
+            "label": "Dégâts du joueur",
+            "description": "Multiplie tous les dégâts infligés par le joueur."
+          }
+        },
+        "enemy": {
+          "hpMultiplier": {
+            "label": "PV des ennemis",
+            "description": "Multiplie les PV des ennemis (hors boss)."
+          },
+          "damageMultiplier": {
+            "label": "Dégâts des ennemis",
+            "description": "Multiplie les dégâts reçus des ennemis et boss."
+          }
+        },
+        "boss": {
+          "proto_skormr": {
+            "hp": {
+              "label": "PV de Proto-Skörmr",
+              "description": "Boss du Cénote."
+            }
+          },
+          "war_robot": {
+            "hp": {
+              "label": "PV du Robot de guerre",
+              "description": "Boss de la Fonderie."
+            }
+          },
+          "skatkrormr": {
+            "hp": {
+              "label": "PV de Skatkrörmr",
+              "description": "Boss du niveau secret."
+            }
+          }
+        },
+        "score": {
+          "killPoints": {
+            "label": "Points par ennemi",
+            "description": "Score gagné pour chaque ennemi vaincu."
+          },
+          "timeBonusMultiplier": {
+            "label": "Bonus de temps",
+            "description": "Multiplie le bonus de fin de niveau lié à la rapidité."
+          }
+        }
+      }
+    },
+    "moderation": {
+      "title": "Modération",
+      "description": "Avis des joueurs et tags affichés publiquement. Les pages publiques se mettent à jour en moins d'une minute.",
+      "tabs": {
+        "label": "Sections",
+        "reviews": "Avis",
+        "tags": "Tags joueurs"
+      },
+      "pending": "En attente",
+      "approved": "Publiés",
+      "rejected": "Masqués",
+      "all": "Tous",
+      "pendingCaption": "{premoderation, select, true {Pré-modération active} other {Publiés d'office (pré-modération coupée)}}",
+      "approvedCaption": "{average, select, none {Aucune note} other {Note moyenne {average} / 5}}",
+      "rejectedCaption": "Retirés du site, gardés ici",
+      "filter": "Filtrer par statut",
+      "empty": "Aucun avis ici.",
+      "approve": "Publier",
+      "reject": "Masquer",
+      "delete": "Supprimer",
+      "deleteConfirm": "Supprimer définitivement cet avis ?",
+      "approvedDone": "Avis publié.",
+      "rejectedDone": "Avis masqué.",
+      "deletedDone": "Avis supprimé.",
+      "error": "Action impossible pour le moment.",
+      "guest": "Invité",
+      "hiddenTag": "tag masqué",
+      "game": "Voir la partie",
+      "stars": "{value} étoiles sur 5",
+      "status": {
+        "pending": "En attente",
+        "approved": "Publié",
+        "rejected": "Masqué"
+      },
+      "page": "Page {page} sur {pages}",
+      "previous": "Précédent",
+      "next": "Suivant",
+      "hiddenGames": "Parties masquées",
+      "hiddenGamesCaption": "Tag caché du classement et des pages publiques",
+      "bannedCount": "Tags bannis",
+      "bannedCaption": "Masqués automatiquement, passé et futur",
+      "search": "Rechercher un tag",
+      "searchPlaceholder": "ABC",
+      "searchSubmit": "Rechercher",
+      "onlyHidden": "Masqués seulement",
+      "tag": "Tag",
+      "score": "Score",
+      "date": "Date",
+      "visibility": "Visibilité",
+      "visible": "Visible",
+      "hidden": "Masqué",
+      "banned": "Banni",
+      "hide": "Masquer",
+      "show": "Afficher",
+      "hiddenDone": "Tag masqué.",
+      "shownDone": "Tag affiché.",
+      "noGames": "Aucune partie taguée.",
+      "bannedTitle": "Tags bannis",
+      "bannedEmpty": "Aucun tag banni.",
+      "ban": "Bannir",
+      "banPlaceholder": "Tag (3 lettres)",
+      "banDone": "Tag banni : ses parties sont masquées.",
+      "unban": "Lever le bannissement de {tag}",
+      "unbanDone": "Bannissement levé.",
+      "banInvalid": "3 lettres A-Z attendues.",
+      "bannedBy": "par {by}",
+      "inProgress": "En cours"
+    },
+    "games": {
+      "title": "Parties",
+      "description": "Toutes les parties jouées sur les bornes, avec le détail de chacune.",
+      "today": "Aujourd'hui",
+      "todayCaption": "Parties commencées depuis minuit",
+      "inProgress": "En cours",
+      "inProgressCaption": "Parties non terminées",
+      "avgScore": "Score moyen",
+      "avgScoreCaption": "Parties terminées",
+      "avgDuration": "Durée moyenne",
+      "avgDurationCaption": "Du début à la fin",
+      "filter": "Filtrer par issue",
+      "all": "Toutes",
+      "searchTag": "Tag",
+      "search": "Rechercher",
+      "date": "Début",
+      "tag": "Tag",
+      "outcome": "Issue",
+      "score": "Score",
+      "duration": "Durée",
+      "levels": "Niveaux",
+      "cabinet": "Borne",
+      "noGames": "Aucune partie.",
+      "noTag": "Sans tag",
+      "inProgressBadge": "En cours",
+      "back": "Toutes les parties",
+      "detailTitle": "Partie {tag}",
+      "version": "Version {version}",
+      "publicPage": "Page publique",
+      "runs": "Déroulé",
+      "runScore": "{score} pts",
+      "kills": "{count, plural, =0 {Aucun ennemi} one {# ennemi} other {# ennemis}}",
+      "damage": "Dégâts {dealt} infligés · {taken} reçus",
+      "noRuns": "Aucun niveau commencé.",
+      "map": "Trajectoires (vue de dessus)",
+      "mapCaption": "Départ ● · arrivée ■",
+      "noPath": "Pas de positions enregistrées.",
+      "events": "Événements",
+      "eventsTruncated": "Seuls les {max} premiers événements sont affichés.",
+      "eventType": "Type",
+      "time": "Temps",
+      "level": "Niveau",
+      "details": "Détails",
+      "allTypes": "Tous les types",
+      "allLevels": "Tous les niveaux",
+      "noEvents": "Aucun événement.",
+      "review": "Avis laissé",
+      "noReview": "Aucun avis pour cette partie.",
+      "showMore": "Afficher plus",
+      "eventTypes": {
+        "enemy_killed": "Ennemi vaincu",
+        "player_hit": "Joueur touché",
+        "player_died": "Mort du joueur",
+        "ability_used": "Capacité",
+        "object_thrown": "Objet lancé",
+        "zone_entered": "Zone",
+        "boss_phase": "Phase de boss"
+      },
+      "tagHiddenBadge": "Tag masqué",
+      "export": "Exporter en CSV"
+    },
+    "account": {
+      "title": "Mon compte",
+      "description": "Ton profil et ton mot de passe.",
+      "profile": "Profil",
+      "name": "Nom",
+      "email": "E-mail",
+      "changePassword": "Changer le mot de passe",
+      "passwordDescription": "Tes autres sessions (autres navigateurs, appareils) seront déconnectées.",
+      "currentPassword": "Mot de passe actuel",
+      "newPassword": "Nouveau mot de passe",
+      "confirmPassword": "Confirmer le nouveau mot de passe",
+      "passwordHint": "{min} caractères minimum.",
+      "submit": "Mettre à jour",
+      "submitting": "Mise à jour…",
+      "saved": "Mot de passe mis à jour.",
+      "errors": {
+        "wrong_password": "Mot de passe actuel incorrect.",
+        "weak": "Le nouveau mot de passe doit faire au moins {min} caractères.",
+        "mismatch": "Les deux mots de passe ne correspondent pas.",
+        "same": "Le nouveau mot de passe doit être différent de l'actuel.",
+        "generic": "Mise à jour impossible pour le moment."
+      }
+    },
+    "audit": {
+      "title": "Journal des actions",
+      "description": "Qui a fait quoi dans l'administration, du plus récent au plus ancien.",
+      "filter": "Filtrer par catégorie",
+      "date": "Date",
+      "admin": "Admin",
+      "action": "Action",
+      "target": "Cible",
+      "details": "Détails",
+      "empty": "Aucune action enregistrée.",
+      "groups": {
+        "all": "Tout",
+        "auth": "Connexion",
+        "admin": "Comptes",
+        "invitation": "Invitations",
+        "config": "Jeu",
+        "review": "Avis",
+        "tag": "Tags",
+        "games": "Exports"
+      },
+      "actions": {
+        "auth": {
+          "sign_in": "Connexion",
+          "password_change": "Mot de passe changé"
+        },
+        "admin": {
+          "invite": "Invitation créée",
+          "join": "Compte créé (invitation)",
+          "remove": "Admin retiré"
+        },
+        "invitation": {
+          "revoke": "Invitation révoquée"
+        },
+        "config": {
+          "update": "Réglage modifié",
+          "reset": "Réglage réinitialisé"
+        },
+        "review": {
+          "moderate": "Avis modéré",
+          "delete": "Avis supprimé"
+        },
+        "tag": {
+          "visibility": "Visibilité du tag",
+          "ban": "Tag banni",
+          "unban": "Bannissement levé"
+        },
+        "games": {
+          "export": "Export CSV des parties"
+        }
+      }
+    },
+    "heatmaps": {
+      "title": "Heatmaps",
+      "description": "Où les joueurs passent, tuent et meurent, toutes parties confondues, niveau par niveau.",
+      "level": "Niveau",
+      "layer": "Couche",
+      "layers": {
+        "presence": "Présence",
+        "kills": "Ennemis tués",
+        "deaths": "Morts"
+      },
+      "runs": "Passages analysés",
+      "runsCaption": "Runs de {level} sur la période",
+      "points": "Points",
+      "pointsCaption": {
+        "presence": "Positions relevées (~1 par seconde)",
+        "kills": "Ennemis tués avec une position",
+        "deaths": "Morts avec une position"
+      },
+      "hottest": "Zone la plus chaude",
+      "hottestCaption": "Points dans une case de {size} m",
+      "mapTitle": "{layer} · {level}",
+      "empty": "Pas encore de données pour ce niveau sur la période.",
+      "legend": "Points par case",
+      "orientation": "Vue de dessus : x vers la droite, z vers le haut.",
+      "cellTitle": "{count, plural, one {# point} other {# points}}",
+      "hotspots": "Cases les plus denses",
+      "xRange": "x (m)",
+      "zRange": "z (m)",
+      "count": "Points"
+    }
+  },
+  "Bestiary": {
+    "title": "Bestiaire",
+    "description": "Les machines corrompues qui gardent les sites d'exploitation. Fais-les tourner, regarde-les bouger.",
+    "health": "Vie",
+    "speed": "Vitesse",
+    "numbers": "Nombre",
+    "habitat": "Où le croiser",
+    "attack": "Attaque",
+    "animations": "Animations",
+    "hint": "Glisse pour faire tourner le modèle.",
+    "previous": "Ennemi précédent",
+    "next": "Ennemi suivant",
+    "show": "Afficher {name}",
+    "details": "Voir la fiche",
+    "loading": "Chargement du modèle 3D…",
+    "anims": {
+      "Idle": "Repos",
+      "Walk": "Marche",
+      "Move": "Déplacement",
+      "Chase": "Poursuite",
+      "Idle_Walk": "Ronde",
+      "Charge": "Charge",
+      "Lift": "Soulève",
+      "Attack_Slam": "Frappe",
+      "Attack_Sweep": "Balayage",
+      "Attack_Punch": "Coup de poing",
+      "Death": "Mort",
+      "Attack_Shred": "Broyage"
+    },
+    "entries": {
+      "forger": {
+        "lore": "Sorte d'ogre cyclope transformé par la mécanique. Peu nombreux, ils tiennent les ateliers de la Fonderie.",
+        "attack": "Lent mais très résistant, il écrase tout ce qui passe à portée de son grand marteau."
+      },
+      "carrier": {
+        "lore": "Petit robot à chenilles, avec de petits bras et un plateau. Ils sont partout dans les zones de stockage.",
+        "attack": "Fragile mais nombreux, il fonce sur sa cible pour la percuter."
+      },
+      "founder": {
+        "lore": "Énorme robot rouillé, gardien de la Fonderie. On n'en croise qu'un, et c'est déjà beaucoup.",
+        "attack": "Extrêmement lent, mais chacun de ses coups de poing peut te mettre au tapis."
+      },
+      "crusher": {
+        "lore": "Cousin plus lourd du transporteur, il garde la décharge à l'entrée de la Fonderie.",
+        "attack": "Moins rapide, il avance sur toi et te passe dans son broyeur."
+      }
+    },
+    "strike": "Clique pour frapper !",
+    "ko": "K.O.",
+    "crit": "Critique",
+    "hp": "PV",
+    "soon": "À venir",
+    "fight": "Frappe-le, il se relèvera."
+  },
+  "Team": {
+    "title": "L'équipe",
+    "description": "Trois étudiants en BUT MMI derrière IronRune, du jeu à ce site.",
+    "projectTitle": "Le projet",
+    "projectIntro": "IronRune est un jeu d'aventure en 3D conçu pour la borne d'arcade custom de l'IUT de Troyes, dans le cadre du <mmi>BUT Métiers du Multimédia et de l'Internet</mmi>.",
+    "projectSite": "Chaque partie jouée sur la borne est envoyée à ce site : classement, statistiques, résumés de partie et avis des joueurs se mettent à jour en direct.",
+    "factDevs": "Développeurs",
+    "factLevels": "Niveaux",
+    "factFoes": "Ennemis en 3D",
+    "membersTitle": "Développé par",
+    "linkedin": "Profil LinkedIn de {name}",
+    "moreTitle": "En voir plus",
+    "moreText": "Captures, coulisses et détails du projet sont sur sa fiche Sparkly.",
+    "sparkly": "Fiche Sparkly",
+    "github": "Code du site"
+  }
+}

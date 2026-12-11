@@ -1,0 +1,47 @@
+{
+  "name": "api",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch --conditions=source --env-file-if-exists=.env src/index.ts",
+    "build": "tsc -p tsconfig.build.json",
+    "start": "node dist/index.js",
+    "lint": "eslint src test",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "drizzle-kit migrate",
+    "db:studio": "drizzle-kit studio",
+    "cabinet:create": "tsx --conditions=source --env-file-if-exists=.env src/scripts/create-cabinet.ts",
+    "cabinet:list": "tsx --conditions=source --env-file-if-exists=.env src/scripts/list-cabinets.ts",
+    "cabinet:delete": "tsx --conditions=source --env-file-if-exists=.env src/scripts/delete-cabinet.ts",
+    "simulate": "tsx --conditions=source --env-file-if-exists=.env src/scripts/simulate.ts"
+  },
+  "dependencies": {
+    "@fastify/cors": "^11.0.0",
+    "@fastify/helmet": "^13.0.0",
+    "@fastify/rate-limit": "^11.3.0",
+    "@fastify/swagger": "^9.9.6",
+    "@ironrune/shared": "workspace:*",
+    "@scalar/fastify-api-reference": "^1.87.1",
+    "better-auth": "^1.7.30",
+    "drizzle-orm": "^0.45.4",
+    "fastify": "^5.0.0",
+    "fastify-plugin": "^6.0.1",
+    "fastify-type-provider-zod": "^7.0.0",
+    "openapi-types": "^12.1.3",
+    "postgres": "^4.3.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.0.0",
+    "@types/node": "^22.0.0",
+    "drizzle-kit": "^0.31.11",
+    "eslint": "^9.0.0",
+    "tsx": "^4.0.0",
+    "typescript": "^5.0.0",
+    "typescript-eslint": "^8.0.0",
+    "vitest": "^3.0.0"
+  }
+}
