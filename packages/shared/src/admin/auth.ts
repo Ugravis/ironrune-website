@@ -51,3 +51,10 @@ export const invitationAcceptSchema = z.object({
   password: passwordSchema,
 });
 export type InvitationAccept = z.infer<typeof invitationAcceptSchema>;
+
+/** `POST /v1/admin/me/password`: the signed-in admin changes their password. */
+export const passwordChangeSchema = z.object({
+  currentPassword: z.string().min(1).max(PASSWORD_MAX_LENGTH),
+  newPassword: passwordSchema,
+});
+export type PasswordChange = z.infer<typeof passwordChangeSchema>;

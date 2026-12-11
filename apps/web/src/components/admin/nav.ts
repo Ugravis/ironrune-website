@@ -6,10 +6,11 @@ import {
   type LucideIcon,
   SlidersHorizontalIcon,
   ToggleRightIcon,
+  UserRoundIcon,
   UsersIcon,
 } from "lucide-react";
 
-export type AdminNavKey = "overview" | "traffic" | "games" | "moderation" | "switches" | "balancing" | "team";
+export type AdminNavKey = "overview" | "traffic" | "games" | "moderation" | "switches" | "balancing" | "team" | "account";
 export type AdminNavGroup = "groupAnalytics" | "groupGame" | "groupCommunity" | "groupSettings";
 
 export interface AdminNavItem {
@@ -36,5 +37,11 @@ export const ADMIN_NAV: { group: AdminNavGroup; items: AdminNavItem[] }[] = [
     ],
   },
   { group: "groupCommunity", items: [{ key: "moderation", href: "/admin/moderation", icon: MessageSquareWarningIcon }] },
-  { group: "groupSettings", items: [{ key: "team", href: "/admin/team", icon: UsersIcon }] },
+  {
+    group: "groupSettings",
+    items: [
+      { key: "team", href: "/admin/team", icon: UsersIcon },
+      { key: "account", href: "/admin/account", icon: UserRoundIcon },
+    ],
+  },
 ];

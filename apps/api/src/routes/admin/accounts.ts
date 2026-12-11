@@ -7,9 +7,11 @@ import {
   invitationCreatedSchema,
   invitationCreateSchema,
   invitationsResponseSchema,
+  passwordChangeSchema,
 } from "@ironrune/shared";
 import type { FastifyPluginAsyncZod } from "fastify-type-provider-zod";
 import { z } from "zod";
+import { changeAdminPassword } from "../../auth/admin-auth.js";
 import { listAdmins, removeAdmin } from "../../services/admin/accounts.js";
 import { createInvitation, listInvitations, revokeInvitation } from "../../services/admin/invitations.js";
 
@@ -17,6 +19,7 @@ const ERRORS = {
   not_found: { statusCode: 404, error: "Not Found", message: "Unknown admin" },
   self: { statusCode: 409, error: "Conflict", message: "You cannot remove your own account" },
   last_admin: { statusCode: 409, error: "Conflict", message: "The last admin cannot be removed" },
+  wrong_password: { statusCode: 403, error: "Forbidden", message: "Current password is incorrect" },
   already_admin: { statusCode: 409, error: "Conflict", message: "This email already has an account" },
 } as const;
 
@@ -28,6 +31,26 @@ export const accountRoutes: FastifyPluginAsyncZod = async (app) => {
     "/me",
     { schema: { summary: "Signed-in admin", response: { 200: adminSchema.omit({ createdAt: true }) } } },
     async (req) => req.admin!,
+  );
+
+  app.post(
+    "/me/password",
+    {
+      schema: {
+        summary: "Change the signed-in admin's password (signs out their other sessions)",
+        body: passwordChangeSchema,
+        response: { 204: z.null(), 403: errorResponseSchema },
+      },
+    },
+    async (req, reply) => {
+      const result = await changeAdminPassword(app.adminAuth, db(), {
+        userId: req.admin!.id,
+        sessionId: req.adminSessionId!,
+        ...req.body,
+      });
+      if (!result.ok) return reply.code(403).send(ERRORS.wrong_password);
+      return reply.code(204).send(null);
+    },
   );
 
   app.get(

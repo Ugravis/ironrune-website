@@ -178,6 +178,7 @@
       "switches": "Switches",
       "balancing": "Balancing",
       "team": "Team",
+      "account": "My account",
       "groupAnalytics": "Analytics",
       "groupGame": "Game",
       "groupCommunity": "Community",
@@ -638,6 +639,29 @@
         "boss_phase": "Boss phase"
       },
       "tagHiddenBadge": "Tag hidden"
+    },
+    "account": {
+      "title": "My account",
+      "description": "Your profile and password.",
+      "profile": "Profile",
+      "name": "Name",
+      "email": "Email",
+      "changePassword": "Change password",
+      "passwordDescription": "Your other sessions (other browsers, devices) will be signed out.",
+      "currentPassword": "Current password",
+      "newPassword": "New password",
+      "confirmPassword": "Confirm new password",
+      "passwordHint": "At least {min} characters.",
+      "submit": "Update",
+      "submitting": "Updating…",
+      "saved": "Password updated.",
+      "errors": {
+        "wrong_password": "Current password is incorrect.",
+        "weak": "The new password needs at least {min} characters.",
+        "mismatch": "The two passwords do not match.",
+        "same": "The new password must differ from the current one.",
+        "generic": "Could not update the password right now."
+      }
     }
   }
 }

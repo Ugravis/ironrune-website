@@ -178,6 +178,7 @@
       "switches": "Interrupteurs",
       "balancing": "Équilibrage",
       "team": "Équipe",
+      "account": "Mon compte",
       "groupAnalytics": "Analyse",
       "groupGame": "Jeu",
       "groupCommunity": "Communauté",
@@ -638,6 +639,29 @@
         "boss_phase": "Phase de boss"
       },
       "tagHiddenBadge": "Tag masqué"
+    },
+    "account": {
+      "title": "Mon compte",
+      "description": "Ton profil et ton mot de passe.",
+      "profile": "Profil",
+      "name": "Nom",
+      "email": "E-mail",
+      "changePassword": "Changer le mot de passe",
+      "passwordDescription": "Tes autres sessions (autres navigateurs, appareils) seront déconnectées.",
+      "currentPassword": "Mot de passe actuel",
+      "newPassword": "Nouveau mot de passe",
+      "confirmPassword": "Confirmer le nouveau mot de passe",
+      "passwordHint": "{min} caractères minimum.",
+      "submit": "Mettre à jour",
+      "submitting": "Mise à jour…",
+      "saved": "Mot de passe mis à jour.",
+      "errors": {
+        "wrong_password": "Mot de passe actuel incorrect.",
+        "weak": "Le nouveau mot de passe doit faire au moins {min} caractères.",
+        "mismatch": "Les deux mots de passe ne correspondent pas.",
+        "same": "Le nouveau mot de passe doit être différent de l'actuel.",
+        "generic": "Mise à jour impossible pour le moment."
+      }
     }
   }
 }
