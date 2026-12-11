@@ -34,7 +34,7 @@ export function ReviewActions({ id, status }: { id: string; status: ReviewStatus
           success={t("rejectedDone")}
           action={async () => err((await setReviewStatus(id, "rejected")).ok)}
         >
-          <XIcon />
+          <EyeOffIcon />
           {t("reject")}
         </ConfirmAction>
       )}
