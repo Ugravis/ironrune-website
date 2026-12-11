@@ -66,7 +66,7 @@ export function KpiCard({
   return (
     <Card className="gap-3 p-5">
       <div className="flex items-center gap-3">
-        <span className={cn("flex size-9 shrink-0 items-center justify-center rounded-lg bg-muted", TONES[tone])}>
+        <span className={cn("flex size-9 shrink-0 items-center justify-center rounded-lg bg-background", TONES[tone])}>
           <Icon aria-hidden className="size-4.5" />
         </span>
         <h3 className="truncate text-sm text-muted-foreground">{label}</h3>
