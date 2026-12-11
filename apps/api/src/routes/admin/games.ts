@@ -1,12 +1,14 @@
 import {
   adminGameDetailSchema,
+  adminGamesExportQuerySchema,
   adminGamesQuerySchema,
   adminGamesResponseSchema,
   errorResponseSchema,
   idParamsSchema,
 } from "@ironrune/shared";
 import type { FastifyPluginAsyncZod } from "fastify-type-provider-zod";
-import { getAdminGame, listAdminGames } from "../../services/admin/games.js";
+import { z } from "zod";
+import { exportAdminGamesCsv, getAdminGame, listAdminGames } from "../../services/admin/games.js";
 
 export const gameRoutes: FastifyPluginAsyncZod<{ timezone: string }> = async (app, opts) => {
   app.get(
@@ -15,6 +17,26 @@ export const gameRoutes: FastifyPluginAsyncZod<{ timezone: string }> = async (ap
       schema: { summary: "Games, newest first", querystring: adminGamesQuerySchema, response: { 200: adminGamesResponseSchema } },
     },
     async (req) => listAdminGames(app.database.db, req.query, opts.timezone),
+  );
+
+  app.get(
+    "/games/export",
+    {
+      config: { audit: "games.export" },
+      schema: {
+        summary: "Filtered games as a CSV file (every page)",
+        querystring: adminGamesExportQuerySchema,
+        response: { 200: z.string().describe("text/csv") },
+      },
+    },
+    async (req, reply) => {
+      const day = new Date().toISOString().slice(0, 10);
+      return reply
+        .type("text/csv; charset=utf-8")
+        .header("content-disposition", `attachment; filename="ironrune-games-${day}.csv"`)
+        .header("cache-control", "no-store")
+        .send(await exportAdminGamesCsv(app.database.db, req.query));
+    },
   );
 
   app.get(

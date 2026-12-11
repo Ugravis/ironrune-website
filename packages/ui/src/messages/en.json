@@ -639,7 +639,8 @@
         "zone_entered": "Zone",
         "boss_phase": "Boss phase"
       },
-      "tagHiddenBadge": "Tag hidden"
+      "tagHiddenBadge": "Tag hidden",
+      "export": "Export CSV"
     },
     "account": {
       "title": "My account",
@@ -681,7 +682,8 @@
         "invitation": "Invitations",
         "config": "Game",
         "review": "Reviews",
-        "tag": "Tags"
+        "tag": "Tags",
+        "games": "Exports"
       },
       "actions": {
         "auth": {
@@ -708,6 +710,9 @@
           "visibility": "Tag visibility",
           "ban": "Tag banned",
           "unban": "Ban lifted"
+        },
+        "games": {
+          "export": "Games CSV export"
         }
       }
     }

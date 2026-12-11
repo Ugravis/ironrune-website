@@ -1,16 +1,19 @@
 import {
   type AdminGame,
   type AdminGameDetail,
+  type AdminGamesExportQuery,
   type AdminGamesQuery,
   type AdminGamesResponse,
   type EventType,
   type Level,
   MAX_DETAIL_EVENTS,
+  MAX_EXPORT_ROWS,
   MAX_PATH_POINTS,
   PAGE_SIZE,
 } from "@ironrune/shared";
 import { and, asc, count, desc, eq, inArray, isNull, like, sql, type SQL } from "drizzle-orm";
 import type { Database } from "../../db/client.js";
+import { toCsv } from "../../lib/csv.js";
 import { cabinets, gameEvents, gameSessions, levelRuns, reviews } from "../../db/schema/index.js";
 import { num, type Row } from "./period.js";
 
@@ -52,12 +55,16 @@ function toGame(row: GameRow): AdminGame {
   };
 }
 
-export async function listAdminGames(db: Database, query: AdminGamesQuery, timezone: string): Promise<AdminGamesResponse> {
+function gameFilters(query: AdminGamesExportQuery): SQL | undefined {
   const filters: SQL[] = [];
   if (query.outcome === "in_progress") filters.push(isNull(gameSessions.endedAt));
   else if (query.outcome !== "all") filters.push(eq(gameSessions.outcome, query.outcome));
   if (query.tag) filters.push(like(gameSessions.playerTag, `${query.tag}%`));
-  const where = filters.length ? and(...filters) : undefined;
+  return filters.length ? and(...filters) : undefined;
+}
+
+export async function listAdminGames(db: Database, query: AdminGamesQuery, timezone: string): Promise<AdminGamesResponse> {
+  const where = gameFilters(query);
 
   const [rows, [total], [summary]] = await Promise.all([
     db
@@ -91,6 +98,50 @@ export async function listAdminGames(db: Database, query: AdminGamesQuery, timez
       avgDurationMs: summary?.avg_duration == null ? null : num(summary.avg_duration),
     },
   };
+}
+
+const EXPORT_HEADER = [
+  "id",
+  "started_at",
+  "ended_at",
+  "duration_s",
+  "cabinet",
+  "player_tag",
+  "tag_hidden",
+  "outcome",
+  "final_score",
+  "game_version",
+  "levels",
+];
+
+/** Filtered games, newest first, as CSV (dates in UTC ISO 8601, levels joined by `|`). */
+export async function exportAdminGamesCsv(db: Database, query: AdminGamesExportQuery): Promise<string> {
+  const rows = await db
+    .select(gameColumns)
+    .from(gameSessions)
+    .innerJoin(cabinets, eq(cabinets.id, gameSessions.cabinetId))
+    .where(gameFilters(query))
+    .orderBy(desc(gameSessions.startedAt))
+    .limit(MAX_EXPORT_ROWS);
+  return toCsv(
+    EXPORT_HEADER,
+    rows.map((row) => {
+      const game = toGame(row as GameRow);
+      return [
+        game.id,
+        game.startedAt,
+        game.endedAt,
+        game.durationMs === null ? null : Math.round(game.durationMs / 1000),
+        game.cabinet,
+        game.playerTag,
+        game.tagHidden,
+        game.outcome,
+        game.finalScore,
+        game.gameVersion,
+        game.levels.join("|"),
+      ];
+    }),
+  );
 }
 
 export async function getAdminGame(db: Database, id: string): Promise<AdminGameDetail | null> {
