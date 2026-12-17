@@ -18,6 +18,7 @@ export const AUDIT_ACTIONS = [
   "tag.ban",
   "tag.unban",
   "games.export",
+  "games.delete",
 ] as const;
 export const auditActionSchema = z.enum(AUDIT_ACTIONS);
 export type AuditAction = z.infer<typeof auditActionSchema>;

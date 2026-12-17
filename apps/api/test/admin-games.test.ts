@@ -92,4 +92,19 @@ describe("admin games API", () => {
   it("answers 404 for an unknown game", async () => {
     expect((await get(`/games/${uuid()}`)).statusCode).toBe(404);
   });
+
+  it("deletes a game with its data and review, keeps the others, and logs it", async () => {
+    const { db } = testDb.connection;
+    const remove = (id: string, headers = admin.headers) =>
+      app.inject({ method: "DELETE", url: `/v1/admin/games/${id}`, headers });
+
+    expect((await remove(ids.done, {} as typeof admin.headers)).statusCode).toBe(401);
+    expect((await remove(uuid())).statusCode).toBe(404);
+    expect((await remove(ids.done)).statusCode).toBe(204);
+
+    expect((await get(`/games/${ids.done}`)).statusCode).toBe(404);
+    for (const table of [levelRuns, gameEvents, positionSamples, reviews]) expect(await db.$count(table)).toBe(0);
+    expect((await get("/games")).json().items.map((g: { id: string }) => g.id)).toEqual([ids.live]);
+    expect((await get("/audit?group=games")).json().items[0]).toMatchObject({ action: "games.delete", target: ids.done });
+  });
 });

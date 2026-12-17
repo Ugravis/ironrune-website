@@ -225,3 +225,15 @@ export async function getAdminGame(db: Database, id: string): Promise<AdminGameD
     review: review ? { ...review, rating: review.rating / POINTS_PER_STAR } : null,
   };
 }
+
+/**
+ * Deletes a game with its level runs, events and positions (cascade), and its
+ * review: signed by the game's tag, it would lose its author.
+ */
+export async function deleteAdminGame(db: Database, id: string): Promise<boolean> {
+  return db.transaction(async (tx) => {
+    await tx.delete(reviews).where(eq(reviews.sessionId, id));
+    const rows = await tx.delete(gameSessions).where(eq(gameSessions.id, id)).returning({ id: gameSessions.id });
+    return rows.length > 0;
+  });
+}

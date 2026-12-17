@@ -68,6 +68,35 @@ describe("/v1/game auth", () => {
     expect(row!.lastSeenAt).toBeInstanceOf(Date);
   });
 
+  it("lets the WebGL game call from any origin, PATCH included", async () => {
+    const origin = "http://localhost:3000";
+    const preflight = (url: string) =>
+      app.inject({
+        method: "OPTIONS",
+        url,
+        headers: {
+          origin,
+          "access-control-request-method": "PATCH",
+          "access-control-request-headers": "authorization,content-type",
+        },
+      });
+
+    const game = await preflight("/v1/game/sessions/3f2b8c1e-6a4d-4e2f-9b7a-1c2d3e4f5a6b");
+    expect(game.statusCode).toBe(204);
+    expect(game.headers["access-control-allow-origin"]).toBe("*");
+    expect(game.headers["access-control-allow-methods"]).toContain("PATCH");
+    expect(game.headers["access-control-allow-headers"]).toContain("authorization");
+
+    // Errors must be readable by the game too.
+    const denied = await app.inject({ method: "GET", url: "/v1/game/whoami", headers: { origin } });
+    expect(denied.statusCode).toBe(401);
+    expect(denied.headers["access-control-allow-origin"]).toBe("*");
+    expect(denied.headers["access-control-expose-headers"]).toContain("retry-after");
+
+    // The other routes keep the site-only policy.
+    expect((await preflight("/v1/reviews")).headers["access-control-allow-origin"]).toBeUndefined();
+  });
+
   it("rate limits per cabinet", async () => {
     const first = await createTestCabinet(testDb.connection.db);
     const second = await createTestCabinet(testDb.connection.db);

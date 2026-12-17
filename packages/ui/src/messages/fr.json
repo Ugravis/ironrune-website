@@ -671,7 +671,12 @@
         "boss_phase": "Phase de boss"
       },
       "tagHiddenBadge": "Tag masqué",
-      "export": "Exporter en CSV"
+      "export": "Exporter en CSV",
+      "delete": "Supprimer la partie",
+      "deleteConfirm": "Supprimer définitivement la partie {tag} ?",
+      "deleteDescription": "Son score, ses niveaux, ses événements, ses positions et son avis sont aussi supprimés. Cette action est irréversible.",
+      "deletedDone": "Partie supprimée.",
+      "deleteError": "Action impossible pour le moment."
     },
     "account": {
       "title": "Mon compte",
@@ -714,7 +719,7 @@
         "config": "Jeu",
         "review": "Avis",
         "tag": "Tags",
-        "games": "Exports"
+        "games": "Parties"
       },
       "actions": {
         "auth": {
@@ -743,7 +748,8 @@
           "unban": "Bannissement levé"
         },
         "games": {
-          "export": "Export CSV des parties"
+          "export": "Export CSV des parties",
+          "delete": "Partie supprimée"
         }
       }
     },

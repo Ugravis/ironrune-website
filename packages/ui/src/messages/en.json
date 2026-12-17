@@ -671,7 +671,12 @@
         "boss_phase": "Boss phase"
       },
       "tagHiddenBadge": "Tag hidden",
-      "export": "Export CSV"
+      "export": "Export CSV",
+      "delete": "Delete game",
+      "deleteConfirm": "Delete game {tag} for good?",
+      "deleteDescription": "Its score, levels, events, positions and review are deleted too. This cannot be undone.",
+      "deletedDone": "Game deleted.",
+      "deleteError": "Cannot do that right now."
     },
     "account": {
       "title": "My account",
@@ -714,7 +719,7 @@
         "config": "Game",
         "review": "Reviews",
         "tag": "Tags",
-        "games": "Exports"
+        "games": "Games"
       },
       "actions": {
         "auth": {
@@ -743,7 +748,8 @@
           "unban": "Ban lifted"
         },
         "games": {
-          "export": "Games CSV export"
+          "export": "Games CSV export",
+          "delete": "Game deleted"
         }
       }
     },
