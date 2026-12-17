@@ -11,6 +11,7 @@ import type { Metadata } from "next";
 import { getFormatter, getTranslations } from "next-intl/server";
 import { Suspense } from "react";
 import { AdminPage } from "@/components/admin/admin-page";
+import { DeleteGameButton } from "@/components/admin/games/delete-game-button";
 import { LinkTabs } from "@/components/admin/link-tabs";
 import { Pagination } from "@/components/admin/pagination";
 import { withBasePath } from "@/env";
@@ -130,12 +131,15 @@ async function Games({ searchParams }: { searchParams: SearchParams }) {
               <TableHead className="hidden text-right md:table-cell">{t("Admin.games.duration")}</TableHead>
               <TableHead className="hidden lg:table-cell">{t("Admin.games.levels")}</TableHead>
               <TableHead className="hidden xl:table-cell">{t("Admin.games.cabinet")}</TableHead>
+              <TableHead className="w-0">
+                <span className="sr-only">{t("Admin.common.actions")}</span>
+              </TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
             {data.items.length === 0 && (
               <TableRow>
-                <TableCell colSpan={7} className="py-8 text-center text-muted-foreground">
+                <TableCell colSpan={8} className="py-8 text-center text-muted-foreground">
                   {t("Admin.games.noGames")}
                 </TableCell>
               </TableRow>
@@ -176,6 +180,10 @@ async function Games({ searchParams }: { searchParams: SearchParams }) {
                   {game.levels.map((level) => t(`Levels.${level}`)).join(" → ")}
                 </TableCell>
                 <TableCell className="hidden text-muted-foreground xl:table-cell">{game.cabinet}</TableCell>
+                {/* Above the stretched link. */}
+                <TableCell className="relative z-10 py-1 text-right">
+                  <DeleteGameButton id={game.id} tag={game.playerTag} compact />
+                </TableCell>
               </TableRow>
             ))}
           </TableBody>

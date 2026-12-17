@@ -8,7 +8,7 @@ import {
 } from "@ironrune/shared";
 import type { FastifyPluginAsyncZod } from "fastify-type-provider-zod";
 import { z } from "zod";
-import { exportAdminGamesCsv, getAdminGame, listAdminGames } from "../../services/admin/games.js";
+import { deleteAdminGame, exportAdminGamesCsv, getAdminGame, listAdminGames } from "../../services/admin/games.js";
 
 export const gameRoutes: FastifyPluginAsyncZod<{ timezone: string }> = async (app, opts) => {
   app.get(
@@ -51,6 +51,24 @@ export const gameRoutes: FastifyPluginAsyncZod<{ timezone: string }> = async (ap
     async (req, reply) => {
       const game = await getAdminGame(app.database.db, req.params.id);
       return game ?? reply.code(404).send({ statusCode: 404, error: "Not Found", message: "Unknown game" });
+    },
+  );
+
+  app.delete(
+    "/games/:id",
+    {
+      config: { audit: "games.delete" },
+      schema: {
+        summary: "Delete a game, everything recorded for it and its review",
+        params: idParamsSchema,
+        response: { 204: z.null(), 404: errorResponseSchema },
+      },
+    },
+    async (req, reply) => {
+      if (!(await deleteAdminGame(app.database.db, req.params.id))) {
+        return reply.code(404).send({ statusCode: 404, error: "Not Found", message: "Unknown game" });
+      }
+      return reply.code(204).send(null);
     },
   );
 };
