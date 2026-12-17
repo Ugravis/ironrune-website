@@ -23,7 +23,7 @@ Docker (OrbStack): `docker compose up --build`. See `quick-reminders.md`.
 
 API env: copy `apps/api/.env.example` to `apps/api/.env` (needs a Postgres, e.g. `docker compose up -d db`).
 
-Deploy (server, sub-path, backups, cabinets): [`docs/deploy.md`](docs/deploy.md). Game integration: [`docs/game-api-contract.md`](docs/game-api-contract.md).
+Deploy (server, sub-path, backups, cabinets): [`docs/deploy.md`](docs/deploy.md). Game integration: [`docs/game-api-contract.md`](docs/game-api-contract.md), and the brief for the Unity team: [`docs/unity-integration-prompt.md`](docs/unity-integration-prompt.md).
 
 ## Conventions
 
