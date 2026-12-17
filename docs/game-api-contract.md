@@ -176,7 +176,7 @@ https://mmi24c16.mmi-troyes.fr/ironrune/{locale}/sessions/{sessionId}
 | Kind | Values |
 |---|---|
 | Levels | `lobby`, `mine`, `lab`, `forge`, `secret` |
-| Enemies | `surveillance`, `miner`, `intervention` (mine) · `forger`, `carrier`, `crusher`, `founder`, `guardian_light`, `guardian_heavy` (forge) |
+| Enemies | `surveillance` (TripodBot), `miner` (DrillBot), `miner_claw` (ClawBot), `cutter` (SawBot), `intervention` (mine) · `forger`, `carrier`, `crusher`, `founder`, `guardian_light`, `guardian_heavy` (forge) |
 | Bosses | `proto_skormr` (lab), `war_robot` (forge), `skatkrormr` (secret) |
 | Abilities | `basic`, `magnetic_pull`, `magnetic_push`, `ultimate` |
 

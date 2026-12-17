@@ -15,6 +15,7 @@ export async function HomeHero() {
         mode="cycle"
         autoAttack
         followPointer
+        switcher={{ choose: t("Bestiary.choose"), previous: t("Bestiary.previous"), next: t("Bestiary.next") }}
         className="relative h-[60svh] lg:h-auto"
       />
       <div className="relative flex flex-col justify-center gap-8 px-6 py-12 lg:pr-12">

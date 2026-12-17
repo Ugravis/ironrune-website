@@ -14,21 +14,24 @@ const EnemyStage = dynamic(() => import("./enemy-stage"), {
 });
 
 /**
- * Turning 3D enemy for previews, loaded only once scrolled into view and paused
- * while offscreen, so several viewers on a page stay cheap.
+ * Turning 3D enemy for previews, mounted only near the viewport: browsers cap the
+ * number of live WebGL contexts, and a page can list every enemy.
  */
 export function EnemyViewer({ className, autoRotate = true, ...props }: EnemyStageProps & { className?: string }) {
   const box = useRef<HTMLDivElement>(null);
-  const { seen, visible } = useInView(box);
+  const { visible } = useInView(box);
   const reducedMotion = useReducedMotion();
 
   return (
     <div ref={box} className={cn("relative", className)}>
-      {seen ? (
-        <EnemyStage {...props} autoRotate={autoRotate && !reducedMotion} active={visible} />
-      ) : (
-        <Skeleton className="size-full bg-white/10" />
-      )}
+      {/* Out of flow: the canvas has a fixed pixel size, which would keep the box from shrinking. */}
+      <div className="absolute inset-0">
+        {visible ? (
+          <EnemyStage {...props} autoRotate={autoRotate && !reducedMotion} />
+        ) : (
+          <Skeleton className="size-full bg-white/10" />
+        )}
+      </div>
     </div>
   );
 }

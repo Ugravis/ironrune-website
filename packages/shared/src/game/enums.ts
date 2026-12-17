@@ -7,6 +7,8 @@ export type Level = z.infer<typeof levelSchema>;
 export const ENEMIES = [
   "surveillance",
   "miner",
+  "miner_claw",
+  "cutter",
   "intervention",
   "forger",
   "carrier",

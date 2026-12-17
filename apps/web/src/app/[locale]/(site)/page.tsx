@@ -52,7 +52,7 @@ export default async function HomePage() {
         </section>
 
         <section>
-          <SectionTitle>{t("pitchTitle")}</SectionTitle>
+          <SectionTitle action={<SeeAll href="/levels" />}>{t("pitchTitle")}</SectionTitle>
           <DungeonList />
         </section>
 
