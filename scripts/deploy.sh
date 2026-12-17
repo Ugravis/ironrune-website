@@ -37,8 +37,8 @@ docker save "ironrune-api:$VERSION" "ironrune-web:$VERSION" | gzip | ssh "$HOST"
 scp -q docker-compose.prod.yml deploy/apache-ironrune.conf deploy/backup.sh "$HOST:$DIR/"
 
 step "Restart the stack on $HOST:$DIR"
-# shellcheck disable=SC2087 # expanded locally on purpose
-ssh "$HOST" bash -s <<EOF
+# Sent as an argument, not on stdin: `docker compose exec` reads stdin and would swallow the rest of the script.
+remote=$(cat <<EOF
 set -euo pipefail
 cd "$DIR"
 test -f .env || { echo "Missing $DIR/.env (template: deploy/.env.example)" >&2; exit 1; }
@@ -59,6 +59,13 @@ for i in \$(seq 1 30); do
 done
 # Keep only the running version of our own images (the disk is small). Never prune globally: other stacks share the daemon. Roll back by deploying an older tag.
 docker image ls --format '{{.Repository}}:{{.Tag}}' | grep -E '^ironrune-(web|api):' | grep -v ':$VERSION\$' | xargs -r docker rmi || true
+for svc in api web; do
+  image=\$(docker inspect --format '{{.Config.Image}}' "\$(docker compose -f docker-compose.prod.yml ps -q \$svc)")
+  echo "\$svc runs \$image"
+  [ "\$image" = "ironrune-\$svc:$VERSION" ] || { echo "\$svc does not run $VERSION" >&2; exit 1; }
+done
 EOF
+)
+ssh "$HOST" "bash -c $(printf '%q' "$remote")" </dev/null
 
 step "Deployed $VERSION: $SITE_URL$BASE_PATH"

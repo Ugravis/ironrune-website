@@ -3,7 +3,7 @@ import { env } from "@/env";
 import { routing } from "@/i18n/routing";
 
 /** Public pages only: admin, API and per-game summaries stay out. */
-const PAGES = ["", "/play", "/leaderboard", "/bestiary", "/stats", "/reviews", "/team"] as const;
+const PAGES = ["", "/play", "/leaderboard", "/levels", "/bestiary", "/stats", "/reviews", "/team"] as const;
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return PAGES.map((page) => ({
