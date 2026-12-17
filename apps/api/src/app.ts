@@ -1,4 +1,4 @@
-import cors from "@fastify/cors";
+import cors, { type FastifyCorsOptions } from "@fastify/cors";
 import helmet from "@fastify/helmet";
 import Fastify, { type FastifyInstance } from "fastify";
 import {
@@ -46,13 +46,28 @@ export interface AppOptions {
   trustProxy?: boolean;
 }
 
+/**
+ * The WebGL game calls `/v1/game/*` from the cabinet's browser (another origin).
+ * Any origin is fine: the cabinet key protects these routes, never a cookie.
+ */
+const GAME_CORS: FastifyCorsOptions = {
+  origin: "*",
+  methods: ["GET", "POST", "PATCH"],
+  allowedHeaders: ["authorization", "content-type"],
+  exposedHeaders: ["retry-after"],
+  maxAge: 86_400,
+};
+
 export async function buildApp(opts: AppOptions = {}): Promise<FastifyInstance> {
   const app = Fastify({ logger: opts.logger ?? false, trustProxy: opts.trustProxy ?? false }).withTypeProvider<ZodTypeProvider>();
   app.setValidatorCompiler(validatorCompiler);
   app.setSerializerCompiler(serializerCompiler);
 
   await app.register(helmet);
-  await app.register(cors, { origin: opts.corsOrigin ?? false });
+  const siteCors: FastifyCorsOptions = { origin: opts.corsOrigin ?? false };
+  await app.register(cors, {
+    delegator: (req, callback) => callback(null, req.url?.startsWith("/v1/game/") ? GAME_CORS : siteCors),
+  });
   if (opts.database) {
     await app.register(databasePlugin, { connection: opts.database });
   }
