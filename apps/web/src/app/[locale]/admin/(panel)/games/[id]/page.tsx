@@ -11,6 +11,7 @@ import { getFormatter, getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { AdminPage, AdminSection } from "@/components/admin/admin-page";
+import { DeleteGameButton } from "@/components/admin/games/delete-game-button";
 import { EventsTable } from "@/components/admin/games/events-table";
 import { PathMap } from "@/components/admin/games/path-map";
 import { RunTimeline } from "@/components/admin/games/run-timeline";
@@ -59,6 +60,7 @@ async function Game({ params }: { params: Params }) {
             {t("Admin.games.publicPage")}
           </Link>
         </Button>
+        <DeleteGameButton id={game.id} tag={game.playerTag} redirectTo="/admin/games" />
       </div>
 
       <KpiGrid>

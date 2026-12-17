@@ -29,6 +29,8 @@ interface ConfirmActionProps {
   /** Skip the dialog for harmless, reversible actions. */
   confirm?: boolean;
   label?: string;
+  /** Page to open on success, when the current one no longer exists. */
+  redirectTo?: string;
 }
 
 /** Button that runs a server action (after a confirmation dialog), toasts, then refreshes. */
@@ -42,6 +44,7 @@ export function ConfirmAction({
   size = "sm",
   confirm = true,
   label,
+  redirectTo,
 }: ConfirmActionProps) {
   const t = useTranslations("Admin.common");
   const router = useRouter();
@@ -57,7 +60,8 @@ export function ConfirmAction({
       }
       setOpen(false);
       toast.success(success);
-      router.refresh();
+      if (redirectTo) router.replace(redirectTo);
+      else router.refresh();
     });
 
   if (!confirm) {

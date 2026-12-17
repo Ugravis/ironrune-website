@@ -183,7 +183,7 @@ https://mmi24c16.mmi-troyes.fr/ironrune/{locale}/sessions/{sessionId}#review
 | Bosses | `proto_skormr` (lab), `war_robot` (forge), `skatkrormr` (secret) |
 | Abilities | `basic`, `magnetic_pull`, `magnetic_push`, `ultimate` |
 
-Open questions for the Unity team: the mine boss and the lab enemies are not named yet; tell us and we add them (adding a value is backward compatible).
+The lab enemies and the level bosses are not in the game yet. The mine boss and the lab enemies have no value here: tell us their names once they are decided and we add them (adding a value is backward compatible).
 
 ## 6. Errors and retries
 
@@ -215,7 +215,7 @@ Edge cases:
 
 1. **Local stack** (no server needed): clone this repo, `docker compose up --build`, create a key with `docker compose exec api pnpm --filter api cabinet:create unity-dev`. Base URL `http://localhost:4000`, OpenAPI reference at http://localhost:4000/docs, the site at http://localhost:3000 shows what you send (leaderboard, `/fr/sessions/{id}`, admin heatmaps).
 2. **Reference client**: [`apps/api/src/simulator/`](../apps/api/src/simulator/) plays fake games through these exact routes (queue order, batches, heartbeat). Read it when in doubt; `pnpm --filter api simulate -- --sessions 1 --live` shows the traffic of one game.
-3. **Production**: ask for a test key (e.g. `unity-test`). Its games show on the live site; the web team deletes the cabinet and all its games afterwards.
+3. **Production**: test games show on the live site. Use the tag `TST`, then delete them from the admin (Games page, one by one).
 
 Checklist before the cabinet goes live:
 
