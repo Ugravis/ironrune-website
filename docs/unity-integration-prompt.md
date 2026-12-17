@@ -1,6 +1,6 @@
 # Prompt: connect the IronRune Unity game to its API
 
-How to use this file: open the Unity project in your AI coding agent and give it this whole file as the prompt. Before you start, ask the web team for a test cabinet key. Never paste the key into the chat or commit it.
+How to use this file: open the Unity project in your AI coding agent and give it this whole file as the prompt. Before you start, ask the web team for a cabinet key. Never paste the key into the chat or commit it.
 
 ---
 
@@ -115,7 +115,9 @@ Every event has `id`, `tMs`, `type`, and an optional `position` (`{ x, y, z }`, 
 | Bosses | `proto_skormr` (lab), `war_robot` (forge), `skatkrormr` (secret) |
 | Abilities | `basic`, `magnetic_pull`, `magnetic_push`, `ultimate` |
 
-The API has no value yet for the mine boss and the lab enemies. If the game has an enemy that is not in this table, do not invent a value and do not use `environment`: skip its events, log a warning once, and list it in your report. The web team will add it.
+**Lab enemies and level bosses are not in the game yet.** Do not create them. Make the code ready for them: `boss_phase`, the boss HP settings (section 7) and the `completed` outcome must only need one call once a boss exists. The API already has a value for three bosses, but none yet for the mine boss and the lab enemies: their names are not decided.
+
+If the game has an enemy that is not in this table, do not invent a value and do not use `environment`: skip its events, log a warning once, and list it in your report. The web team will add it.
 
 ## 5. Formatting rules that cause a `400`
 
@@ -232,7 +234,7 @@ For example `https://mmi24c16.mmi-troyes.fr/ironrune/fr/sessions/3f2b8c1e-6a4d-4
 
 - **Editor**: quick to test the payloads, but the browser's rules (CORS, storage, stripping) do not apply there.
 - **WebGL on Anatidae**: the real test. Clone https://github.com/XariusExcl/anatidae-arcade, put the build in `public/<game>/`, run `npm install` then `node server.js`, and open it in Firefox at `http://localhost:3000`.
-- With a test key on production, test games appear on the live site. Tell the web team when you are done: they delete the test cabinet and its games.
+- Test games sent to production appear on the live site. Enter the tag `TST` in your tests, so that an admin can find these games and delete them (admin, Games page).
 
 Where to look: `{siteUrl}/fr/sessions/{sessionId}` for a game, `{siteUrl}/fr/leaderboard` for the ranking. Ask the web team to check the heatmaps and the switches in the admin.
 
