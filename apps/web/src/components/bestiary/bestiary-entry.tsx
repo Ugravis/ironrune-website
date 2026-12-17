@@ -31,12 +31,13 @@ export async function BestiaryEntry({ entry, index }: { entry: Entry; index: num
       </div>
       <div className="flex flex-col justify-center gap-6">
         <p className="font-display text-sm tracking-[0.3em] text-primary uppercase">
-          N° {String(index + 1).padStart(2, "0")} · {entry.levels.map((l) => t(`Levels.${l}`)).join(", ")}
+          N° {String(index + 1).padStart(2, "0")}
+          {entry.tier && ` · ${t(`Bestiary.tiers.${entry.tier}`)}`}
         </p>
-        <h2 className="font-display text-5xl leading-none font-bold uppercase sm:text-6xl">{t(`Foes.${entry.slug}`)}</h2>
+        <h3 className="font-display text-5xl leading-none font-bold uppercase sm:text-6xl">{t(`Foes.${entry.slug}`)}</h3>
         <p className="text-lg">{t(`Bestiary.entries.${entry.slug}.lore`)}</p>
         <div className="border-l-4 border-primary pl-4">
-          <h3 className="font-display text-sm tracking-[0.2em] uppercase">{t("Bestiary.attack")}</h3>
+          <h4 className="font-display text-sm tracking-[0.2em] uppercase">{t("Bestiary.attack")}</h4>
           <p className="text-muted-foreground">{t(`Bestiary.entries.${entry.slug}.attack`)}</p>
         </div>
         <dl className="flex flex-col gap-3">

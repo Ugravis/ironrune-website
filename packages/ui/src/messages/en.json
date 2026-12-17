@@ -9,6 +9,7 @@
     "leaderboard": "Leaderboard",
     "stats": "Stats",
     "reviews": "Reviews",
+    "levels": "Levels",
     "bestiary": "Bestiary",
     "team": "Team",
     "theme": "Toggle theme",
@@ -50,7 +51,7 @@
     "teamTitle": "The team"
   },
   "Dungeons": {
-    "mine": "An extraction site lost in misty fjords. Difficulty: easy.",
+    "mine": "A mountain quarry and its industrial cave. Difficulty: easy.",
     "lab": "The ruined lab of the ancients, where Proto-Skörmr sleeps. Difficulty: medium.",
     "forge": "A military alloy forge and its war robot. Difficulty: hard.",
     "secret": "The city of the ancients. Unlocks after the three Pillars."
@@ -141,7 +142,9 @@
   },
   "Foes": {
     "surveillance": "Surveillance robot",
-    "miner": "Mining robot",
+    "miner": "Mining robot (drill)",
+    "miner_claw": "Mining robot (claws)",
+    "cutter": "Cutter",
     "intervention": "Response robot",
     "forger": "Forger",
     "carrier": "Carrier",
@@ -802,9 +805,40 @@
       "Attack_Sweep": "Sweep",
       "Attack_Punch": "Punch",
       "Death": "Death",
-      "Attack_Shred": "Shred"
+      "Attack_Shred": "Shred",
+      "Attack_Drill": "Drill",
+      "Attack_Grab": "Grab",
+      "Attack_Cannon": "Cannon shot",
+      "Attack_Saw": "Saw",
+      "Attack_Shoot": "Shoot",
+      "Attack_Laser": "Laser",
+      "Attack_Slash": "Slash"
     },
     "entries": {
+      "miner": {
+        "lore": "A tracked extraction machine, its armour worn down by dust. It was never built to fight, yet it patrols the Mine.",
+        "attack": "It rolls towards you and runs you through with its drill."
+      },
+      "miner_claw": {
+        "lore": "It still carries its hopper of ore. Its claws used to sort rock, now they grab intruders.",
+        "attack": "It snaps both hydraulic claws shut on anything within reach."
+      },
+      "surveillance": {
+        "lore": "A three-legged sentry, dormant until its red eye spots you.",
+        "attack": "It keeps its distance and fires the cannon on its turret."
+      },
+      "cutter": {
+        "lore": "An armoured colossus on two legs, the most dangerous machine in the Mine. You will only meet two to four.",
+        "attack": "It sweeps its circular saw in front of it, or raises both arms to slam the ground."
+      },
+      "guardian_light": {
+        "lore": "A small four-legged defence robot. It patrols almost every part of the Foundry.",
+        "attack": "It fires the pistols mounted on each side of its shell."
+      },
+      "guardian_heavy": {
+        "lore": "The heavy guardian, better armoured and fitted with a long blade.",
+        "attack": "Lasers from afar, a blade strike as soon as you get close."
+      },
       "forger": {
         "lore": "A kind of cyclops ogre rebuilt with machinery. Few in number, they hold the Foundry's workshops.",
         "attack": "Slow but very tough, it crushes anything within reach of its huge hammer."
@@ -827,7 +861,65 @@
     "crit": "Crit",
     "hp": "HP",
     "soon": "Coming soon",
-    "fight": "Hit it, it will get back up."
+    "fight": "Hit it, it will get back up.",
+    "tiers": {
+      "basic": "Basic enemy",
+      "intermediate": "Intermediate",
+      "strong": "Strong enemy"
+    },
+    "choose": "Choose an enemy"
+  },
+  "LevelsPage": {
+    "title": "Levels",
+    "description": "Three dungeons to take on in any order, and a fourth you have to earn.",
+    "number": "Level {number}",
+    "boss": "Boss",
+    "enemies": "Enemies",
+    "imageSoon": "Artwork coming soon",
+    "modelSoon": "3D model coming soon",
+    "unrevealed": "Coming soon",
+    "bossSoon": "The Pillar of this level has not been revealed yet.",
+    "enemiesSoon": "The enemies of this level will be revealed soon.",
+    "levels": {
+      "mine": {
+        "difficulty": "Easy",
+        "description": "A mountain lake, forests, and a quarry eating into the rock. Cross a landscape scarred by extraction, between scrap metal and patrolling machines, to reach the entrance of the industrial cave.",
+        "imageAlt": "Lake surrounded by snowy mountains, with a waterfall on the left and a terraced quarry on the right"
+      },
+      "lab": {
+        "difficulty": "Medium",
+        "description": "A cavern holds the ruined laboratory where the ancients created living beings. They sealed a failed experiment inside, then vanished before finding a way to control it.",
+        "imageAlt": "Ruined laboratory in a cavern"
+      },
+      "forge": {
+        "difficulty": "Hard",
+        "description": "A military alloy forge, still running. From the scrapyard to the cauldrons of molten metal, through the workshops and the storage area, everything leads to the underground room where war robots are trained.",
+        "imageAlt": "Military forge and its cauldrons of molten metal"
+      },
+      "secret": {
+        "difficulty": "Secret",
+        "description": "The city of the ancients, a symbol of their past glory: ruined skyscrapers touching the cavern ceiling, haunted by monsters that escaped the labs. It opens once the three Pillars are defeated, and can be replayed with no score limit.",
+        "imageAlt": "Ruined underground city of the ancients"
+      }
+    },
+    "bosses": {
+      "proto_skormr": "The first dragon made by the ancients, judged defective and sealed in the cenote. It breathes purple flames and calls down meteors.",
+      "war_robot": "A defective experimental robot, hanging on the wall of its test room. It attacks with lasers, missiles and diving charges.",
+      "skatkrormr": "Guardian of Aglaia and primordial god of the ancients, corrupted when its people left it behind."
+    },
+    "foes": {
+      "surveillance": "Dormant until you enter its field of view. Then it shoots from a distance.",
+      "miner": "A tracked extraction machine. Its drill hits very hard up close.",
+      "miner_claw": "Same chassis as the driller, with two hydraulic claws and a hopper full of ore.",
+      "cutter": "Armoured colossus with a circular saw. Rare: two to four in the whole level.",
+      "intervention": "Small and fast, it comes in groups of ten and attacks on contact.",
+      "forger": "Mechanical ogre of the workshops. Slow, tough, armed with a huge hammer.",
+      "carrier": "Small tracked robot of the storage area. Fragile, but there are lots of them.",
+      "crusher": "The carrier's heavy cousin. It guards the scrapyard with its shredder.",
+      "founder": "Huge rusted robot of the foundry. Very slow, but its fists are fearsome.",
+      "guardian_light": "Small four-legged defence robot armed with pistols.",
+      "guardian_heavy": "The heavy guardian: lasers from afar, blows up close."
+    }
   },
   "Team": {
     "title": "The team",

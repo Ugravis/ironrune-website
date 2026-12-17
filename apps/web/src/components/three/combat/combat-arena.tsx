@@ -8,6 +8,7 @@ import { withBasePath } from "@/env";
 import { useInView } from "@/lib/hooks/use-in-view";
 import { useReducedMotion } from "@/lib/hooks/use-reduced-motion";
 import type { Clip } from "../enemy-model";
+import { EnemySwitcher, type SwitcherLabels } from "./enemy-switcher";
 import { useCombat } from "./use-combat";
 
 const CombatStage = dynamic(() => import("./combat-stage"), {
@@ -23,6 +24,8 @@ const VANISH_MS = 450;
 export interface ArenaEnemy {
   slug: string;
   name: string;
+  /** Level name, heading its group in the switcher. */
+  group: string;
   model: string;
   walk: string;
   attacks: readonly string[];
@@ -48,6 +51,8 @@ interface Props {
   /** Extra clips the visitor can trigger (bestiary). */
   picker?: { id: string; label: string; loop: boolean }[];
   pickerLabel?: string;
+  /** Shows a control to change enemy. */
+  switcher?: SwitcherLabels;
   /** Text colour of the overlays, to match the background. */
   tone?: "light" | "dark";
   className?: string;
@@ -56,7 +61,7 @@ interface Props {
 type Phase = "alive" | "dying" | "down" | "vanish";
 
 /** Click fight around one 3D enemy: health bar, damage numbers, death, respawn. */
-export function CombatArena({ enemies, mode, labels, autoAttack = false, zoom = false, followPointer = false, picker, pickerLabel, tone = "light", className }: Props) {
+export function CombatArena({ enemies, mode, labels, autoAttack = false, zoom = false, followPointer = false, picker, pickerLabel, switcher, tone = "light", className }: Props) {
   const box = useRef<HTMLDivElement>(null);
   const { seen, visible } = useInView(box);
   const reducedMotion = useReducedMotion();
@@ -91,9 +96,24 @@ export function CombatArena({ enemies, mode, labels, autoAttack = false, zoom = 
   const onClipEnd = useCallback(
     (name: string) => {
       if (name === DEATH) setPhase("down");
-      else playClip({ name: enemy.walk });
+      // A clip can still end while fading out: it must not replace the one playing now,
+      // or it would cut the death short and leave the fight stuck in `dying`.
+      else setClip((current) => (current.name === name ? { name: enemy.walk, cue: ++cue.current } : current));
     },
-    [enemy.walk, playClip],
+    [enemy.walk],
+  );
+
+  const spawn = useCallback(
+    (nextIndex: number, firstClip?: Omit<Clip, "cue">) => {
+      const next = enemies[nextIndex];
+      if (!next) return;
+      setIndex(nextIndex);
+      combat.revive(next.maxHp);
+      setLife((l) => l + 1);
+      playClip(firstClip ?? { name: next.walk });
+      setPhase("alive");
+    },
+    [enemies, combat, playClip],
   );
 
   useEffect(() => {
@@ -102,18 +122,10 @@ export function CombatArena({ enemies, mode, labels, autoAttack = false, zoom = 
       return () => clearTimeout(timer);
     }
     if (phase === "vanish") {
-      const timer = setTimeout(() => {
-        const nextIndex = mode === "cycle" ? (index + 1) % enemies.length : index;
-        const next = enemies[nextIndex] ?? enemy;
-        setIndex(nextIndex);
-        combat.revive(next.maxHp);
-        setLife((l) => l + 1);
-        playClip({ name: next.walk });
-        setPhase("alive");
-      }, VANISH_MS);
+      const timer = setTimeout(() => spawn(mode === "cycle" ? (index + 1) % enemies.length : index), VANISH_MS);
       return () => clearTimeout(timer);
     }
-  }, [phase, mode, index, enemies, enemy, combat, playClip]);
+  }, [phase, mode, index, enemies.length, spawn]);
 
   // Warm the next model so the swap is instant.
   useEffect(() => {
@@ -131,7 +143,11 @@ export function CombatArena({ enemies, mode, labels, autoAttack = false, zoom = 
   );
 
   const pick = (id: string, loop: boolean) => {
-    if (phase !== "alive") return;
+    if (phase !== "alive") {
+      // Picking a clip on a dead enemy brings it back at once.
+      if (id !== DEATH) spawn(index, { name: id, once: !loop });
+      return;
+    }
     if (id === DEATH) {
       combat.revive(0);
       die();
@@ -143,28 +159,31 @@ export function CombatArena({ enemies, mode, labels, autoAttack = false, zoom = 
   return (
     <div className={cn("flex flex-col gap-4", className)}>
       <div ref={box} className={cn("relative min-h-0 flex-1", hovering && phase === "alive" && "cursor-crosshair")}>
-        {seen ? (
-          <CombatStage
-            model={enemy.model}
-            name={enemy.name}
-            modelKey={`${enemy.slug}-${life}`}
-            clip={clip}
-            onClipEnd={onClipEnd}
-            hp={combat.hp}
-            maxHp={enemy.maxHp}
-            hits={combat.hits}
-            hitSignal={combat.hitSignal}
-            vanish={phase === "vanish"}
-            onStrike={strike}
-            onHover={setHovering}
-            labels={{ hp: labels.hp, crit: labels.crit }}
-            zoom={zoom}
-            followPointer={followPointer && !reducedMotion}
-            active={visible}
-          />
-        ) : (
-          <Skeleton className="size-full bg-foreground/5" />
-        )}
+        {/* Out of flow: the canvas has a fixed pixel size, which would keep the box from shrinking. */}
+        <div className="absolute inset-0">
+          {seen ? (
+            <CombatStage
+              model={enemy.model}
+              name={enemy.name}
+              modelKey={`${enemy.slug}-${life}`}
+              clip={clip}
+              onClipEnd={onClipEnd}
+              hp={combat.hp}
+              maxHp={enemy.maxHp}
+              hits={combat.hits}
+              hitSignal={combat.hitSignal}
+              vanish={phase === "vanish"}
+              onStrike={strike}
+              onHover={setHovering}
+              labels={{ hp: labels.hp, crit: labels.crit }}
+              zoom={zoom}
+              followPointer={followPointer && !reducedMotion}
+              active={visible}
+            />
+          ) : (
+            <Skeleton className="size-full bg-foreground/5" />
+          )}
+        </div>
 
         {!engaged && phase === "alive" && (
           <p className={cn("pointer-events-none absolute bottom-4 left-1/2 -translate-x-1/2 animate-bounce font-display text-sm font-bold tracking-[0.3em] whitespace-nowrap uppercase", ink)}>
@@ -181,6 +200,8 @@ export function CombatArena({ enemies, mode, labels, autoAttack = false, zoom = 
           </p>
         )}
       </div>
+
+      {switcher && enemies.length > 1 && <EnemySwitcher enemies={enemies} index={index} onChange={(next) => spawn(next)} labels={switcher} />}
 
       {picker && (
         <div role="group" aria-label={pickerLabel} className="flex flex-wrap justify-center gap-2">

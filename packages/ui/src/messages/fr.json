@@ -9,6 +9,7 @@
     "leaderboard": "Classement",
     "stats": "Stats",
     "reviews": "Avis",
+    "levels": "Niveaux",
     "bestiary": "Bestiaire",
     "team": "Équipe",
     "theme": "Changer de thème",
@@ -50,7 +51,7 @@
     "teamTitle": "L'équipe"
   },
   "Dungeons": {
-    "mine": "Site d'extraction perdu dans les fjords brumeux. Difficulté : facile.",
+    "mine": "Carrière de montagne et grotte industrielle. Difficulté : facile.",
     "lab": "Laboratoire en ruine des anciens, où dort Proto-Skörmr. Difficulté : moyenne.",
     "forge": "Forge d'alliage militaire et son robot de guerre. Difficulté : difficile.",
     "secret": "La cité des anciens. Se débloque après les trois Piliers."
@@ -141,7 +142,9 @@
   },
   "Foes": {
     "surveillance": "Robot de surveillance",
-    "miner": "Robot minier",
+    "miner": "Robot minier (foreuse)",
+    "miner_claw": "Robot minier (pinces)",
+    "cutter": "Scieur",
     "intervention": "Robot d'intervention",
     "forger": "Forgeur",
     "carrier": "Transporteur",
@@ -802,9 +805,40 @@
       "Attack_Sweep": "Balayage",
       "Attack_Punch": "Coup de poing",
       "Death": "Mort",
-      "Attack_Shred": "Broyage"
+      "Attack_Shred": "Broyage",
+      "Attack_Drill": "Forage",
+      "Attack_Grab": "Pinces",
+      "Attack_Cannon": "Tir de canon",
+      "Attack_Saw": "Coup de scie",
+      "Attack_Shoot": "Tir",
+      "Attack_Laser": "Laser",
+      "Attack_Slash": "Lame"
     },
     "entries": {
+      "miner": {
+        "lore": "Engin d'extraction sur chenilles, au blindage usé par la poussière. Il n'a pas été conçu pour se battre, mais il patrouille dans la Mine.",
+        "attack": "Il avance sur toi et te transperce avec sa foreuse."
+      },
+      "miner_claw": {
+        "lore": "Il transporte encore sa benne de minerai. Ses pinces servaient à trier la roche, elles attrapent maintenant les intrus.",
+        "attack": "Il referme ses deux pinces hydrauliques sur ce qui passe à sa portée."
+      },
+      "surveillance": {
+        "lore": "Sentinelle à trois pattes, en veille jusqu'à ce que son œil rouge te repère.",
+        "attack": "Il garde ses distances et tire avec le canon monté sur sa tourelle."
+      },
+      "cutter": {
+        "lore": "Colosse blindé sur deux jambes, le plus dangereux de la Mine. Tu n'en croiseras que deux à quatre.",
+        "attack": "Il balaie devant lui avec sa scie circulaire, ou lève les deux bras pour frapper le sol."
+      },
+      "guardian_light": {
+        "lore": "Petit robot de défense à quatre pattes. Il patrouille presque partout dans la Fonderie.",
+        "attack": "Il tire avec les pistolets fixés de chaque côté de sa coque."
+      },
+      "guardian_heavy": {
+        "lore": "Version lourde du gardien, mieux blindée et armée d'une longue lame.",
+        "attack": "Laser à distance, coup de lame dès que tu t'approches."
+      },
       "forger": {
         "lore": "Sorte d'ogre cyclope transformé par la mécanique. Peu nombreux, ils tiennent les ateliers de la Fonderie.",
         "attack": "Lent mais très résistant, il écrase tout ce qui passe à portée de son grand marteau."
@@ -827,7 +861,65 @@
     "crit": "Critique",
     "hp": "PV",
     "soon": "À venir",
-    "fight": "Frappe-le, il se relèvera."
+    "fight": "Frappe-le, il se relèvera.",
+    "tiers": {
+      "basic": "Ennemi de base",
+      "intermediate": "Intermédiaire",
+      "strong": "Ennemi fort"
+    },
+    "choose": "Choisir un ennemi"
+  },
+  "LevelsPage": {
+    "title": "Niveaux",
+    "description": "Trois donjons à parcourir dans l'ordre de ton choix, et un quatrième qui se mérite.",
+    "number": "Niveau {number}",
+    "boss": "Boss",
+    "enemies": "Ennemis",
+    "imageSoon": "Visuel à venir",
+    "modelSoon": "Modèle 3D à venir",
+    "unrevealed": "À venir",
+    "bossSoon": "Le Pilier de ce niveau n'a pas encore été dévoilé.",
+    "enemiesSoon": "Les ennemis de ce niveau seront bientôt dévoilés.",
+    "levels": {
+      "mine": {
+        "difficulty": "Facile",
+        "description": "Un lac de montagne, des forêts, et une carrière qui ronge la roche. Traverse ce paysage abîmé par l'extraction, entre débris métalliques et machines en patrouille, jusqu'à l'entrée de la grotte industrielle.",
+        "imageAlt": "Lac entouré de montagnes enneigées, avec une cascade à gauche et une carrière en terrasses à droite"
+      },
+      "lab": {
+        "difficulty": "Moyen",
+        "description": "Une caverne abrite le laboratoire en ruine où les anciens créaient des êtres vivants. Ils y ont scellé une expérience ratée, puis ont disparu avant de trouver comment la contrôler.",
+        "imageAlt": "Laboratoire en ruine dans une caverne"
+      },
+      "forge": {
+        "difficulty": "Difficile",
+        "description": "Une forge d'alliage militaire encore en activité. De la décharge aux chaudrons de métal en fusion, en passant par les ateliers et le stockage, tout mène à la salle souterraine où l'on entraîne les robots de guerre.",
+        "imageAlt": "Forge militaire et ses chaudrons de métal en fusion"
+      },
+      "secret": {
+        "difficulty": "Secret",
+        "description": "La cité des anciens, symbole de leur gloire passée : des gratte-ciel en ruine qui touchent le plafond de la caverne, hantés par les monstres échappés des laboratoires. Elle s'ouvre une fois les trois Piliers vaincus, et se rejoue sans limite de score.",
+        "imageAlt": "Cité souterraine en ruine des anciens"
+      }
+    },
+    "bosses": {
+      "proto_skormr": "Premier dragon créé par les anciens, jugé défaillant et scellé dans le cénote. Il crache des flammes violettes et fait pleuvoir des météores.",
+      "war_robot": "Robot expérimental défaillant, accroché au mur de sa salle de test. Il attaque au laser, aux missiles et en plongeant sur sa cible.",
+      "skatkrormr": "Gardien d'Aglaïa et dieu primordial des anciens, corrompu par l'abandon de son peuple."
+    },
+    "foes": {
+      "surveillance": "En veille jusqu'à ce que tu entres dans son champ de vision. Il tire alors à distance.",
+      "miner": "Engin d'extraction sur chenilles. Sa foreuse fait très mal au corps à corps.",
+      "miner_claw": "Même châssis que le foreur, avec deux pinces hydrauliques et une benne de minerai.",
+      "cutter": "Colosse blindé armé d'une scie circulaire. Rare : deux à quatre dans tout le niveau.",
+      "intervention": "Petit et rapide, il arrive par groupes de dix et attaque au contact.",
+      "forger": "Ogre mécanique des ateliers. Lent, résistant, armé d'un grand marteau.",
+      "carrier": "Petit robot à chenilles du stockage. Fragile, mais très nombreux.",
+      "crusher": "Cousin lourd du transporteur. Il garde la décharge avec son broyeur.",
+      "founder": "Énorme robot rouillé de la fonderie. Très lent, mais ses poings sont redoutables.",
+      "guardian_light": "Petit robot de défense à quatre pattes, armé de pistolets.",
+      "guardian_heavy": "Version lourde du gardien : lasers à distance, coups au corps à corps."
+    }
   },
   "Team": {
     "title": "L'équipe",
