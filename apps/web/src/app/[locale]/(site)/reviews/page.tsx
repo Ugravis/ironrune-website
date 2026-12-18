@@ -8,6 +8,7 @@ import { ReviewForm } from "@/components/reviews/review-form";
 import { ReviewFormGate } from "@/components/reviews/review-form-gate";
 import { ReviewList, ReviewListSkeleton } from "@/components/reviews/review-list";
 import { getReviews } from "@/lib/api";
+import { SURVEY_URL } from "@/lib/project";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("Reviews");
@@ -45,6 +46,20 @@ export default async function ReviewsPage() {
   return (
     <main className="mx-auto flex w-full max-w-6xl flex-col gap-12 px-4 py-12">
       <PageHeader title={t("title")} description={t("description")} />
+      <section className="flex flex-col items-start gap-5 border-l-4 border-primary bg-panel p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
+        <div className="flex flex-col gap-1">
+          <h2 className="font-display text-2xl font-bold uppercase sm:text-3xl">{t("surveyTitle")}</h2>
+          <p className="text-muted-foreground">{t("surveyText")}</p>
+        </div>
+        <a
+          href={SURVEY_URL}
+          target="_blank"
+          rel="noopener"
+          className="shrink-0 -skew-x-12 bg-primary px-8 py-3 font-display text-lg font-bold tracking-[0.2em] text-primary-foreground uppercase hover:bg-ink hover:text-ink-foreground"
+        >
+          <span className="inline-block skew-x-12">{t("surveyLink")} →</span>
+        </a>
+      </section>
       <div className="grid items-start gap-8 lg:grid-cols-[2fr_1fr]">
         <Suspense
           fallback={

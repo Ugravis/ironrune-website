@@ -195,7 +195,10 @@
     "rank": "{rank, selectordinal, one {#st} two {#nd} few {#rd} other {#th}} on the leaderboard",
     "seeGame": "See the game",
     "closed": "Reviews are closed for now.",
-    "count": "{total, plural, one {# review} other {# reviews}}"
+    "count": "{total, plural, one {# review} other {# reviews}}",
+    "surveyTitle": "Player survey",
+    "surveyText": "A few questions to help us improve IronRune.",
+    "surveyLink": "Take the survey"
   },
   "Admin": {
     "metaTitle": "Admin",
@@ -266,6 +269,9 @@
       "deaths": "Causes of death",
       "abilities": "Abilities used",
       "outcomes": "Game outcomes",
+      "surveyTitle": "Player survey",
+      "surveyText": "Edit the Google Form and read the answers.",
+      "surveyOpen": "Open",
       "inProgress": "In progress",
       "cabinets": "Cabinets",
       "online": "Online",
