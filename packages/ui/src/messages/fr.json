@@ -195,7 +195,10 @@
     "rank": "{rank, selectordinal, one {#er} other {#e}} au classement",
     "seeGame": "Voir la partie",
     "closed": "Les avis sont fermés pour le moment.",
-    "count": "{total, plural, one {# avis} other {# avis}}"
+    "count": "{total, plural, one {# avis} other {# avis}}",
+    "surveyTitle": "Questionnaire joueurs",
+    "surveyText": "Quelques questions pour nous aider à améliorer IronRune.",
+    "surveyLink": "Répondre"
   },
   "Admin": {
     "metaTitle": "Administration",
@@ -266,6 +269,9 @@
       "deaths": "Causes de mort",
       "abilities": "Capacités utilisées",
       "outcomes": "Issues des parties",
+      "surveyTitle": "Questionnaire joueurs",
+      "surveyText": "Modifier le Google Form et consulter les réponses.",
+      "surveyOpen": "Ouvrir",
       "inProgress": "En cours",
       "cabinets": "Bornes",
       "online": "En ligne",
