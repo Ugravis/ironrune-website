@@ -1,8 +1,9 @@
 import { type AdminPeriod, adminStatsSchema } from "@ironrune/shared";
-import { Card, CardContent, CardHeader, CardTitle } from "@ironrune/ui/components/card";
+import { Button } from "@ironrune/ui/components/button";
+import { Card, CardAction, CardContent, CardDescription, CardHeader, CardTitle } from "@ironrune/ui/components/card";
 import { KpiCard, KpiCardSkeleton, KpiGrid } from "@ironrune/ui/components/kpi-card";
 import { Skeleton } from "@ironrune/ui/components/skeleton";
-import { ClockIcon, Gamepad2Icon, TrophyIcon, UsersIcon } from "lucide-react";
+import { ClipboardListIcon, ClockIcon, ExternalLinkIcon, Gamepad2Icon, TrophyIcon, UsersIcon } from "lucide-react";
 import type { Metadata } from "next";
 import { getFormatter, getTranslations } from "next-intl/server";
 import { Suspense } from "react";
@@ -15,6 +16,7 @@ import { LevelFunnel } from "@/components/admin/stats/level-funnel";
 import { adminGet, requireCurrentAdmin } from "@/lib/admin-api";
 import { DELTA_FORMAT, parsePeriod, relativeDelta } from "@/lib/admin-format";
 import { durationParts } from "@/lib/duration";
+import { SURVEY_EDIT_URL } from "@/lib/project";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("Admin.overview");
@@ -193,6 +195,23 @@ export default async function AdminOverviewPage({ searchParams }: PageProps<"/[l
         </Suspense>
       }
     >
+      <Card>
+        <CardHeader>
+          <CardTitle className="flex items-center gap-2 text-base">
+            <ClipboardListIcon className="size-4 text-muted-foreground" />
+            {t("surveyTitle")}
+          </CardTitle>
+          <CardDescription>{t("surveyText")}</CardDescription>
+          <CardAction>
+            <Button variant="outline" size="sm" asChild>
+              <a href={SURVEY_EDIT_URL} target="_blank" rel="noopener">
+                <ExternalLinkIcon />
+                {t("surveyOpen")}
+              </a>
+            </Button>
+          </CardAction>
+        </CardHeader>
+      </Card>
       <Suspense fallback={<OverviewSkeleton />}>
         <Content searchParams={searchParams} />
       </Suspense>
