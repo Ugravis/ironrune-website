@@ -18,7 +18,7 @@ export async function SiteHeader() {
           <Logo alt={t("Metadata.title")} className="w-14" />
         </Link>
         <div className="flex items-center gap-2 sm:gap-4 lg:gap-6">
-          <nav aria-label={t("Nav.label")} className="hidden items-center gap-5 font-display text-sm tracking-[0.2em] uppercase md:flex lg:gap-6 lg:tracking-[0.25em]">
+          <nav aria-label={t("Nav.label")} className="hidden items-center gap-5 font-display text-sm tracking-[0.2em] uppercase lg:flex xl:gap-6 xl:tracking-[0.25em]">
             {items.map((item) => (
               <Link key={item.href} href={item.href} className="text-ink-foreground/70 transition-colors hover:text-ink-foreground">
                 {item.label}

@@ -209,3 +209,6 @@ export const ALL_FOES: readonly (BestiaryEntry | BossEntry)[] = FOES_BY_LEVEL.fl
 ]);
 
 export const isBoss = (entry: BestiaryEntry | BossEntry): entry is BossEntry => "maxHp" in entry;
+
+/** Picture captured from the 3D stage by `apps/web/scripts/render-thumbnails.mjs`. */
+export const thumbnail = ({ model }: FoeModel) => model.replace("/models/", "/models/thumbs/").replace(".glb", ".webp");

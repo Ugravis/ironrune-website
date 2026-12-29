@@ -13,7 +13,8 @@
     "bestiary": "Bestiary",
     "team": "Team",
     "theme": "Toggle theme",
-    "menu": "Menu"
+    "menu": "Menu",
+    "lore": "Lore"
   },
   "LocaleSwitcher": {
     "label": "Language",
@@ -1019,5 +1020,64 @@
     "moreText": "Screenshots, behind the scenes and project details are on its Sparkly page.",
     "sparkly": "Sparkly page",
     "github": "Site source code"
+  },
+  "Lore": {
+    "title": "A god's hunger",
+    "description": "A vanished people, a god no one feeds any more, and machines digging in the wrong place. Here is what happened before you arrived.",
+    "chapters": "Chapters",
+    "ancients": {
+      "era": "In the beginning",
+      "title": "The ancients",
+      "p1": "Before any other race, there were the ancients. The Earth brought them into being for a single task: to feed it. To do so, they imagined concepts and gave them a body. We call those concepts living beings.",
+      "p2": "They worked underground, in the <lab>Genesia Cenote</lab>, and lived deeper still, in <secret>Aglaia</secret>, a city whose towers touched the cavern ceiling.",
+      "p3": "Not everything they made was a success. Their first dragon, <proto_skormr>Proto-Skörmr</proto_skormr>, turned out to be defective. They sealed it in the cenote until they could find a way to master it."
+    },
+    "pact": {
+      "era": "The pact",
+      "title": "A god to feed",
+      "p1": "The ancients had a god, <skatkrormr>Skatkrörmr</skatkrormr>. They worshipped him and fed him. In return, he watched over Aglaia and its people.",
+      "p2": "It was a simple agreement, and it held for as long as there was someone to bring the offering."
+    },
+    "silence": {
+      "era": "Hundreds of millions of years",
+      "quote": "Then the ancients vanished, and no one came any more."
+    },
+    "corrosion": {
+      "era": "The corrosion",
+      "title": "Three Pillars",
+      "p1": "The god waited. Loneliness and hunger ended up corrupting his energy, which spread through animals, plants and metal.",
+      "p2": "Three beings were hit far harder than the rest. They became the Pillars of the corrosion, and each now eats away at the place it stands in.",
+      "see": "Fight it",
+      "seeLevel": "See its level"
+    },
+    "industry": {
+      "era": "Today",
+      "title": "The machines",
+      "p1": "Industries have settled on these ruins. They draw on what the ancients left behind: rare metals and endless energy. The mine, the laboratory and the foundry feed one another, and nothing stops them.",
+      "p2": "The corrosion has reached their robots. Those that used to drill, sort or carry now turn on anything that comes close.",
+      "mine": "This is where the rock is torn out. The <miner>mining robot</miner> was never built to fight, yet it patrols. The <surveillance>sentries</surveillance> sleep until you walk past them.",
+      "lab": "The ancients left, their guards stayed. The <watchman>Watchman</watchman> still holds its post, among the <crawling_hand>hands</crawling_hand> and <spine>spines</spine> crawling through the ruins.",
+      "forge": "Metal still flows here. <forger>Forgers</forger> hold the workshops, <carrier>Carriers</carrier> crowd the storage areas, and a single <founder>Founder</founder> is enough to guard the cauldrons.",
+      "guards": "Enemies: {level}"
+    },
+    "hero": {
+      "era": "Now",
+      "title": "The last of the ancients",
+      "p1": "That is you. You wake up in <lobby>the Town</lobby>, the only survivor of your people, with a power these metal machines have every reason to fear: magnetism.",
+      "p2": "The three dungeons lie open before you, in any order you like.",
+      "pull": "Pull",
+      "pullText": "The metal objects around you come to you.",
+      "push": "Push",
+      "pushText": "What you pulled in flies off again, faster, wherever you choose.",
+      "nova": "Magne-Nova",
+      "novaText": "Your ultimate attack: a magnetic explosion right in front of you."
+    },
+    "end": {
+      "era": "The final trial",
+      "title": "Aglaia awaits",
+      "p1": "Once the three Pillars have fallen, the way to <secret>Aglaia</secret> will open. At the far end of the ruined city stands <skatkrormr>Skatkrörmr</skatkrormr>, the last living legacy of the ancients, and starving.",
+      "p2": "That fight will decide the fate of the world. Those who made it there left their name on the <leaderboard>leaderboard</leaderboard>.",
+      "levels": "See the levels"
+    }
   }
 }

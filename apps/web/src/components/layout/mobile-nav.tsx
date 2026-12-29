@@ -4,11 +4,11 @@ import { Sheet, SheetClose, SheetContent, SheetTitle, SheetTrigger } from "@iron
 import { Menu } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 
-/** Below `md` the nav does not fit the bar: it opens from the top instead. */
+/** Below `lg` the nav does not fit the bar: it opens from the top instead. */
 export function MobileNav({ items, label, playLabel }: { items: { href: string; label: string }[]; label: string; playLabel: string }) {
   return (
     <Sheet>
-      <SheetTrigger aria-label={label} className="grid size-9 place-items-center md:hidden">
+      <SheetTrigger aria-label={label} className="grid size-9 place-items-center lg:hidden">
         <Menu className="size-5" />
       </SheetTrigger>
       <SheetContent side="top" className="gap-0 border-none bg-ink pt-14 pb-6 text-ink-foreground">
