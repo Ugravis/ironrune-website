@@ -955,7 +955,6 @@
     "boss": "Boss",
     "enemies": "Enemies",
     "imageSoon": "Artwork coming soon",
-    "modelSoon": "3D model coming soon",
     "unrevealed": "Coming soon",
     "bossSoon": "The Pillar of this level has not been revealed yet.",
     "enemiesSoon": "The enemies of this level will be revealed soon.",
@@ -986,23 +985,6 @@
       "proto_skormr": "The first dragon made by the ancients, judged defective and sealed in the cenote. It breathes purple flames and calls down meteors.",
       "war_robot": "A defective experimental robot, hanging on the wall of its test room. It attacks with lasers, missiles and diving charges.",
       "skatkrormr": "Guardian of Aglaia and primordial god of the ancients, corrupted when its people left it behind."
-    },
-    "foes": {
-      "surveillance": "Dormant until you enter its field of view. Then it shoots from a distance.",
-      "miner": "A tracked extraction machine. Its drill hits very hard up close.",
-      "miner_claw": "Same chassis as the driller, with two hydraulic claws and a hopper full of ore.",
-      "cutter": "Armoured colossus with a circular saw. Rare: two to four in the whole level.",
-      "intervention": "Small and fast, it comes in groups of ten and attacks on contact.",
-      "watchman": "Armoured guard. Shoots from afar and strikes with its rifle butt up close.",
-      "crawling_hand": "Mechanical hand running on its fingers. Fragile, fast, and often in a group.",
-      "spine": "Metal backbone that slithers, bites and strikes with its tail.",
-      "slicer": "Mecha armed with blades, claws and missiles. The most dangerous enemy of the level.",
-      "forger": "Mechanical ogre of the workshops. Slow, tough, armed with a huge hammer.",
-      "carrier": "Small tracked robot of the storage area. Fragile, but there are lots of them.",
-      "crusher": "The carrier's heavy cousin. It guards the scrapyard with its shredder.",
-      "founder": "Huge rusted robot of the foundry. Very slow, but its fists are fearsome.",
-      "guardian_light": "Small four-legged defence robot armed with pistols.",
-      "guardian_heavy": "The heavy guardian: lasers from afar, blows up close."
     }
   },
   "Team": {
@@ -1048,7 +1030,12 @@
       "p1": "The god waited. Loneliness and hunger ended up corrupting his energy, which spread through animals, plants and metal.",
       "p2": "Three beings were hit far harder than the rest. They became the Pillars of the corrosion, and each now eats away at the place it stands in.",
       "see": "Fight it",
-      "seeLevel": "See its level"
+      "seeLevel": "See its level",
+      "pillars": {
+        "excavator": "Built to break open the rock. Since the corrosion took hold, it no longer tells stone from intruders.",
+        "proto_skormr": "Sealed away by the ancients, then forgotten along with the cenote. The corrosion found it in its prison.",
+        "war_robot": "A failed prototype, left hanging on the wall of its test room. The corrosion gave it a purpose."
+      }
     },
     "industry": {
       "era": "Today",
@@ -1057,8 +1044,7 @@
       "p2": "The corrosion has reached their robots. Those that used to drill, sort or carry now turn on anything that comes close.",
       "mine": "This is where the rock is torn out. The <miner>mining robot</miner> was never built to fight, yet it patrols. The <surveillance>sentries</surveillance> sleep until you walk past them.",
       "lab": "The ancients left, their guards stayed. The <watchman>Watchman</watchman> still holds its post, among the <crawling_hand>hands</crawling_hand> and <spine>spines</spine> crawling through the ruins.",
-      "forge": "Metal still flows here. <forger>Forgers</forger> hold the workshops, <carrier>Carriers</carrier> crowd the storage areas, and a single <founder>Founder</founder> is enough to guard the cauldrons.",
-      "guards": "Enemies: {level}"
+      "forge": "Metal still flows here. <forger>Forgers</forger> hold the workshops, <carrier>Carriers</carrier> crowd the storage areas, and a single <founder>Founder</founder> is enough to guard the cauldrons."
     },
     "hero": {
       "era": "Now",

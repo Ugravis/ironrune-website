@@ -7,7 +7,7 @@ import { BOSS_ENTRIES } from "@/lib/bosses";
 import { LEVEL_DETAILS } from "@/lib/levels";
 import { foeHref, PILLAR_LEVELS } from "@/lib/lore";
 
-/** The three Pillars side by side, each with the place it corrupts. */
+/** The three Pillars side by side, each with the place it corrupts and how it fell. */
 export async function Pillars() {
   const t = await getTranslations();
 
@@ -37,7 +37,7 @@ export async function Pillars() {
               <span className="flex flex-1 flex-col gap-2 border-t-4 border-primary p-5">
                 <span className="text-sm text-muted-foreground">{t(`Levels.${level}`)}</span>
                 <span className="font-display text-3xl leading-none font-bold uppercase transition-colors group-hover:text-primary">{t(`Foes.${boss}`)}</span>
-                <span className="flex-1">{t(`LevelsPage.bosses.${boss}`)}</span>
+                <span className="flex-1">{t(`Lore.corrosion.pillars.${boss}`)}</span>
                 <span className="mt-2 font-display tracking-[0.15em] text-primary uppercase">
                   {entry ? t("Lore.corrosion.see") : t("Lore.corrosion.seeLevel")} →
                 </span>

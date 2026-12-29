@@ -955,7 +955,6 @@
     "boss": "Boss",
     "enemies": "Ennemis",
     "imageSoon": "Visuel à venir",
-    "modelSoon": "Modèle 3D à venir",
     "unrevealed": "À venir",
     "bossSoon": "Le Pilier de ce niveau n'a pas encore été dévoilé.",
     "enemiesSoon": "Les ennemis de ce niveau seront bientôt dévoilés.",
@@ -986,23 +985,6 @@
       "proto_skormr": "Premier dragon créé par les anciens, jugé défaillant et scellé dans le cénote. Il crache des flammes violettes et fait pleuvoir des météores.",
       "war_robot": "Robot expérimental défaillant, accroché au mur de sa salle de test. Il attaque au laser, aux missiles et en plongeant sur sa cible.",
       "skatkrormr": "Gardien d'Aglaïa et dieu primordial des anciens, corrompu par l'abandon de son peuple."
-    },
-    "foes": {
-      "surveillance": "En veille jusqu'à ce que tu entres dans son champ de vision. Il tire alors à distance.",
-      "miner": "Engin d'extraction sur chenilles. Sa foreuse fait très mal au corps à corps.",
-      "miner_claw": "Même châssis que le foreur, avec deux pinces hydrauliques et une benne de minerai.",
-      "cutter": "Colosse blindé armé d'une scie circulaire. Rare : deux à quatre dans tout le niveau.",
-      "intervention": "Petit et rapide, il arrive par groupes de dix et attaque au contact.",
-      "watchman": "Garde en armure. Il tire à distance et frappe à la crosse de près.",
-      "crawling_hand": "Main mécanique qui court sur ses doigts. Fragile, rapide, et souvent en groupe.",
-      "spine": "Colonne vertébrale de métal qui rampe, mord et frappe avec sa queue.",
-      "slicer": "Mecha armé de lames, de griffes et de missiles. Le plus dangereux du niveau.",
-      "forger": "Ogre mécanique des ateliers. Lent, résistant, armé d'un grand marteau.",
-      "carrier": "Petit robot à chenilles du stockage. Fragile, mais très nombreux.",
-      "crusher": "Cousin lourd du transporteur. Il garde la décharge avec son broyeur.",
-      "founder": "Énorme robot rouillé de la fonderie. Très lent, mais ses poings sont redoutables.",
-      "guardian_light": "Petit robot de défense à quatre pattes, armé de pistolets.",
-      "guardian_heavy": "Version lourde du gardien : lasers à distance, coups au corps à corps."
     }
   },
   "Team": {
@@ -1048,7 +1030,12 @@
       "p1": "Le dieu attendit. La solitude et la faim finirent par corrompre son énergie, qui se répandit dans la faune, la flore et le métal.",
       "p2": "Trois êtres furent touchés bien plus que les autres. Ils sont devenus les Piliers de la corrosion, et chacun ronge à son tour le lieu où il se trouve.",
       "see": "Affronter",
-      "seeLevel": "Voir son niveau"
+      "seeLevel": "Voir son niveau",
+      "pillars": {
+        "excavator": "Construite pour ouvrir la roche. Depuis que la corrosion l'a gagnée, elle ne fait plus de différence entre la pierre et les intrus.",
+        "proto_skormr": "Scellé par les anciens, puis oublié avec le cénote. La corrosion l'a trouvé dans sa prison.",
+        "war_robot": "Un prototype raté, laissé accroché au mur de sa salle de test. La corrosion lui a donné un but."
+      }
     },
     "industry": {
       "era": "Aujourd'hui",
@@ -1057,8 +1044,7 @@
       "p2": "La corrosion a gagné leurs robots. Ceux qui foraient, triaient ou transportaient s'en prennent maintenant à tout ce qui approche.",
       "mine": "On y arrache la roche. Le <miner>robot minier</miner> n'a jamais été conçu pour se battre, et pourtant il patrouille. Les <surveillance>sentinelles</surveillance> dorment jusqu'à ce que tu passes devant elles.",
       "lab": "Les anciens sont partis, leurs gardes sont restés. Le <watchman>Vigile</watchman> tient toujours son poste, au milieu des <crawling_hand>mains</crawling_hand> et des <spine>échines</spine> qui rampent dans les ruines.",
-      "forge": "Le métal y coule encore. Les <forger>Forgeurs</forger> tiennent les ateliers, les <carrier>Transporteurs</carrier> encombrent les stocks, et un seul <founder>Fondeur</founder> suffit à garder les chaudrons.",
-      "guards": "Ennemis : {level}"
+      "forge": "Le métal y coule encore. Les <forger>Forgeurs</forger> tiennent les ateliers, les <carrier>Transporteurs</carrier> encombrent les stocks, et un seul <founder>Fondeur</founder> suffit à garder les chaudrons."
     },
     "hero": {
       "era": "Maintenant",
