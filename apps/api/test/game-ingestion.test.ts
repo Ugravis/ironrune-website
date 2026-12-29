@@ -169,6 +169,28 @@ describe("game ingestion", () => {
     });
   });
 
+  // A 500 is retried forever by the cabinet: a value the database cannot store must be a 400.
+  describe("values the database cannot store", () => {
+    it("refuses integers over 32 bits", async () => {
+      const sessionId = await startSession();
+      const end = { playerTag: "ULY", finalScore: 2 ** 31, outcome: "game_over", endedAt: AT };
+      const res = await send("PATCH", `/sessions/${sessionId}`, end);
+      expect(res.statusCode).toBe(400);
+      expect(res.json().message).toContain("finalScore");
+      expect((await send("PATCH", `/sessions/${sessionId}`, { ...end, finalScore: 2 ** 31 - 1 })).statusCode).toBe(200);
+    });
+
+    it("refuses NUL characters and out-of-range coordinates", async () => {
+      const levelRunId = await startLevelRun(await startSession());
+      const events = [{ id: uuid(), tMs: 0, type: "zone_entered", zone: "a\u0000b" }];
+      expect((await send("POST", `/level-runs/${levelRunId}/events`, { events })).statusCode).toBe(400);
+      const samples = [{ tMs: 0, x: 1e39, y: 0, z: 0 }];
+      const res = await send("POST", `/level-runs/${levelRunId}/positions`, { samples });
+      expect(res.statusCode).toBe(400);
+      expect(res.json()).toMatchObject({ statusCode: 400, error: "Bad Request" });
+    });
+  });
+
   describe("cabinet", () => {
     it("serves the game config", async () => {
       expect((await send("GET", "/config")).json()).toEqual({ version: 0, values: configDefaults() });

@@ -10,10 +10,14 @@ export type PlayerTag = z.infer<typeof playerTagSchema>;
 /** ISO 8601 date-time with a timezone (`Z` or an offset). */
 export const dateTimeSchema = z.iso.datetime({ offset: true });
 
-/** Milliseconds since the start of the level run. */
-export const levelTimeSchema = z.number().int().nonnegative();
+/** Integers are stored as Postgres `integer`: a bigger value is a 400, not a 500 the game would retry forever. */
+export const MAX_INTEGER = 2_147_483_647;
+export const countSchema = z.number().int().nonnegative().max(MAX_INTEGER);
 
-export const scoreSchema = z.number().int().nonnegative();
+/** Milliseconds since the start of the level run. */
+export const levelTimeSchema = countSchema;
+
+export const scoreSchema = countSchema;
 
 export const vector3Schema = z.object({
   x: z.number(),
