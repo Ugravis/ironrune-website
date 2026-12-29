@@ -3,7 +3,7 @@ import { Skeleton } from "@ironrune/ui/components/skeleton";
 import { getFormatter, getTranslations } from "next-intl/server";
 import type { ReactNode } from "react";
 import { EnemyViewer } from "@/components/three/enemy-viewer";
-import { BESTIARY } from "@/lib/bestiary";
+import { ALL_FOES } from "@/lib/bestiary";
 import { DUNGEONS } from "@/lib/levels";
 
 const KICKER = "font-display text-sm tracking-[0.3em] uppercase";
@@ -21,7 +21,7 @@ function Record({ kicker, children, className = "", kickerClass = "text-primary"
 export async function StatsRecords({ stats }: { stats: StatsOverview }) {
   const [t, format] = await Promise.all([getTranslations(), getFormatter()]);
   const foe = stats.deadliestFoe;
-  const foeModel = foe && BESTIARY.find((entry) => entry.slug === foe.source);
+  const foeModel = foe && ALL_FOES.find((entry) => entry.slug === foe.source);
   const level = stats.deadliestLevel;
   const levelIndex = level ? DUNGEONS.indexOf(level.level as (typeof DUNGEONS)[number]) : -1;
 
@@ -34,15 +34,15 @@ export async function StatsRecords({ stats }: { stats: StatsOverview }) {
         <p className="text-primary-foreground/80">{t("Stats.bestScoreHint")}</p>
       </Record>
 
-      <div className="grid overflow-hidden bg-ink text-ink-foreground sm:grid-cols-2 md:row-span-2 md:grid-cols-1 [clip-path:polygon(0_0,100%_0,100%_94%,88%_100%,0_100%)]">
+      <div className="grid overflow-hidden bg-stage sm:grid-cols-2 md:row-span-2 md:grid-cols-1 [clip-path:polygon(0_0,100%_0,100%_94%,88%_100%,0_100%)]">
         <Record kicker={t("Stats.deadliestFoe")}>
           <p className="font-display text-5xl leading-none font-bold uppercase">{foe ? t(`Foes.${foe.source}`) : "—"}</p>
-          <p className="text-ink-foreground/60">{foe ? t("Stats.deaths", { count: foe.deaths }) : t("Stats.none")}</p>
+          <p className="text-muted-foreground">{foe ? t("Stats.deaths", { count: foe.deaths }) : t("Stats.none")}</p>
         </Record>
         {foeModel ? (
-          <EnemyViewer url={foeModel.model} animation={foeModel.idle} className="aspect-square w-full md:aspect-[4/3]" />
+          <EnemyViewer url={foeModel.model} animation={foeModel.idle} targetSize={foeModel.size} yaw={foeModel.yaw} className="aspect-square w-full md:aspect-[4/3]" />
         ) : (
-          <div aria-hidden className="grid aspect-[4/3] place-items-center font-display text-9xl font-bold text-ink-foreground/10">?</div>
+          <div aria-hidden className="grid aspect-[4/3] place-items-center font-display text-9xl font-bold text-foreground/10">?</div>
         )}
       </div>
 

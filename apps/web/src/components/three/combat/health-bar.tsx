@@ -1,6 +1,7 @@
 "use client";
 
 import { cn } from "@ironrune/ui/lib/utils";
+import { SkullIcon } from "lucide-react";
 import { useEffect, useRef } from "react";
 
 const SHAKE: Keyframe[] = [
@@ -11,7 +12,7 @@ const SHAKE: Keyframe[] = [
 ];
 
 /** Slanted bar: the red fill drops at once, a white "ghost" catches up a beat later. */
-export function HealthBar({ name, hp, maxHp, hitSignal, label }: { name: string; hp: number; maxHp: number; hitSignal: number; label: string }) {
+export function HealthBar({ name, hp, maxHp, hitSignal, label, bossLabel }: { name: string; hp: number; maxHp: number; hitSignal: number; label: string; bossLabel?: string }) {
   const box = useRef<HTMLDivElement>(null);
   const percent = `${(hp / maxHp) * 100}%`;
   const low = hp / maxHp < 0.3;
@@ -21,9 +22,17 @@ export function HealthBar({ name, hp, maxHp, hitSignal, label }: { name: string;
   }, [hitSignal]);
 
   return (
-    <div ref={box} className={cn("pointer-events-none flex min-w-44 flex-col gap-1 transition-opacity duration-500 select-none", hp <= 0 && "opacity-0")}>
+    <div ref={box} className={cn("pointer-events-none flex flex-col gap-1 transition-opacity duration-500 select-none", bossLabel ? "min-w-72" : "min-w-44", hp <= 0 && "opacity-0")}>
       <div className="flex items-baseline justify-between gap-2 bg-ink/85 px-2 py-0.5 font-display text-xs font-bold tracking-[0.2em] whitespace-nowrap text-ink-foreground uppercase">
-        <span>{name}</span>
+        <span className="flex items-center gap-2">
+          {bossLabel && (
+            <span className="flex items-center gap-1 bg-primary px-1.5 text-primary-foreground">
+              <SkullIcon aria-hidden className="size-3" />
+              {bossLabel}
+            </span>
+          )}
+          {name}
+        </span>
         <span className="tabular-nums">
           {hp} / {maxHp} {label}
         </span>

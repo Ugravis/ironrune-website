@@ -6,6 +6,7 @@ import dynamic from "next/dynamic";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { withBasePath } from "@/env";
 import { useInView } from "@/lib/hooks/use-in-view";
+import { useLingering } from "@/lib/hooks/use-lingering";
 import { useReducedMotion } from "@/lib/hooks/use-reduced-motion";
 import type { Clip } from "../enemy-model";
 import { EnemySwitcher, type SwitcherLabels } from "./enemy-switcher";
@@ -27,6 +28,10 @@ export interface ArenaEnemy {
   /** Level name, heading its group in the switcher. */
   group: string;
   model: string;
+  size?: number;
+  /** Turn that makes it face the camera, in radians. */
+  yaw?: number;
+  boss: boolean;
   walk: string;
   attacks: readonly string[];
   maxHp: number;
@@ -37,6 +42,7 @@ export interface ArenaLabels {
   ko: string;
   crit: string;
   hp: string;
+  boss: string;
 }
 
 interface Props {
@@ -46,24 +52,24 @@ interface Props {
   labels: ArenaLabels;
   /** Roams and attacks on its own. */
   autoAttack?: boolean;
-  zoom?: boolean;
   followPointer?: boolean;
+  /** Extra turn away from the camera, in radians. */
+  turn?: number;
   /** Extra clips the visitor can trigger (bestiary). */
   picker?: { id: string; label: string; loop: boolean }[];
   pickerLabel?: string;
   /** Shows a control to change enemy. */
   switcher?: SwitcherLabels;
-  /** Text colour of the overlays, to match the background. */
-  tone?: "light" | "dark";
   className?: string;
 }
 
 type Phase = "alive" | "dying" | "down" | "vanish";
 
 /** Click fight around one 3D enemy: health bar, damage numbers, death, respawn. */
-export function CombatArena({ enemies, mode, labels, autoAttack = false, zoom = false, followPointer = false, picker, pickerLabel, switcher, tone = "light", className }: Props) {
+export function CombatArena({ enemies, mode, labels, autoAttack = false, followPointer = false, turn = 0, picker, pickerLabel, switcher, className }: Props) {
   const box = useRef<HTMLDivElement>(null);
   const { seen, visible } = useInView(box);
+  const mounted = useLingering(visible);
   const reducedMotion = useReducedMotion();
 
   const [index, setIndex] = useState(0);
@@ -154,16 +160,19 @@ export function CombatArena({ enemies, mode, labels, autoAttack = false, zoom = 
     } else playClip({ name: id, once: !loop });
   };
 
-  const ink = tone === "light" ? "text-foreground" : "text-ink-foreground";
-
   return (
     <div className={cn("flex flex-col gap-4", className)}>
       <div ref={box} className={cn("relative min-h-0 flex-1", hovering && phase === "alive" && "cursor-crosshair")}>
         {/* Out of flow: the canvas has a fixed pixel size, which would keep the box from shrinking. */}
-        <div className="absolute inset-0">
-          {seen ? (
+        {/* OrbitControls blocks touch scrolling: give vertical swipes back to the page. */}
+        <div className="absolute inset-0 **:touch-pan-y!">
+          {/* Unmounted offscreen: browsers cap live WebGL contexts, and the bestiary lists every enemy. */}
+          {mounted ? (
             <CombatStage
               model={enemy.model}
+              targetSize={enemy.size}
+              yaw={(enemy.yaw ?? 0) + turn}
+              boss={enemy.boss}
               name={enemy.name}
               modelKey={`${enemy.slug}-${life}`}
               clip={clip}
@@ -175,8 +184,7 @@ export function CombatArena({ enemies, mode, labels, autoAttack = false, zoom = 
               vanish={phase === "vanish"}
               onStrike={strike}
               onHover={setHovering}
-              labels={{ hp: labels.hp, crit: labels.crit }}
-              zoom={zoom}
+              labels={{ hp: labels.hp, crit: labels.crit, boss: labels.boss }}
               followPointer={followPointer && !reducedMotion}
               active={visible}
             />
@@ -186,7 +194,7 @@ export function CombatArena({ enemies, mode, labels, autoAttack = false, zoom = 
         </div>
 
         {!engaged && phase === "alive" && (
-          <p className={cn("pointer-events-none absolute bottom-4 left-1/2 -translate-x-1/2 animate-bounce font-display text-sm font-bold tracking-[0.3em] whitespace-nowrap uppercase", ink)}>
+          <p className="pointer-events-none absolute bottom-4 left-1/2 -translate-x-1/2 animate-bounce font-display text-sm font-bold tracking-[0.3em] whitespace-nowrap uppercase">
             ⚔ {labels.strike}
           </p>
         )}
@@ -201,7 +209,7 @@ export function CombatArena({ enemies, mode, labels, autoAttack = false, zoom = 
         )}
       </div>
 
-      {switcher && enemies.length > 1 && <EnemySwitcher enemies={enemies} index={index} onChange={(next) => spawn(next)} labels={switcher} />}
+      {switcher && enemies.length > 1 && <EnemySwitcher enemies={enemies} index={index} onChange={(next) => spawn(next)} labels={switcher} bossLabel={labels.boss} />}
 
       {picker && (
         <div role="group" aria-label={pickerLabel} className="flex flex-wrap justify-center gap-2">
@@ -212,8 +220,8 @@ export function CombatArena({ enemies, mode, labels, autoAttack = false, zoom = 
               aria-pressed={p.id === clip.name}
               onClick={() => pick(p.id, p.loop)}
               className={cn(
-                "-skew-x-12 border border-ink-foreground/30 px-3 py-1 font-display text-sm tracking-[0.15em] uppercase transition-colors",
-                p.id === clip.name ? "border-primary bg-primary text-primary-foreground" : "text-ink-foreground/80 hover:border-ink-foreground",
+                "-skew-x-12 border border-foreground/30 px-3 py-1 font-display text-sm tracking-[0.15em] uppercase transition-colors",
+                p.id === clip.name ? "border-primary bg-primary text-primary-foreground" : "text-foreground/80 hover:border-foreground",
               )}
             >
               <span className="inline-block skew-x-12">{p.label}</span>

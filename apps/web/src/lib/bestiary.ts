@@ -1,5 +1,6 @@
 import type { Enemy } from "@ironrune/shared";
 import type messages from "@ironrune/ui/messages/fr.json";
+import { BOSS_ENTRIES, type BossEntry } from "./bosses";
 import { type Dungeon, DUNGEONS, LEVEL_DETAILS, type LevelDetails } from "./levels";
 
 /** Clip names in the GLB files, translated under `Bestiary.anims`. */
@@ -8,9 +9,8 @@ export type AnimationId = keyof (typeof messages)["Bestiary"]["anims"];
 /** A 1-5 rating, shown as a bar. */
 export type Rating = 1 | 2 | 3 | 4 | 5;
 
-export interface BestiaryEntry {
-  /** Also the key in the `Foes` and `Bestiary.entries` messages. */
-  slug: Exclude<Enemy, "intervention">;
+/** 3D model of an enemy or a boss, and the clips it plays. */
+export interface FoeModel {
   /** GLB built from the game's sources by `apps/web/scripts/convert-models.py`. */
   model: `/models/${string}.glb`;
   /** Clip for previews; the others are listed in `animations`. */
@@ -20,8 +20,17 @@ export interface BestiaryEntry {
   /** One-shot clips it uses at random in a fight. */
   attacks: readonly AnimationId[];
   animations: readonly AnimationId[];
-  /** Strength within its level. Missing: not set by the game team. */
-  tier?: "basic" | "intermediate" | "strong";
+  /** Size of its largest side on stage, when the default does not suit it. */
+  size?: number;
+  /** Turn (radians) that makes it face the camera, when its source file does not. */
+  yaw?: number;
+}
+
+export interface BestiaryEntry extends FoeModel {
+  /** Also the key in the `Foes` and `Bestiary.entries` messages. */
+  slug: Exclude<Enemy, "intervention">;
+  /** Strength within its level. */
+  tier: "basic" | "intermediate" | "strong";
   ratings: { health: Rating; speed: Rating; numbers: Rating };
 }
 
@@ -68,12 +77,57 @@ export const BESTIARY: readonly BestiaryEntry[] = [
     ratings: { health: 4, speed: 2, numbers: 1 },
   },
   {
+    slug: "watchman",
+    model: "/models/Vigile.glb",
+    idle: "Idle",
+    walk: "Walk",
+    attacks: ["Attack_Shoot", "Attack_Butt"],
+    animations: ["Idle", "Walk", "Run", "Attack_Shoot", "Attack_Butt", "Reload", "Death"],
+    tier: "basic",
+    yaw: Math.PI,
+    ratings: { health: 2, speed: 3, numbers: 4 },
+  },
+  {
+    slug: "crawling_hand",
+    model: "/models/MainRampante.glb",
+    idle: "Idle",
+    walk: "Walk",
+    attacks: ["Attack_Claw", "Attack_Slap", "Attack_Leap"],
+    animations: ["Idle", "Walk", "Attack_Claw", "Attack_Slap", "Attack_Leap", "Death"],
+    tier: "basic",
+    ratings: { health: 1, speed: 4, numbers: 5 },
+  },
+  {
+    slug: "spine",
+    model: "/models/Echine.glb",
+    idle: "Idle",
+    walk: "Slither",
+    attacks: ["Attack_Bite", "Attack_Tail"],
+    animations: ["Idle", "Slither", "Roll", "Attack_Bite", "Attack_Tail", "Death"],
+    tier: "intermediate",
+    // Long and seen from the front.
+    size: 4,
+    yaw: Math.PI,
+    ratings: { health: 3, speed: 4, numbers: 3 },
+  },
+  {
+    slug: "slicer",
+    model: "/models/MechaSlicer.glb",
+    idle: "Idle",
+    walk: "Walk",
+    attacks: ["Attack_Claw", "Attack_Slash", "Attack_Missiles"],
+    animations: ["Idle", "Walk", "Attack_Claw", "Attack_Slash", "Attack_Missiles", "Reboot", "Death"],
+    tier: "strong",
+    ratings: { health: 4, speed: 2, numbers: 1 },
+  },
+  {
     slug: "forger",
     model: "/models/Forgeur.glb",
     idle: "Idle",
     walk: "Walk",
     attacks: ["Attack_Slam", "Attack_Sweep"],
     animations: ["Idle", "Walk", "Attack_Slam", "Attack_Sweep", "Death"],
+    tier: "strong",
     ratings: { health: 4, speed: 2, numbers: 2 },
   },
   {
@@ -83,6 +137,7 @@ export const BESTIARY: readonly BestiaryEntry[] = [
     walk: "Move",
     attacks: ["Charge", "Lift"],
     animations: ["Idle", "Move", "Charge", "Lift", "Death"],
+    tier: "basic",
     ratings: { health: 1, speed: 3, numbers: 5 },
   },
   {
@@ -92,6 +147,7 @@ export const BESTIARY: readonly BestiaryEntry[] = [
     walk: "Move",
     attacks: ["Attack_Shred"],
     animations: ["Idle", "Move", "Attack_Shred", "Death"],
+    tier: "intermediate",
     ratings: { health: 3, speed: 2, numbers: 3 },
   },
   {
@@ -101,6 +157,7 @@ export const BESTIARY: readonly BestiaryEntry[] = [
     walk: "Idle_Walk",
     attacks: ["Attack_Punch", "Attack_Slam"],
     animations: ["Idle_Walk", "Chase", "Attack_Punch", "Attack_Slam", "Death"],
+    tier: "strong",
     ratings: { health: 5, speed: 1, numbers: 1 },
   },
   {
@@ -126,7 +183,8 @@ export const BESTIARY: readonly BestiaryEntry[] = [
 ];
 
 /** Hit points in the website's click fights, scaled on the health rating. */
-export function maxHp(entry: BestiaryEntry) {
+export function maxHp(entry: BestiaryEntry | BossEntry) {
+  if (isBoss(entry)) return entry.maxHp;
   return 80 + entry.ratings.health * 80;
 }
 
@@ -134,10 +192,20 @@ export interface LevelFoes {
   level: Dungeon;
   /** `entry` is missing while the enemy has no 3D model. */
   foes: { slug: Enemy; entry?: BestiaryEntry }[];
+  /** Missing while the boss has no 3D model. */
+  boss?: BossEntry;
 }
 
 /** Enemies grouped by level, following `LEVEL_DETAILS`. Levels with none yet are left out. */
 export const FOES_BY_LEVEL: readonly LevelFoes[] = DUNGEONS.map((level) => {
-  const { enemies }: LevelDetails = LEVEL_DETAILS[level];
-  return { level, foes: enemies.map((slug) => ({ slug, entry: BESTIARY.find((e) => e.slug === slug) })) };
+  const { enemies, boss }: LevelDetails = LEVEL_DETAILS[level];
+  return { level, foes: enemies.map((slug) => ({ slug, entry: BESTIARY.find((e) => e.slug === slug) })), boss: BOSS_ENTRIES.find((e) => e.slug === boss) };
 }).filter(({ foes }) => foes.length > 0);
+
+/** Everything with a 3D model, in level order, each level closed by its boss. */
+export const ALL_FOES: readonly (BestiaryEntry | BossEntry)[] = FOES_BY_LEVEL.flatMap(({ foes, boss }) => [
+  ...foes.flatMap(({ entry }) => entry ?? []),
+  ...(boss ? [boss] : []),
+]);
+
+export const isBoss = (entry: BestiaryEntry | BossEntry): entry is BossEntry => "maxHp" in entry;

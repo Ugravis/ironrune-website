@@ -9,20 +9,19 @@ export interface LevelProfile {
   zones: string[];
 }
 
-// Lab enemies and the mine boss are not named yet in the design doc: placeholders.
 export const LEVEL_PROFILES: Record<Level, LevelProfile> = {
   lobby: { durationS: [50, 90], deathRate: 0, enemies: { intervention: 1 }, boss: null, zones: ["tutorial", "plaza"] },
   mine: {
     durationS: [180, 300],
     deathRate: 0.15,
     enemies: { surveillance: 3, miner: 2, intervention: 5 },
-    boss: null,
+    boss: "excavator",
     zones: ["forest_path", "plateau", "dark_forest", "cave_entrance"],
   },
   lab: {
     durationS: [240, 400],
     deathRate: 0.3,
-    enemies: { guardian_light: 4, guardian_heavy: 2, intervention: 3 },
+    enemies: { watchman: 5, crawling_hand: 5, spine: 3, slicer: 1 },
     boss: "proto_skormr",
     zones: ["cenote", "ruins", "seal_chamber"],
   },

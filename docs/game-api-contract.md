@@ -179,11 +179,11 @@ https://mmi24c16.mmi-troyes.fr/ironrune/{locale}/sessions/{sessionId}#review
 | Kind | Values |
 |---|---|
 | Levels | `lobby`, `mine`, `lab`, `forge`, `secret` |
-| Enemies | `surveillance` (TripodBot), `miner` (DrillBot), `miner_claw` (ClawBot), `cutter` (SawBot), `intervention` (mine) · `forger`, `carrier`, `crusher`, `founder`, `guardian_light`, `guardian_heavy` (forge) |
-| Bosses | `proto_skormr` (lab), `war_robot` (forge), `skatkrormr` (secret) |
+| Enemies | `surveillance` (TripodBot), `miner` (DrillBot), `miner_claw` (ClawBot), `cutter` (SawBot), `intervention` (mine) · `watchman` (Vigile), `crawling_hand` (Main_Rampante), `spine` (Echine), `slicer` (Mecha_Slicer) (lab) · `forger`, `carrier`, `crusher`, `founder`, `guardian_light`, `guardian_heavy` (forge) |
+| Bosses | `excavator` (mine), `proto_skormr` (lab), `war_robot` (forge), `skatkrormr` (secret) |
 | Abilities | `basic`, `magnetic_pull`, `magnetic_push`, `ultimate` |
 
-The lab enemies and the level bosses are not in the game yet. The mine boss and the lab enemies have no value here: tell us their names once they are decided and we add them (adding a value is backward compatible).
+`excavator` is the boss delivered as `Boss.fbx`; its name is provisional. If the game has an enemy without a value here, tell us its name and we add it (adding a value is backward compatible).
 
 ## 6. Errors and retries
 

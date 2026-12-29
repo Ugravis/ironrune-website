@@ -52,9 +52,11 @@
   --sidebar-ring: oklch(0.5 0.19 25);
   /* Flat tonal surface (a shade off the page, no shadow). */
   --panel: oklch(0.925 0.01 240);
-  /* Always-dark band (header, footer, 3D stages), in both themes. */
+  /* Always-dark band (header, footer), in both themes. */
   --ink: oklch(0.21 0.008 260);
   --ink-foreground: oklch(0.955 0.008 240);
+  /* Backdrop of the 3D models: a shade below the panels, dark in the dark theme. */
+  --stage: oklch(0.885 0.014 240);
   /* Soft halo behind the hero enemy. */
   --glow: oklch(0.91 0.02 240);
 }
@@ -94,6 +96,7 @@
   --panel: oklch(0.21 0.014 20);
   --ink: oklch(0.12 0.012 20);
   --ink-foreground: oklch(0.94 0.008 240);
+  --stage: oklch(0.12 0.012 20);
   --glow: oklch(0.3 0.08 22);
 }
 
@@ -180,6 +183,7 @@
   --color-ice: var(--ice);
   --color-panel: var(--panel);
   --color-ink: var(--ink);
+  --color-stage: var(--stage);
   --color-ink-foreground: var(--ink-foreground);
   --color-glow: var(--glow);
   --color-sidebar-ring: var(--sidebar-ring);
