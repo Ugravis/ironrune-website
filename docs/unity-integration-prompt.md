@@ -111,11 +111,12 @@ Every event has `id`, `tMs`, `type`, and an optional `position` (`{ x, y, z }`, 
 |---|---|
 | Levels | `lobby`, `mine`, `lab`, `forge`, `secret` |
 | Mine enemies | `surveillance` (TripodBot), `miner` (DrillBot), `miner_claw` (ClawBot), `cutter` (SawBot), `intervention` |
+| Lab enemies | `watchman` (Vigile), `crawling_hand` (Main_Rampante), `spine` (Echine), `slicer` (Mecha_Slicer) |
 | Forge enemies | `forger`, `carrier`, `crusher`, `founder`, `guardian_light`, `guardian_heavy` |
-| Bosses | `proto_skormr` (lab), `war_robot` (forge), `skatkrormr` (secret) |
+| Bosses | `excavator` (mine), `proto_skormr` (lab), `war_robot` (forge), `skatkrormr` (secret) |
 | Abilities | `basic`, `magnetic_pull`, `magnetic_push`, `ultimate` |
 
-**Lab enemies and level bosses are not in the game yet.** Do not create them. Make the code ready for them: `boss_phase`, the boss HP settings (section 7) and the `completed` outcome must only need one call once a boss exists. The API already has a value for three bosses, but none yet for the mine boss and the lab enemies: their names are not decided.
+**Some lab enemies and level bosses may not be in the game yet.** Do not create them. Make the code ready for them: `boss_phase`, the boss HP settings (section 7) and the `completed` outcome must only need one call once a boss exists. The API has a value for every boss; `excavator` has no HP setting yet.
 
 If the game has an enemy that is not in this table, do not invent a value and do not use `environment`: skip its events, log a warning once, and list it in your report. The web team will add it.
 
