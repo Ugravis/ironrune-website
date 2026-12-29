@@ -15,4 +15,4 @@ export const AUTHORS = [
 ] as const;
 
 /** Main navigation, in display order (keys of the `Nav` messages and routes). */
-export const NAV = ["leaderboard", "stats", "levels", "bestiary", "team", "reviews"] as const;
+export const NAV = ["leaderboard", "stats", "lore", "levels", "bestiary", "team", "reviews"] as const;

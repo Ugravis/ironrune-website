@@ -111,6 +111,13 @@
   }
 }
 
+/* Dashes sliding along the lore page's magnetic field: one dash pattern (22 + 10) per loop. */
+@keyframes field {
+  to {
+    stroke-dashoffset: -32;
+  }
+}
+
 /* Click-fight juice (3D enemies). */
 @keyframes dmg-rise {
   0% {
@@ -149,6 +156,7 @@
 }
 
 @theme inline {
+  --animate-field: field 2.5s linear infinite;
   --font-sans: var(--font-body);
   --font-display: var(--font-antonio);
   --font-mono: var(--font-geist-mono);

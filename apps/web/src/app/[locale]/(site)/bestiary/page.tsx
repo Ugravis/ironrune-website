@@ -4,16 +4,13 @@ import { BestiaryBrowser, type BrowserFoe } from "@/components/bestiary/bestiary
 import { BestiaryEntry } from "@/components/bestiary/bestiary-entry";
 import { BossSection } from "@/components/bestiary/boss-section";
 import { PageHeader } from "@/components/layout/page-header";
-import { BESTIARY, type FoeModel, FOES_BY_LEVEL, maxHp } from "@/lib/bestiary";
+import { BESTIARY, FOES_BY_LEVEL, maxHp, thumbnail } from "@/lib/bestiary";
 import { DUNGEONS } from "@/lib/levels";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("Bestiary");
   return { title: t("title"), description: t("description") };
 }
-
-/** Picture made from the GLB by `apps/web/scripts/render-thumbnails.py`. */
-const thumbnail = ({ model }: FoeModel) => model.replace("/models/", "/models/thumbs/").replace(".glb", ".webp");
 
 export default async function BestiaryPage() {
   const t = await getTranslations();

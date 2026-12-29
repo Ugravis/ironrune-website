@@ -74,7 +74,7 @@ function CompactCard({ foe, levelName, onOpen }: { foe: BrowserFoe; levelName: s
   return (
     <button type="button" onClick={onOpen} className={cn("group flex h-full w-full flex-col bg-panel text-left", boss && "border-4 border-primary")}>
       <span className="relative block aspect-[4/3] w-full bg-stage">
-        <Image src={withBasePath(foe.thumbnail)} alt="" fill sizes="(min-width: 64rem) 17rem, 50vw" className="object-contain p-3 transition-transform group-hover:scale-105" />
+        <Image src={withBasePath(foe.thumbnail)} alt="" fill sizes="(min-width: 64rem) 17rem, 50vw" className="object-contain transition-transform group-hover:scale-105" />
         {boss && <BossTag className="absolute top-3 left-4 px-3 py-0.5 text-xs">{t("LevelsPage.boss")}</BossTag>}
       </span>
       <span className={cn("flex w-full flex-1 flex-col gap-1 border-t-4 p-3 sm:p-4", boss ? "border-primary" : "border-border")}>
