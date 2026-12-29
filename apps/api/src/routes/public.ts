@@ -1,4 +1,6 @@
 import {
+  bossHpFrom,
+  bossHpSchema,
   cabinetStatusResponseSchema,
   errorResponseSchema,
   idParamsSchema,
@@ -11,7 +13,7 @@ import {
 import type { FastifyReply } from "fastify";
 import type { FastifyPluginAsyncZod } from "fastify-type-provider-zod";
 import { TtlCache } from "../lib/ttl-cache.js";
-import { getSiteFeatures } from "../services/game-config.js";
+import { getGameConfig, getSiteFeatures } from "../services/game-config.js";
 import { getCabinetStatus } from "../services/public/cabinet-status.js";
 import { getLeaderboard } from "../services/public/leaderboard.js";
 import { getSessionSummary } from "../services/public/session-summary.js";
@@ -48,6 +50,15 @@ export const publicRoutes: FastifyPluginAsyncZod<PublicRoutesOptions> = async (a
     async (_req, reply) => {
       reply.header("cache-control", "no-store");
       return getSiteFeatures(db());
+    },
+  );
+
+  app.get(
+    "/bosses/hp",
+    { schema: { summary: "Boss HP set in the admin", response: { 200: bossHpSchema } } },
+    async (_req, reply) => {
+      reply.header("cache-control", "no-store");
+      return bossHpFrom((await getGameConfig(db())).values);
     },
   );
 

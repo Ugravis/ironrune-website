@@ -10,6 +10,10 @@ export const ENEMIES = [
   "miner_claw",
   "cutter",
   "intervention",
+  "watchman",
+  "crawling_hand",
+  "spine",
+  "slicer",
   "forger",
   "carrier",
   "crusher",
@@ -20,7 +24,7 @@ export const ENEMIES = [
 export const enemySchema = z.enum(ENEMIES);
 export type Enemy = z.infer<typeof enemySchema>;
 
-export const BOSSES = ["proto_skormr", "war_robot", "skatkrormr"] as const;
+export const BOSSES = ["excavator", "proto_skormr", "war_robot", "skatkrormr"] as const;
 export const bossSchema = z.enum(BOSSES);
 export type Boss = z.infer<typeof bossSchema>;
 

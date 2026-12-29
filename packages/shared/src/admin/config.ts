@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { dateTimeSchema } from "../game/common.ts";
+import { type Boss, BOSSES, bossSchema } from "../game/enums.ts";
 
 // Switches and balancing variables: the single source of truth for keys, defaults
 // and bounds. Served to the cabinet by `GET /v1/game/config` (defaults merged with
@@ -67,6 +68,7 @@ export const GAME_CONFIG = {
   "player.damageMultiplier": multiplier("player"),
   "enemy.hpMultiplier": multiplier("enemies"),
   "enemy.damageMultiplier": multiplier("enemies"),
+  "boss.excavator.hp": bossHp(2000),
   "boss.proto_skormr.hp": bossHp(3000),
   "boss.war_robot.hp": bossHp(5000),
   "boss.skatkrormr.hp": bossHp(8000),
@@ -134,6 +136,17 @@ export const adminConfigSchema = z.object({
   items: z.array(adminConfigEntrySchema),
 });
 export type AdminConfig = z.infer<typeof adminConfigSchema>;
+
+/** `GET /v1/bosses/hp`: boss HP set in the admin, public (bestiary fights). */
+export const bossHpSchema = z.record(bossSchema, z.number().positive());
+export type BossHp = z.infer<typeof bossHpSchema>;
+
+export const bossHpKey = (boss: Boss) => `boss.${boss}.hp` as const satisfies GameConfigKey;
+
+/** Boss HP read from config values, the registry defaults when omitted. */
+export function bossHpFrom(values: Record<string, unknown> = configDefaults()): BossHp {
+  return Object.fromEntries(BOSSES.map((boss) => [boss, Number(values[bossHpKey(boss)])])) as BossHp;
+}
 
 /** `GET /v1/features`: website switches, public. */
 export const siteFeaturesSchema = z.object({ reviews: z.boolean() });

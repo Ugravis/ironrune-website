@@ -13,8 +13,10 @@ export default async function LevelsPage() {
   const t = await getTranslations("LevelsPage");
 
   return (
-    <main className="mx-auto flex w-full max-w-6xl flex-col gap-24 px-4 py-12">
-      <PageHeader title={t("title")} description={t("description")} />
+    <main className="flex w-full flex-col gap-24 py-12">
+      <div className="mx-auto w-full max-w-6xl px-4">
+        <PageHeader title={t("title")} description={t("description")} />
+      </div>
       {DUNGEONS.map((level, i) => (
         <LevelSection key={level} level={level} index={i} />
       ))}

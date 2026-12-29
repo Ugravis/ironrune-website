@@ -13,7 +13,8 @@
     "bestiary": "Bestiary",
     "team": "Team",
     "theme": "Toggle theme",
-    "menu": "Menu"
+    "menu": "Menu",
+    "lore": "Lore"
   },
   "LocaleSwitcher": {
     "label": "Language",
@@ -146,12 +147,17 @@
     "miner_claw": "Mining robot (claws)",
     "cutter": "Cutter",
     "intervention": "Response robot",
+    "watchman": "Watchman",
+    "crawling_hand": "Crawling hand",
+    "spine": "Spine",
+    "slicer": "Mecha Slicer",
     "forger": "Forger",
     "carrier": "Carrier",
     "crusher": "Crusher",
     "founder": "Founder",
     "guardian_light": "Guardian (light)",
     "guardian_heavy": "Guardian (heavy)",
+    "excavator": "Excavator",
     "proto_skormr": "Proto-Skörmr",
     "war_robot": "War robot",
     "skatkrormr": "Skatkrörmr",
@@ -366,7 +372,7 @@
     "duration": "{minutes} min {seconds} s",
     "switches": {
       "title": "Switches",
-      "description": "Turn levels and features on or off. Applied to the cabinet at its next heartbeat (≈ 30 s).",
+      "description": "Turn levels and features on or off. Applied on the cabinet from the next game.",
       "enabled": "On",
       "levelsOn": "Levels on",
       "featuresOn": "Features on",
@@ -519,6 +525,12 @@
           }
         },
         "boss": {
+          "excavator": {
+            "hp": {
+              "label": "Excavator health",
+              "description": "Mine boss."
+            }
+          },
           "proto_skormr": {
             "hp": {
               "label": "Proto-Skörmr health",
@@ -824,7 +836,27 @@
       "Attack_Saw": "Saw",
       "Attack_Shoot": "Shoot",
       "Attack_Laser": "Laser",
-      "Attack_Slash": "Slash"
+      "Attack_Slash": "Slash",
+      "Run": "Run",
+      "Reload": "Reload",
+      "Stunned": "Stunned",
+      "Slither": "Slither",
+      "Roll": "Roll",
+      "Reboot": "Reboot",
+      "Attack_Butt": "Rifle butt",
+      "Attack_Claw": "Claw",
+      "Attack_Slap": "Slap",
+      "Attack_Leap": "Leap",
+      "Attack_Bite": "Bite",
+      "Attack_Tail": "Tail strike",
+      "Attack_Missiles": "Missiles",
+      "Attack_Spin": "Whirlwind",
+      "Attack_Magnet": "Magnet",
+      "Draco_Whip": "Draco Whip",
+      "Super_Flare": "Super Flare",
+      "Mega_Atomnium": "Mega Atomnium",
+      "Final_Phantasmagoria": "Final Phantasmagoria",
+      "Hit": "Hit"
     },
     "entries": {
       "miner": {
@@ -842,6 +874,22 @@
       "cutter": {
         "lore": "An armoured colossus on two legs, the most dangerous machine in the Mine. You will only meet two to four.",
         "attack": "It sweeps its circular saw in front of it, or raises both arms to slam the ground."
+      },
+      "watchman": {
+        "lore": "An armoured guard still at its post in the ruined laboratory, long after the ancients left.",
+        "attack": "It shoots from afar, and strikes with the butt of its weapon if you get close."
+      },
+      "crawling_hand": {
+        "lore": "A mechanical hand that walks on its fingers. Alone, it is fragile. It is rarely alone.",
+        "attack": "It claws, slaps and leaps at you."
+      },
+      "spine": {
+        "lore": "A metal backbone over five metres long, slithering through the ruins or curling up to roll.",
+        "attack": "Bites in front, tail strikes on the sides."
+      },
+      "slicer": {
+        "lore": "A mecha with long blades, the most dangerous machine in the Cenote after its Pillar. Its worn circuits sometimes make it reboot mid-fight.",
+        "attack": "Claws and blades up close, a salvo of eight missiles from afar."
       },
       "guardian_light": {
         "lore": "A small four-legged defence robot. It patrols almost every part of the Foundry.",
@@ -879,7 +927,32 @@
       "intermediate": "Intermediate",
       "strong": "Strong enemy"
     },
-    "choose": "Choose an enemy"
+    "choose": "Choose an enemy",
+    "bossOf": "Boss · {level}",
+    "fightBoss": "Face the boss",
+    "browse": {
+      "level": "Level",
+      "rank": "Rank",
+      "sort": "Sort",
+      "view": "View",
+      "all": "All",
+      "detailed": "Detailed",
+      "compact": "Compact",
+      "count": "{count, plural, one {# enemy} other {# enemies}}",
+      "empty": "No enemy matches these filters.",
+      "ranks": {
+        "basic": "Basic",
+        "intermediate": "Intermediate",
+        "strong": "Strong",
+        "boss": "Boss"
+      },
+      "sorts": {
+        "level": "By level",
+        "danger": "Danger",
+        "health": "Health",
+        "name": "Name"
+      }
+    }
   },
   "LevelsPage": {
     "title": "Levels",
@@ -888,7 +961,6 @@
     "boss": "Boss",
     "enemies": "Enemies",
     "imageSoon": "Artwork coming soon",
-    "modelSoon": "3D model coming soon",
     "unrevealed": "Coming soon",
     "bossSoon": "The Pillar of this level has not been revealed yet.",
     "enemiesSoon": "The enemies of this level will be revealed soon.",
@@ -915,22 +987,10 @@
       }
     },
     "bosses": {
+      "excavator": "A six-metre extraction machine, with a three-headed grinder for a left arm and a magnetic claw for a right one. It pulls in whatever is around it, then hurls it away.",
       "proto_skormr": "The first dragon made by the ancients, judged defective and sealed in the cenote. It breathes purple flames and calls down meteors.",
       "war_robot": "A defective experimental robot, hanging on the wall of its test room. It attacks with lasers, missiles and diving charges.",
       "skatkrormr": "Guardian of Aglaia and primordial god of the ancients, corrupted when its people left it behind."
-    },
-    "foes": {
-      "surveillance": "Dormant until you enter its field of view. Then it shoots from a distance.",
-      "miner": "A tracked extraction machine. Its drill hits very hard up close.",
-      "miner_claw": "Same chassis as the driller, with two hydraulic claws and a hopper full of ore.",
-      "cutter": "Armoured colossus with a circular saw. Rare: two to four in the whole level.",
-      "intervention": "Small and fast, it comes in groups of ten and attacks on contact.",
-      "forger": "Mechanical ogre of the workshops. Slow, tough, armed with a huge hammer.",
-      "carrier": "Small tracked robot of the storage area. Fragile, but there are lots of them.",
-      "crusher": "The carrier's heavy cousin. It guards the scrapyard with its shredder.",
-      "founder": "Huge rusted robot of the foundry. Very slow, but its fists are fearsome.",
-      "guardian_light": "Small four-legged defence robot armed with pistols.",
-      "guardian_heavy": "The heavy guardian: lasers from afar, blows up close."
     }
   },
   "Team": {
@@ -948,5 +1008,68 @@
     "moreText": "Screenshots, behind the scenes and project details are on its Sparkly page.",
     "sparkly": "Sparkly page",
     "github": "Site source code"
+  },
+  "Lore": {
+    "title": "A god's hunger",
+    "description": "A vanished people, a god no one feeds any more, and machines digging in the wrong place. Here is what happened before you arrived.",
+    "chapters": "Chapters",
+    "ancients": {
+      "era": "In the beginning",
+      "title": "The ancients",
+      "p1": "Before any other race, there were the ancients. The Earth brought them into being for a single task: to feed it. To do so, they imagined concepts and gave them a body. We call those concepts living beings.",
+      "p2": "They worked underground, in the <lab>Genesia Cenote</lab>, and lived deeper still, in <secret>Aglaia</secret>, a city whose towers touched the cavern ceiling.",
+      "p3": "Not everything they made was a success. Their first dragon, <proto_skormr>Proto-Skörmr</proto_skormr>, turned out to be defective. They sealed it in the cenote until they could find a way to master it."
+    },
+    "pact": {
+      "era": "The pact",
+      "title": "A god to feed",
+      "p1": "The ancients had a god, <skatkrormr>Skatkrörmr</skatkrormr>. They worshipped him and fed him. In return, he watched over Aglaia and its people.",
+      "p2": "It was a simple agreement, and it held for as long as there was someone to bring the offering."
+    },
+    "silence": {
+      "era": "Hundreds of millions of years",
+      "quote": "Then the ancients vanished, and no one came any more."
+    },
+    "corrosion": {
+      "era": "The corrosion",
+      "title": "Three Pillars",
+      "p1": "The god waited. Loneliness and hunger ended up corrupting his energy, which spread through animals, plants and metal.",
+      "p2": "Three beings were hit far harder than the rest. They became the Pillars of the corrosion, and each now eats away at the place it stands in.",
+      "see": "Fight it",
+      "seeLevel": "See its level",
+      "pillars": {
+        "excavator": "Built to break open the rock. Since the corrosion took hold, it no longer tells stone from intruders.",
+        "proto_skormr": "Sealed away by the ancients, then forgotten along with the cenote. The corrosion found it in its prison.",
+        "war_robot": "A failed prototype, left hanging on the wall of its test room. The corrosion gave it a purpose."
+      }
+    },
+    "industry": {
+      "era": "Today",
+      "title": "The machines",
+      "p1": "Industries have settled on these ruins. They draw on what the ancients left behind: rare metals and endless energy. The mine, the laboratory and the foundry feed one another, and nothing stops them.",
+      "p2": "The corrosion has reached their robots. Those that used to drill, sort or carry now turn on anything that comes close.",
+      "mine": "This is where the rock is torn out. The <miner>mining robot</miner> was never built to fight, yet it patrols. The <surveillance>sentries</surveillance> sleep until you walk past them.",
+      "lab": "The ancients left, their guards stayed. The <watchman>Watchman</watchman> still holds its post, among the <crawling_hand>hands</crawling_hand> and <spine>spines</spine> crawling through the ruins.",
+      "forge": "Metal still flows here. <forger>Forgers</forger> hold the workshops, <carrier>Carriers</carrier> crowd the storage areas, and a single <founder>Founder</founder> is enough to guard the cauldrons."
+    },
+    "hero": {
+      "era": "Now",
+      "title": "The last of the ancients",
+      "p1": "That is you. You wake up in <lobby>the Town</lobby>, the only survivor of your people, with a power these metal machines have every reason to fear: magnetism.",
+      "p2": "The three dungeons lie open before you, in any order you like.",
+      "pull": "Pull",
+      "pullText": "The metal objects around you come to you.",
+      "push": "Push",
+      "pushText": "What you pulled in flies off again, faster, wherever you choose.",
+      "nova": "Magne-Nova",
+      "novaText": "Your ultimate attack: a magnetic explosion right in front of you."
+    },
+    "end": {
+      "era": "The final trial",
+      "title": "Aglaia awaits",
+      "p1": "Once the three Pillars have fallen, the way to <secret>Aglaia</secret> will open. At the far end of the ruined city stands <skatkrormr>Skatkrörmr</skatkrormr>, the last living legacy of the ancients, and starving.",
+      "p2": "That fight will decide the fate of the world. Those who made it there left their name on the <leaderboard>leaderboard</leaderboard>.",
+      "levels": "See the levels"
+    }
   }
 }

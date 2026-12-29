@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { clientIdSchema, dateTimeSchema, playerTagSchema, scoreSchema } from "./common.ts";
+import { clientIdSchema, countSchema, dateTimeSchema, levelTimeSchema, playerTagSchema, scoreSchema } from "./common.ts";
 import { levelRunOutcomeSchema, levelSchema, sessionOutcomeSchema } from "./enums.ts";
 
 /** `POST /v1/game/sessions`: a game starts on the cabinet. */
@@ -32,9 +32,9 @@ export type LevelRunStart = z.infer<typeof levelRunStartSchema>;
 export const levelRunEndSchema = z.object({
   outcome: levelRunOutcomeSchema,
   score: scoreSchema,
-  durationMs: z.number().int().nonnegative(),
-  damageDealt: z.number().int().nonnegative(),
-  damageTaken: z.number().int().nonnegative(),
+  durationMs: levelTimeSchema,
+  damageDealt: countSchema,
+  damageTaken: countSchema,
   endedAt: dateTimeSchema,
 });
 export type LevelRunEnd = z.infer<typeof levelRunEndSchema>;

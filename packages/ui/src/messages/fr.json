@@ -13,7 +13,8 @@
     "bestiary": "Bestiaire",
     "team": "Équipe",
     "theme": "Changer de thème",
-    "menu": "Menu"
+    "menu": "Menu",
+    "lore": "Lore"
   },
   "LocaleSwitcher": {
     "label": "Langue",
@@ -146,12 +147,17 @@
     "miner_claw": "Robot minier (pinces)",
     "cutter": "Scieur",
     "intervention": "Robot d'intervention",
+    "watchman": "Vigile",
+    "crawling_hand": "Main rampante",
+    "spine": "Échine",
+    "slicer": "Mecha Slicer",
     "forger": "Forgeur",
     "carrier": "Transporteur",
     "crusher": "Broyeur",
     "founder": "Fondeur",
     "guardian_light": "Gardien (léger)",
     "guardian_heavy": "Gardien (lourd)",
+    "excavator": "Excavateur",
     "proto_skormr": "Proto-Skörmr",
     "war_robot": "Robot de guerre",
     "skatkrormr": "Skatkrörmr",
@@ -366,7 +372,7 @@
     "duration": "{minutes} min {seconds} s",
     "switches": {
       "title": "Interrupteurs",
-      "description": "Activer ou couper des niveaux et fonctionnalités. Appliqué à la borne au prochain battement (≈ 30 s).",
+      "description": "Activer ou couper des niveaux et fonctionnalités. Appliqué sur la borne à la partie suivante.",
       "enabled": "Activés",
       "levelsOn": "Niveaux actifs",
       "featuresOn": "Fonctionnalités actives",
@@ -519,6 +525,12 @@
           }
         },
         "boss": {
+          "excavator": {
+            "hp": {
+              "label": "PV de l'Excavateur",
+              "description": "Boss de la Mine."
+            }
+          },
           "proto_skormr": {
             "hp": {
               "label": "PV de Proto-Skörmr",
@@ -824,7 +836,27 @@
       "Attack_Saw": "Coup de scie",
       "Attack_Shoot": "Tir",
       "Attack_Laser": "Laser",
-      "Attack_Slash": "Lame"
+      "Attack_Slash": "Lame",
+      "Run": "Course",
+      "Reload": "Rechargement",
+      "Stunned": "Étourdi",
+      "Slither": "Reptation",
+      "Roll": "Roulade",
+      "Reboot": "Redémarrage",
+      "Attack_Butt": "Coup de crosse",
+      "Attack_Claw": "Coup de griffe",
+      "Attack_Slap": "Gifle",
+      "Attack_Leap": "Bond",
+      "Attack_Bite": "Morsure",
+      "Attack_Tail": "Coup de queue",
+      "Attack_Missiles": "Missiles",
+      "Attack_Spin": "Tourbillon",
+      "Attack_Magnet": "Aimant",
+      "Draco_Whip": "Draco-fouet",
+      "Super_Flare": "Super-Flare",
+      "Mega_Atomnium": "Méga Atomnium",
+      "Final_Phantasmagoria": "Final Phantasmagoria",
+      "Hit": "Touché"
     },
     "entries": {
       "miner": {
@@ -842,6 +874,22 @@
       "cutter": {
         "lore": "Colosse blindé sur deux jambes, le plus dangereux de la Mine. Tu n'en croiseras que deux à quatre.",
         "attack": "Il balaie devant lui avec sa scie circulaire, ou lève les deux bras pour frapper le sol."
+      },
+      "watchman": {
+        "lore": "Garde en armure resté à son poste dans le laboratoire en ruine, bien après le départ des anciens.",
+        "attack": "Il tire à distance, et frappe avec la crosse de son arme si tu t'approches."
+      },
+      "crawling_hand": {
+        "lore": "Une main mécanique qui marche sur ses doigts. Seule, elle est fragile. Elle est rarement seule.",
+        "attack": "Elle griffe, gifle et te saute dessus."
+      },
+      "spine": {
+        "lore": "Une colonne vertébrale de métal, longue de plus de cinq mètres, qui rampe entre les ruines ou s'enroule pour rouler.",
+        "attack": "Morsure de face, coup de queue sur les côtés."
+      },
+      "slicer": {
+        "lore": "Mecha à longues lames, le plus dangereux du Cénote après son Pilier. Ses circuits usés le font parfois redémarrer en plein combat.",
+        "attack": "Griffes et lames au corps à corps, salve de huit missiles à distance."
       },
       "guardian_light": {
         "lore": "Petit robot de défense à quatre pattes. Il patrouille presque partout dans la Fonderie.",
@@ -879,7 +927,32 @@
       "intermediate": "Intermédiaire",
       "strong": "Ennemi fort"
     },
-    "choose": "Choisir un ennemi"
+    "choose": "Choisir un ennemi",
+    "bossOf": "Boss · {level}",
+    "fightBoss": "Affronter le boss",
+    "browse": {
+      "level": "Niveau",
+      "rank": "Rang",
+      "sort": "Trier",
+      "view": "Affichage",
+      "all": "Tous",
+      "detailed": "Détaillée",
+      "compact": "Compacte",
+      "count": "{count, plural, one {# ennemi} other {# ennemis}}",
+      "empty": "Aucun ennemi ne correspond à ces filtres.",
+      "ranks": {
+        "basic": "De base",
+        "intermediate": "Intermédiaire",
+        "strong": "Fort",
+        "boss": "Boss"
+      },
+      "sorts": {
+        "level": "Par niveau",
+        "danger": "Danger",
+        "health": "Vie",
+        "name": "Nom"
+      }
+    }
   },
   "LevelsPage": {
     "title": "Niveaux",
@@ -888,7 +961,6 @@
     "boss": "Boss",
     "enemies": "Ennemis",
     "imageSoon": "Visuel à venir",
-    "modelSoon": "Modèle 3D à venir",
     "unrevealed": "À venir",
     "bossSoon": "Le Pilier de ce niveau n'a pas encore été dévoilé.",
     "enemiesSoon": "Les ennemis de ce niveau seront bientôt dévoilés.",
@@ -915,22 +987,10 @@
       }
     },
     "bosses": {
+      "excavator": "Machine d'extraction de six mètres, un broyeur à trois têtes au bras gauche et une pince à aimant au bras droit. Elle attire ce qui l'entoure, puis le projette.",
       "proto_skormr": "Premier dragon créé par les anciens, jugé défaillant et scellé dans le cénote. Il crache des flammes violettes et fait pleuvoir des météores.",
       "war_robot": "Robot expérimental défaillant, accroché au mur de sa salle de test. Il attaque au laser, aux missiles et en plongeant sur sa cible.",
       "skatkrormr": "Gardien d'Aglaïa et dieu primordial des anciens, corrompu par l'abandon de son peuple."
-    },
-    "foes": {
-      "surveillance": "En veille jusqu'à ce que tu entres dans son champ de vision. Il tire alors à distance.",
-      "miner": "Engin d'extraction sur chenilles. Sa foreuse fait très mal au corps à corps.",
-      "miner_claw": "Même châssis que le foreur, avec deux pinces hydrauliques et une benne de minerai.",
-      "cutter": "Colosse blindé armé d'une scie circulaire. Rare : deux à quatre dans tout le niveau.",
-      "intervention": "Petit et rapide, il arrive par groupes de dix et attaque au contact.",
-      "forger": "Ogre mécanique des ateliers. Lent, résistant, armé d'un grand marteau.",
-      "carrier": "Petit robot à chenilles du stockage. Fragile, mais très nombreux.",
-      "crusher": "Cousin lourd du transporteur. Il garde la décharge avec son broyeur.",
-      "founder": "Énorme robot rouillé de la fonderie. Très lent, mais ses poings sont redoutables.",
-      "guardian_light": "Petit robot de défense à quatre pattes, armé de pistolets.",
-      "guardian_heavy": "Version lourde du gardien : lasers à distance, coups au corps à corps."
     }
   },
   "Team": {
@@ -948,5 +1008,68 @@
     "moreText": "Captures, coulisses et détails du projet sont sur sa fiche Sparkly.",
     "sparkly": "Fiche Sparkly",
     "github": "Code du site"
+  },
+  "Lore": {
+    "title": "La faim d'un dieu",
+    "description": "Un peuple disparu, un dieu qu'on a cessé de nourrir, et des machines qui creusent au mauvais endroit. Voici ce qui s'est passé avant ton arrivée.",
+    "chapters": "Chapitres",
+    "ancients": {
+      "era": "À l'origine",
+      "title": "Les anciens",
+      "p1": "Avant toute autre race, il y eut les anciens. La Terre les fit naître pour une seule tâche : la nourrir. Pour cela, ils imaginaient des concepts et leur donnaient corps. Nous appelons ces concepts des êtres vivants.",
+      "p2": "Ils travaillaient sous terre, dans le <lab>Cénote de Génésia</lab>, et vivaient plus bas encore, à <secret>Aglaïa</secret>, une cité dont les tours touchaient le plafond de la caverne.",
+      "p3": "Toutes leurs créations n'ont pas été des réussites. Leur premier dragon, <proto_skormr>Proto-Skörmr</proto_skormr>, se révéla défaillant. Ils le scellèrent dans le cénote, le temps de trouver comment le contrôler."
+    },
+    "pact": {
+      "era": "Le pacte",
+      "title": "Un dieu à nourrir",
+      "p1": "Les anciens avaient un dieu, <skatkrormr>Skatkrörmr</skatkrormr>. Ils le vénéraient et le nourrissaient. En échange, il veillait sur Aglaïa et sur son peuple.",
+      "p2": "L'accord était simple, et il a tenu tant qu'il y eut quelqu'un pour apporter l'offrande."
+    },
+    "silence": {
+      "era": "Des centaines de millions d'années",
+      "quote": "Puis les anciens disparurent, et plus personne ne vint."
+    },
+    "corrosion": {
+      "era": "La corrosion",
+      "title": "Trois Piliers",
+      "p1": "Le dieu attendit. La solitude et la faim finirent par corrompre son énergie, qui se répandit dans la faune, la flore et le métal.",
+      "p2": "Trois êtres furent touchés bien plus que les autres. Ils sont devenus les Piliers de la corrosion, et chacun ronge à son tour le lieu où il se trouve.",
+      "see": "Affronter",
+      "seeLevel": "Voir son niveau",
+      "pillars": {
+        "excavator": "Construite pour ouvrir la roche. Depuis que la corrosion l'a gagnée, elle ne fait plus de différence entre la pierre et les intrus.",
+        "proto_skormr": "Scellé par les anciens, puis oublié avec le cénote. La corrosion l'a trouvé dans sa prison.",
+        "war_robot": "Un prototype raté, laissé accroché au mur de sa salle de test. La corrosion lui a donné un but."
+      }
+    },
+    "industry": {
+      "era": "Aujourd'hui",
+      "title": "Les machines",
+      "p1": "Des industries se sont installées sur ces ruines. Elles y puisent ce que les anciens ont laissé : des métaux rares et une énergie sans fin. La mine, le laboratoire et la fonderie s'alimentent entre eux, et rien ne les arrête.",
+      "p2": "La corrosion a gagné leurs robots. Ceux qui foraient, triaient ou transportaient s'en prennent maintenant à tout ce qui approche.",
+      "mine": "On y arrache la roche. Le <miner>robot minier</miner> n'a jamais été conçu pour se battre, et pourtant il patrouille. Les <surveillance>sentinelles</surveillance> dorment jusqu'à ce que tu passes devant elles.",
+      "lab": "Les anciens sont partis, leurs gardes sont restés. Le <watchman>Vigile</watchman> tient toujours son poste, au milieu des <crawling_hand>mains</crawling_hand> et des <spine>échines</spine> qui rampent dans les ruines.",
+      "forge": "Le métal y coule encore. Les <forger>Forgeurs</forger> tiennent les ateliers, les <carrier>Transporteurs</carrier> encombrent les stocks, et un seul <founder>Fondeur</founder> suffit à garder les chaudrons."
+    },
+    "hero": {
+      "era": "Maintenant",
+      "title": "Le dernier des anciens",
+      "p1": "C'est toi. Tu te réveilles à <lobby>la Ville</lobby>, seul survivant de ton peuple, avec un pouvoir que ces machines de métal ont toutes les raisons de craindre : le magnétisme.",
+      "p2": "Les trois donjons s'ouvrent devant toi, dans l'ordre que tu veux.",
+      "pull": "Attirer",
+      "pullText": "Les objets métalliques qui t'entourent viennent à toi.",
+      "push": "Repousser",
+      "pushText": "Ce que tu as attiré repart, plus vite, dans la direction de ton choix.",
+      "nova": "Magne-Nova",
+      "novaText": "Ton attaque ultime : une explosion magnétique droit devant toi."
+    },
+    "end": {
+      "era": "La dernière épreuve",
+      "title": "Aglaïa t'attend",
+      "p1": "Quand les trois Piliers seront tombés, la voie vers <secret>Aglaïa</secret> s'ouvrira. Au bout de la cité en ruine se tient <skatkrormr>Skatkrörmr</skatkrormr>, dernier héritage vivant des anciens, et affamé.",
+      "p2": "Ce combat décidera du sort du monde. Ceux qui y sont allés ont laissé leur nom au <leaderboard>classement</leaderboard>.",
+      "levels": "Voir les niveaux"
+    }
   }
 }

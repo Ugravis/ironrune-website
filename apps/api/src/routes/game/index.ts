@@ -16,6 +16,12 @@ export interface GameRoutesOptions {
 
 export const GAME_RATE_LIMIT: RateLimitOptions = { max: 1200, timeWindow: "1 minute" };
 
+/** Postgres error class 22 ("data exception"), wrapped by Drizzle in `cause`. */
+function isDataException(error: unknown): boolean {
+  const cause = error instanceof Error ? error.cause : undefined;
+  return cause instanceof Error && "code" in cause && String(cause.code).startsWith("22");
+}
+
 /** Cabinet-only write API, mounted at `/v1/game`. */
 export const gameRoutes: FastifyPluginAsyncZod<GameRoutesOptions> = async (app, opts) => {
   app.decorateRequest("cabinet", null);
@@ -25,6 +31,14 @@ export const gameRoutes: FastifyPluginAsyncZod<GameRoutesOptions> = async (app, 
     ...(opts.rateLimit ?? GAME_RATE_LIMIT),
     hook: "preHandler",
     keyGenerator: (req) => req.cabinet?.id ?? req.ip,
+  });
+
+  // Valid JSON the database still cannot store (NUL character, coordinate out of range):
+  // answer 400, because the cabinet retries a 500 forever and its queue would stay stuck.
+  app.setErrorHandler((error, req, reply) => {
+    if (!isDataException(error)) throw error;
+    req.log.warn({ err: error }, "Unstorable game payload");
+    return reply.code(400).send({ statusCode: 400, error: "Bad Request", message: "Value out of range or not storable" });
   });
 
   app.addHook("onRoute", (route) => {

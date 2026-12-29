@@ -8,6 +8,9 @@ import { EnemyModel } from "./enemy-model";
 export interface EnemyStageProps {
   url: string;
   animation: string;
+  /** Size of the model's largest side. */
+  targetSize?: number;
+  yaw?: number;
   /** Lets the visitor rotate and zoom. */
   interactive?: boolean;
   autoRotate?: boolean;
@@ -16,7 +19,7 @@ export interface EnemyStageProps {
 }
 
 /** Studio for one enemy: ice key light, magnet-red rim, soft ground shadow. */
-export default function EnemyStage({ url, animation, interactive = false, autoRotate = true, active = true }: EnemyStageProps) {
+export default function EnemyStage({ url, animation, targetSize, yaw, interactive = false, autoRotate = true, active = true }: EnemyStageProps) {
   return (
     <Canvas
       shadows="percentage"
@@ -35,7 +38,7 @@ export default function EnemyStage({ url, animation, interactive = false, autoRo
         <Lightformer form="ring" intensity={1.5} position={[4, 2, 0]} scale={2} color="#ffffff" />
       </Environment>
       <Suspense fallback={null}>
-        <EnemyModel url={url} clip={{ name: animation }} />
+        <EnemyModel url={url} targetSize={targetSize} yaw={yaw} clip={{ name: animation }} />
       </Suspense>
       <ContactShadows position={[0, 0, 0]} opacity={0.55} scale={7} blur={2.5} far={3} />
       <OrbitControls

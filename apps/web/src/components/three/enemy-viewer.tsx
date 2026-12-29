@@ -10,7 +10,7 @@ import type { EnemyStageProps } from "./enemy-stage";
 
 const EnemyStage = dynamic(() => import("./enemy-stage"), {
   ssr: false,
-  loading: () => <Skeleton className="size-full bg-white/10" />,
+  loading: () => <Skeleton className="size-full bg-foreground/5" />,
 });
 
 /**
@@ -25,11 +25,11 @@ export function EnemyViewer({ className, autoRotate = true, ...props }: EnemySta
   return (
     <div ref={box} className={cn("relative", className)}>
       {/* Out of flow: the canvas has a fixed pixel size, which would keep the box from shrinking. */}
-      <div className="absolute inset-0">
+      <div className="absolute inset-0 **:touch-auto!">
         {visible ? (
           <EnemyStage {...props} autoRotate={autoRotate && !reducedMotion} />
         ) : (
-          <Skeleton className="size-full bg-white/10" />
+          <Skeleton className="size-full bg-foreground/5" />
         )}
       </div>
     </div>

@@ -18,7 +18,7 @@ const CRIT_MULTIPLIER = 2.2;
 const POPUP_MS = 900;
 
 /** Hit points, damage rolls and floating damage numbers for one click fight. */
-export function useCombat(maxHp: number) {
+export function useCombat(maxHp: number, damageScale = 1) {
   const [hp, setHp] = useState(maxHp);
   const [hits, setHits] = useState<Hit[]>([]);
   const [hitSignal, setHitSignal] = useState(0);
@@ -35,7 +35,7 @@ export function useCombat(maxHp: number) {
     (point: [number, number, number]): boolean => {
       if (hp <= 0) return false;
       const crit = Math.random() < CRIT_CHANCE;
-      const damage = Math.round((BASE_DAMAGE + Math.random() * DAMAGE_SPREAD) * (crit ? CRIT_MULTIPLIER : 1));
+      const damage = Math.round((BASE_DAMAGE + Math.random() * DAMAGE_SPREAD) * (crit ? CRIT_MULTIPLIER : 1) * damageScale);
       const id = ++nextId.current;
       setHp((current) => Math.max(0, current - damage));
       setHitSignal((signal) => signal + 1);
@@ -47,7 +47,7 @@ export function useCombat(maxHp: number) {
       timers.current.add(timer);
       return hp - damage <= 0;
     },
-    [hp],
+    [hp, damageScale],
   );
 
   const revive = useCallback((hpMax: number) => {

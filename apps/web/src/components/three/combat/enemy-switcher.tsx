@@ -15,12 +15,13 @@ interface Props {
   index: number;
   onChange: (index: number) => void;
   labels: SwitcherLabels;
+  bossLabel: string;
 }
 
 const arrowClass = "p-2 text-muted-foreground transition-colors hover:text-primary";
 
 /** Discreet enemy picker: arrows around a menu grouped by level. */
-export function EnemySwitcher({ enemies, index, onChange, labels }: Props) {
+export function EnemySwitcher({ enemies, index, onChange, labels, bossLabel }: Props) {
   const groups = [...new Set(enemies.map((enemy) => enemy.group))];
   const step = (by: number) => onChange((index + by + enemies.length) % enemies.length);
 
@@ -45,6 +46,7 @@ export function EnemySwitcher({ enemies, index, onChange, labels }: Props) {
                 enemy.group === group ? (
                   <SelectItem key={enemy.slug} value={String(i)}>
                     {enemy.name}
+                    {enemy.boss && <span className="font-bold text-primary">{bossLabel}</span>}
                   </SelectItem>
                 ) : null,
               )}

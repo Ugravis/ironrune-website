@@ -6,6 +6,7 @@ import { Link } from "@/i18n/navigation";
 import { NAV } from "@/lib/project";
 import { LocaleSwitcher } from "./locale-switcher";
 import { MobileNav } from "./mobile-nav";
+import { NavLink } from "./nav-link";
 
 export async function SiteHeader() {
   const t = await getTranslations();
@@ -18,11 +19,16 @@ export async function SiteHeader() {
           <Logo alt={t("Metadata.title")} className="w-14" />
         </Link>
         <div className="flex items-center gap-2 sm:gap-4 lg:gap-6">
-          <nav aria-label={t("Nav.label")} className="hidden items-center gap-5 font-display text-sm tracking-[0.2em] uppercase md:flex lg:gap-6 lg:tracking-[0.25em]">
+          <nav aria-label={t("Nav.label")} className="hidden items-center gap-5 font-display text-sm tracking-[0.2em] uppercase lg:flex xl:gap-6 xl:tracking-[0.25em]">
             {items.map((item) => (
-              <Link key={item.href} href={item.href} className="text-ink-foreground/70 transition-colors hover:text-ink-foreground">
+              <NavLink
+                key={item.href}
+                href={item.href}
+                className="border-b-2 border-transparent py-1 text-ink-foreground/70 transition-colors hover:text-ink-foreground"
+                activeClassName="border-primary text-ink-foreground"
+              >
                 {item.label}
-              </Link>
+              </NavLink>
             ))}
           </nav>
           {/* Instant color swap: a fade would cross red text over a red fill mid-way and flicker. */}
