@@ -37,6 +37,8 @@ export default async function LocaleLayout({ children }: LayoutProps<"/[locale]"
     <html
       lang={locale}
       className={`${body.variable} ${display.variable} ${geistMono.variable} h-full antialiased`}
+      // Keeps page changes instant: only jumps within a page scroll smoothly.
+      data-scroll-behavior="smooth"
       // The theme script sets the `dark` class before hydration.
       suppressHydrationWarning
     >

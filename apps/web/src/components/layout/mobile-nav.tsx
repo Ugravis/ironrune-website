@@ -3,6 +3,7 @@
 import { Sheet, SheetClose, SheetContent, SheetTitle, SheetTrigger } from "@ironrune/ui/components/sheet";
 import { Menu } from "lucide-react";
 import { Link } from "@/i18n/navigation";
+import { NavLink } from "./nav-link";
 
 /** Below `lg` the nav does not fit the bar: it opens from the top instead. */
 export function MobileNav({ items, label, playLabel }: { items: { href: string; label: string }[]; label: string; playLabel: string }) {
@@ -16,9 +17,13 @@ export function MobileNav({ items, label, playLabel }: { items: { href: string; 
         <nav aria-label={label} className="flex flex-col px-6">
           {items.map((item) => (
             <SheetClose asChild key={item.href}>
-              <Link href={item.href} className="border-b border-ink-foreground/10 py-3 font-display text-2xl tracking-[0.2em] uppercase">
+              <NavLink
+                href={item.href}
+                className="border-b border-ink-foreground/10 py-3 font-display text-2xl tracking-[0.2em] uppercase"
+                activeClassName="border-l-4 border-l-primary pl-3 font-bold"
+              >
                 {item.label}
-              </Link>
+              </NavLink>
             </SheetClose>
           ))}
           <SheetClose asChild>
