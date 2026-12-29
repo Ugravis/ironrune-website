@@ -4,7 +4,11 @@ import type { FoeModel } from "./bestiary";
 /** A level boss with a 3D model. Its text is in the `LevelsPage.bosses` messages. */
 export interface BossEntry extends FoeModel {
   slug: Boss;
-  maxHp: number;
+  /**
+   * How long its click fight lasts, on the scale of the enemies' hit points (`enemyHp`).
+   * The HP shown come from the admin (`boss.*.hp`): damage is scaled to keep this length.
+   */
+  fightLength: number;
 }
 
 export const BOSS_ENTRIES: readonly BossEntry[] = [
@@ -16,7 +20,7 @@ export const BOSS_ENTRIES: readonly BossEntry[] = [
     attacks: ["Attack_Claw", "Attack_Slam", "Attack_Spin", "Attack_Magnet"],
     animations: ["Idle", "Move", "Attack_Claw", "Attack_Slam", "Attack_Spin", "Attack_Magnet", "Hit", "Death"],
     size: 3.2,
-    maxHp: 900,
+    fightLength: 900,
   },
   {
     slug: "proto_skormr",
@@ -27,6 +31,6 @@ export const BOSS_ENTRIES: readonly BossEntry[] = [
     animations: ["Idle", "Walk", "Attack_Claw", "Draco_Whip", "Super_Flare", "Mega_Atomnium", "Final_Phantasmagoria", "Stunned", "Death"],
     size: 4,
     yaw: -0.8,
-    maxHp: 1200,
+    fightLength: 1200,
   },
 ];

@@ -1,4 +1,7 @@
 import {
+  type BossHp,
+  bossHpFrom,
+  bossHpSchema,
   cabinetStatusResponseSchema,
   type CabinetStatusResponse,
   leaderboardResponseSchema,
@@ -14,6 +17,7 @@ import {
   type StatsOverview,
 } from "@ironrune/shared";
 import { connection } from "next/server";
+import { cache } from "react";
 import type { z } from "zod";
 import { env } from "@/env";
 
@@ -61,6 +65,9 @@ export function getSessionSummary(id: string): Promise<SessionSummary | null> {
 export function getReviews(limit: number): Promise<ReviewsResponse | null> {
   return getJson(`/reviews?limit=${limit}`, reviewsResponseSchema);
 }
+
+/** Boss HP set in the admin (Balancing), the defaults when the API is down. Read once per request. */
+export const getBossHp = cache(async (): Promise<BossHp> => (await getJson("/bosses/hp", bossHpSchema)) ?? bossHpFrom());
 
 export function getSiteFeatures(): Promise<SiteFeatures | null> {
   return getJson("/features", siteFeaturesSchema);

@@ -35,6 +35,8 @@ export interface ArenaEnemy {
   walk: string;
   attacks: readonly string[];
   maxHp: number;
+  /** Multiplies the damage of each click. */
+  damageScale: number;
 }
 
 export interface ArenaLabels {
@@ -78,7 +80,7 @@ export function CombatArena({ enemies, mode, labels, autoAttack = false, followP
   const [engaged, setEngaged] = useState(false);
   const [hovering, setHovering] = useState(false);
   const enemy = enemies[index] ?? enemies[0]!;
-  const combat = useCombat(enemy.maxHp);
+  const combat = useCombat(enemy.maxHp, enemy.damageScale);
 
   const cue = useRef(0);
   const [clip, setClip] = useState<Clip>({ name: enemy.walk });

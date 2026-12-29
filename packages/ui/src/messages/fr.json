@@ -372,7 +372,7 @@
     "duration": "{minutes} min {seconds} s",
     "switches": {
       "title": "Interrupteurs",
-      "description": "Activer ou couper des niveaux et fonctionnalités. Appliqué à la borne au prochain battement (≈ 30 s).",
+      "description": "Activer ou couper des niveaux et fonctionnalités. Appliqué sur la borne à la partie suivante.",
       "enabled": "Activés",
       "levelsOn": "Niveaux actifs",
       "featuresOn": "Fonctionnalités actives",
@@ -525,6 +525,12 @@
           }
         },
         "boss": {
+          "excavator": {
+            "hp": {
+              "label": "PV de l'Excavateur",
+              "description": "Boss de la Mine."
+            }
+          },
           "proto_skormr": {
             "hp": {
               "label": "PV de Proto-Skörmr",

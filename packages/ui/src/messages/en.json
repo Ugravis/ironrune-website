@@ -372,7 +372,7 @@
     "duration": "{minutes} min {seconds} s",
     "switches": {
       "title": "Switches",
-      "description": "Turn levels and features on or off. Applied to the cabinet at its next heartbeat (≈ 30 s).",
+      "description": "Turn levels and features on or off. Applied on the cabinet from the next game.",
       "enabled": "On",
       "levelsOn": "Levels on",
       "featuresOn": "Features on",
@@ -525,6 +525,12 @@
           }
         },
         "boss": {
+          "excavator": {
+            "hp": {
+              "label": "Excavator health",
+              "description": "Mine boss."
+            }
+          },
           "proto_skormr": {
             "hp": {
               "label": "Proto-Skörmr health",
