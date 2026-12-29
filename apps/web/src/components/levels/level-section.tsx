@@ -1,17 +1,14 @@
-import { cn } from "@ironrune/ui/lib/utils";
 import { getTranslations } from "next-intl/server";
+import { Link } from "@/i18n/navigation";
 import { BOSS_ENTRIES } from "@/lib/bosses";
 import { type Dungeon, LEVEL_DETAILS, type LevelDetails } from "@/lib/levels";
-import { BossCard } from "./boss-card";
-import { FoeCard } from "./foe-card";
+import { BossThumbnail } from "./boss-thumbnail";
+import { FoeThumbnail } from "./foe-thumbnail";
 import { LevelArtwork } from "./level-artwork";
-
-/** Columns left for the boss on the last row of three, by number of enemies already on it. */
-const LAST_ROW_SPAN = ["lg:col-span-3", "lg:col-span-2", "lg:col-span-1"];
 
 const headingClass = "font-display text-sm tracking-[0.2em] uppercase";
 
-/** One level: artwork, story, then the enemies met there, closed by the boss. */
+/** One level: artwork, story and boss, then the enemies met there. Fight details stay in the bestiary. */
 export async function LevelSection({ level, index }: { level: Dungeon; index: number }) {
   const t = await getTranslations();
   const { enemies, boss }: LevelDetails = LEVEL_DETAILS[level];
@@ -31,27 +28,32 @@ export async function LevelSection({ level, index }: { level: Dungeon; index: nu
             <h2 className="font-display text-5xl leading-none font-bold uppercase sm:text-6xl">{t(`Levels.${level}`)}</h2>
             <p className="text-lg">{t(`LevelsPage.levels.${level}.description`)}</p>
           </div>
-          <div className="self-end border-l-4 border-primary pl-4">
-            <h3 className={headingClass}>{t("LevelsPage.boss")}</h3>
-            <p className="mt-1 font-display text-3xl font-bold uppercase">{boss ? t(`Foes.${boss}`) : t("LevelsPage.unrevealed")}</p>
-            <p className="mt-1 text-muted-foreground">{boss ? t(`LevelsPage.bosses.${boss}`) : t("LevelsPage.bossSoon")}</p>
+          <div className="flex items-center gap-4 self-end border-l-4 border-primary pl-4">
+            <BossThumbnail boss={bossEntry} />
+            <div className="min-w-0">
+              <h3 className={headingClass}>{t("LevelsPage.boss")}</h3>
+              <p className="mt-1 font-display text-3xl leading-none font-bold uppercase">{boss ? t(`Foes.${boss}`) : t("LevelsPage.unrevealed")}</p>
+              {bossEntry ? (
+                <Link href={`/bestiary#${bossEntry.slug}`} className="mt-2 inline-block font-display text-sm tracking-[0.15em] whitespace-nowrap text-primary uppercase transition-transform sm:tracking-[0.3em] hover:translate-x-1">
+                  {t("Bestiary.fightBoss")} →
+                </Link>
+              ) : (
+                // No bestiary entry to link to yet: the text is shown here meanwhile.
+                <p className="mt-2 text-sm text-muted-foreground">{boss ? t(`LevelsPage.bosses.${boss}`) : t("LevelsPage.bossSoon")}</p>
+              )}
+            </div>
           </div>
         </div>
 
         <div className="flex flex-col gap-4">
           <h3 className={headingClass}>{t("LevelsPage.enemies")}</h3>
           {enemies.length > 0 ? (
-            <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            <ul className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
               {enemies.map((enemy) => (
                 <li key={enemy}>
-                  <FoeCard enemy={enemy} />
+                  <FoeThumbnail enemy={enemy} />
                 </li>
               ))}
-              {bossEntry && (
-                <li className={cn(enemies.length % 2 === 0 && "sm:col-span-2", LAST_ROW_SPAN[enemies.length % 3])}>
-                  <BossCard boss={bossEntry} />
-                </li>
-              )}
             </ul>
           ) : (
             <p className="bg-panel p-6 text-muted-foreground">{t("LevelsPage.enemiesSoon")}</p>
