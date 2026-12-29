@@ -68,6 +68,13 @@ describe("admin config API", () => {
     expect(beat.json().configVersion).toBe(game.json().version);
   });
 
+  it("serves the boss HP set in the admin to the website", async () => {
+    const bosses = async () => (await app.inject({ method: "GET", url: "/v1/bosses/hp" })).json();
+    expect(await bosses()).toEqual({ excavator: 2000, proto_skormr: 3000, war_robot: 5000, skatkrormr: 8000 });
+    await put("boss.excavator.hp", 2500);
+    expect(await bosses()).toMatchObject({ excavator: 2500, proto_skormr: 3000 });
+  });
+
   it("closes reviews with the site switch", async () => {
     const review = { rating: 4, body: "Très bon jeu.", locale: "fr", authorName: "Zoé" };
     await put("site.reviews.enabled", false);

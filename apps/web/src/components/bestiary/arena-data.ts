@@ -1,6 +1,7 @@
 import { getTranslations } from "next-intl/server";
 import type { ArenaEnemy, ArenaLabels } from "@/components/three/combat/combat-arena";
-import { ALL_FOES, type AnimationId, type BestiaryEntry, FOES_BY_LEVEL, type FoeModel, isBoss, maxHp } from "@/lib/bestiary";
+import { ALL_FOES, type AnimationId, type BestiaryEntry, enemyHp, FOES_BY_LEVEL, type FoeModel, isBoss } from "@/lib/bestiary";
+import { getBossHp } from "@/lib/api";
 import type { BossEntry } from "@/lib/bosses";
 
 /** Looping clips besides the idle and walk ones. */
@@ -11,6 +12,13 @@ export async function getArenaProps(
   entries: readonly (BestiaryEntry | BossEntry)[] = ALL_FOES,
 ): Promise<{ enemies: ArenaEnemy[]; labels: ArenaLabels }> {
   const t = await getTranslations();
+  // Only bosses need the API: an arena of enemies stays static.
+  const bossHp = entries.some(isBoss) ? await getBossHp() : null;
+  const fight = (e: BestiaryEntry | BossEntry) => {
+    if (!isBoss(e)) return { maxHp: enemyHp(e), damageScale: 1 };
+    const maxHp = bossHp?.[e.slug] ?? e.fightLength;
+    return { maxHp, damageScale: maxHp / e.fightLength };
+  };
   const levelName = (slug: string) => {
     const group = FOES_BY_LEVEL.find(({ foes, boss }) => boss?.slug === slug || foes.some((foe) => foe.slug === slug));
     return group ? t(`Levels.${group.level}`) : "";
@@ -26,7 +34,7 @@ export async function getArenaProps(
       boss: isBoss(e),
       walk: e.walk,
       attacks: e.attacks,
-      maxHp: maxHp(e),
+      ...fight(e),
     })),
     labels: { strike: t("Bestiary.strike"), ko: t("Bestiary.ko"), crit: t("Bestiary.crit"), hp: t("Bestiary.hp"), boss: t("LevelsPage.boss") },
   };

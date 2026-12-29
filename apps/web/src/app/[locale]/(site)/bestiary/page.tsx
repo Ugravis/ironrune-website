@@ -1,10 +1,13 @@
 import type { Metadata } from "next";
+import { Skeleton } from "@ironrune/ui/components/skeleton";
 import { getTranslations } from "next-intl/server";
+import { Suspense } from "react";
 import { BestiaryBrowser, type BrowserFoe } from "@/components/bestiary/bestiary-browser";
 import { BestiaryEntry } from "@/components/bestiary/bestiary-entry";
 import { BossSection } from "@/components/bestiary/boss-section";
 import { PageHeader } from "@/components/layout/page-header";
-import { BESTIARY, FOES_BY_LEVEL, maxHp, thumbnail } from "@/lib/bestiary";
+import { getBossHp } from "@/lib/api";
+import { BESTIARY, enemyHp, FOES_BY_LEVEL, thumbnail } from "@/lib/bestiary";
 import { DUNGEONS } from "@/lib/levels";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -12,8 +15,9 @@ export async function generateMetadata(): Promise<Metadata> {
   return { title: t("title"), description: t("description") };
 }
 
-export default async function BestiaryPage() {
-  const t = await getTranslations();
+/** Boss HP come from the admin at request time. */
+async function Foes() {
+  const [t, bossHp] = await Promise.all([getTranslations(), getBossHp()]);
 
   const levels = FOES_BY_LEVEL.map(({ level }) => ({
     id: level,
@@ -28,7 +32,7 @@ export default async function BestiaryPage() {
             name: t(`Foes.${entry.slug}`),
             level,
             rank: entry.tier,
-            maxHp: maxHp(entry),
+            maxHp: enemyHp(entry),
             thumbnail: thumbnail(entry),
             entry: <BestiaryEntry entry={entry} index={BESTIARY.indexOf(entry)} />,
           }
@@ -41,7 +45,7 @@ export default async function BestiaryPage() {
             name: t(`Foes.${boss.slug}`),
             level,
             rank: "boss" as const,
-            maxHp: boss.maxHp,
+            maxHp: bossHp[boss.slug],
             thumbnail: thumbnail(boss),
             entry: <BossSection boss={boss} level={level} />,
           },
@@ -49,12 +53,29 @@ export default async function BestiaryPage() {
       : []),
   ]);
 
+  return <BestiaryBrowser foes={foes} levels={levels} />;
+}
+
+function FoesSkeleton() {
+  return (
+    <div className="mx-auto flex w-full max-w-6xl flex-col gap-8 px-4">
+      <Skeleton className="h-24" />
+      <Skeleton className="h-[32rem]" />
+    </div>
+  );
+}
+
+export default async function BestiaryPage() {
+  const t = await getTranslations("Bestiary");
+
   return (
     <main className="flex w-full flex-col gap-16 py-12">
       <div className="mx-auto w-full max-w-6xl px-4">
-        <PageHeader title={t("Bestiary.title")} description={t("Bestiary.description")} />
+        <PageHeader title={t("title")} description={t("description")} />
       </div>
-      <BestiaryBrowser foes={foes} levels={levels} />
+      <Suspense fallback={<FoesSkeleton />}>
+        <Foes />
+      </Suspense>
     </main>
   );
 }

@@ -182,11 +182,8 @@ export const BESTIARY: readonly BestiaryEntry[] = [
   },
 ];
 
-/** Hit points in the website's click fights, scaled on the health rating. */
-export function maxHp(entry: BestiaryEntry | BossEntry) {
-  if (isBoss(entry)) return entry.maxHp;
-  return 80 + entry.ratings.health * 80;
-}
+/** Hit points of an enemy in the website's click fights, scaled on the health rating (the game's config has none). */
+export const enemyHp = (entry: BestiaryEntry) => 80 + entry.ratings.health * 80;
 
 export interface LevelFoes {
   level: Dungeon;
@@ -208,7 +205,7 @@ export const ALL_FOES: readonly (BestiaryEntry | BossEntry)[] = FOES_BY_LEVEL.fl
   ...(boss ? [boss] : []),
 ]);
 
-export const isBoss = (entry: BestiaryEntry | BossEntry): entry is BossEntry => "maxHp" in entry;
+export const isBoss = (entry: BestiaryEntry | BossEntry): entry is BossEntry => "fightLength" in entry;
 
 /** Picture captured from the 3D stage by `apps/web/scripts/render-thumbnails.mjs`. */
 export const thumbnail = ({ model }: FoeModel) => model.replace("/models/", "/models/thumbs/").replace(".glb", ".webp");
