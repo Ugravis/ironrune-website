@@ -44,6 +44,7 @@ In parallel: `POST /v1/game/heartbeat` every ~30 s, and `GET /v1/game/config` at
 - **Dates**: ISO 8601 with a timezone, e.g. `2026-12-10T14:03:00.000Z` (`DateTime.UtcNow.ToString("o")`). The API stores the cabinet's dates as sent: keep the cabinet clock synced (NTP). The heartbeat returns `serverTime`; log a warning when the clock is off by more than a minute.
 - **Event time** (`tMs`): milliseconds since the start of the level run, integer ≥ 0.
 - **Positions**: Unity world coordinates (`x`, `y`, `z`, floats, 1 unit = 1 m), the player's position. The admin heatmaps add up every game of a level on one top-down map (`x` to the right, `z` up, `y` ignored): keep each level's world origin and scale fixed across game versions, or old and new games no longer line up.
+- **Integers**: every integer field is at most 2147483647 (32 bits), otherwise `400`.
 - **Score**: integers ≥ 0, computed by the game. The API trusts them and never recomputes them.
 - **Player tag**: exactly 3 uppercase letters `A–Z`, entered on the end screen. `null` if the player leaves without entering one.
 - **Batch limits**: max **500** events and **2000** position samples per request. Split bigger batches.
@@ -66,7 +67,7 @@ Response `200`: `{ "id": "3f2b8c1e-…", "created": true }` (`created: false` wh
 { "playerTag": "ULY", "finalScore": 12500, "outcome": "game_over", "endedAt": "2026-12-10T14:21:40.000Z" }
 ```
 
-`outcome`: `completed` (final boss beaten), `game_over` (player died), `abandoned` (timeout, quit). Only the first end is stored: later ones return `created: false`. Unknown session: `404`.
+`outcome`: `completed` (final boss beaten, even if the player dies later in a secret level replay), `game_over` (player died before that), `abandoned` (timeout, quit). Only the first end is stored: later ones return `created: false`. Unknown session: `404`.
 
 ### Start a level: `POST /v1/game/sessions/{sessionId}/levels`
 
@@ -143,7 +144,7 @@ About one sample per second, during the whole level run (they feed the presence 
 { "version": 3, "values": { "level.secret.enabled": true, "player.maxHp": 100, "boss.war_robot.hp": 5000 } }
 ```
 
-Feature flags and balancing variables edited from the admin (Switches and Balancing pages). Every key below is always present, with its default when the admin changed nothing. `version` grows on every admin change. Keep these defaults in the game too, for when the API cannot be reached. Unknown keys: ignore them (new ones may appear). Source: `GAME_CONFIG` in [`packages/shared/src/admin/config.ts`](../packages/shared/src/admin/config.ts).
+Feature flags and balancing variables edited from the admin (Switches and Balancing pages). Every key below is always present, with its default when the admin changed nothing. Until these defaults match the game's real values, a value equal to its default means "not changed": the game keeps its own value. `version` grows on every admin change. Keep these defaults in the game too, for when the API cannot be reached. Unknown keys: ignore them (new ones may appear). Source: `GAME_CONFIG` in [`packages/shared/src/admin/config.ts`](../packages/shared/src/admin/config.ts).
 
 | Key | Type | Default | Range | Meaning |
 |---|---|---|---|---|
@@ -155,6 +156,7 @@ Feature flags and balancing variables edited from the admin (Switches and Balanc
 | `player.damageMultiplier` | number | 1 | 0.25–3 | × damage dealt by the player |
 | `enemy.hpMultiplier` | number | 1 | 0.25–3 | × enemy HP |
 | `enemy.damageMultiplier` | number | 1 | 0.25–3 | × damage dealt by enemies |
+| `boss.excavator.hp` | number | 2000 | 500–20000 | Mine boss HP |
 | `boss.proto_skormr.hp` | number | 3000 | 500–20000 | Lab boss HP |
 | `boss.war_robot.hp` | number | 5000 | 500–20000 | Forge boss HP |
 | `boss.skatkrormr.hp` | number | 8000 | 500–20000 | Secret boss HP |
@@ -192,7 +194,8 @@ https://mmi24c16.mmi-troyes.fr/ironrune/{locale}/sessions/{sessionId}#review
 | `200` | Stored, or already stored | Remove from the queue |
 | `400` | Invalid payload (body lists the fields) | Log it, drop it, do not retry |
 | `401` | Missing or wrong key | Stop sending, show a maintenance warning |
-| `404` | Parent session or level run unknown | Retry a few times, then log and drop it: one bad item must not block the queue |
+| `404` with a message starting with `Unknown` | Parent session or level run unknown (deleted by an admin, or refused earlier) | Log it, drop it and every queued request of that session or level run. No retry: the queue is ordered, so the parent will not arrive later |
+| Other `404` | Wrong base URL, or proxy problem | Retry with backoff, like a `5xx` |
 | `429` | Rate limited (1200 requests/min per cabinet) | Retry after the `retry-after` header |
 | `5xx`, network error | Server or connection down | Retry with backoff |
 
