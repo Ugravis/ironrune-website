@@ -5,6 +5,7 @@ import { type ThreeEvent, useFrame } from "@react-three/fiber";
 import { type ReactNode, useEffect, useMemo, useRef } from "react";
 import {
   type AnimationAction,
+  AnimationMixer,
   Box3,
   Color,
   type Group,
@@ -17,7 +18,7 @@ import {
 import { clone } from "three/examples/jsm/utils/SkeletonUtils.js";
 import { withBasePath } from "@/env";
 
-/** Every model is scaled so its largest side has this size, feet on the ground. */
+/** Every model is scaled so its largest side has this size (unless told otherwise), feet on the ground. */
 const TARGET_SIZE = 2.4;
 /** Pointer travel (px) above which a click is an orbit drag, not a hit. */
 const DRAG_TOLERANCE = 6;
@@ -35,6 +36,10 @@ export interface Clip {
 
 export interface EnemyModelProps {
   url: string;
+  /** Size of the largest side. */
+  targetSize?: number;
+  /** Turn around the vertical axis, in radians. */
+  yaw?: number;
   clip: Clip;
   onClipEnd?: (name: string) => void;
   /** Bump to trigger the hit flash, shake and squash. */
@@ -80,7 +85,7 @@ if (typeof window !== "undefined") {
   });
 }
 
-export function EnemyModel({ url, clip, onClipEnd, hitSignal = 0, vanish = false, followPointer = false, onStrike, onHover, overhead }: EnemyModelProps) {
+export function EnemyModel({ url, targetSize = TARGET_SIZE, yaw = 0, clip, onClipEnd, hitSignal = 0, vanish = false, followPointer = false, onStrike, onHover, overhead }: EnemyModelProps) {
   const { scene, animations } = useGLTF(withBasePath(url));
 
   // Skinned meshes need a skeleton-aware clone to be shown more than once.
@@ -93,13 +98,21 @@ export function EnemyModel({ url, clip, onClipEnd, hitSignal = 0, vanish = false
         mats.push({ material, base: material.emissive.clone() });
       }
     });
+    // Measure the idle pose: some rigs have a bind pose far from where they stand.
+    const idle = animations.find((animation) => animation.name.startsWith("Idle"));
+    if (idle) {
+      const poser = new AnimationMixer(copy);
+      poser.clipAction(idle).play();
+      poser.update(0);
+    }
+    copy.updateMatrixWorld(true);
     const raw = new Box3().setFromObject(copy).getSize(new Vector3());
-    copy.scale.setScalar(TARGET_SIZE / Math.max(raw.x, raw.y, raw.z));
+    copy.scale.setScalar(targetSize / Math.max(raw.x, raw.y, raw.z));
     const box = new Box3().setFromObject(copy);
     const center = box.getCenter(new Vector3());
     copy.position.set(-center.x, -box.min.y, -center.z);
     return { model: copy, materials: mats, size: box.getSize(new Vector3()) };
-  }, [scene]);
+  }, [scene, animations, targetSize]);
 
   const root = useRef<Group>(null);
   const body = useRef<Group>(null);
@@ -159,19 +172,23 @@ export function EnemyModel({ url, clip, onClipEnd, hitSignal = 0, vanish = false
 
   return (
     <group ref={root}>
-      <group ref={body}>
-        <primitive object={model} />
+      <group rotation-y={yaw}>
+        <group ref={body}>
+          <primitive object={model} />
+        </group>
       </group>
       {onStrike && (
-        // Invisible box around the model: easier to hit than the mesh itself.
+        // Box around the model: easier to hit than the mesh itself. Hidden rather than
+        // transparent, or it would cast a contact shadow; it still gets pointer events.
         <mesh
+          visible={false}
           position={[0, size.y / 2, 0]}
+          rotation-y={yaw}
           onClick={strike}
           onPointerOver={() => onHover?.(true)}
           onPointerOut={() => onHover?.(false)}
         >
           <boxGeometry args={[size.x * 0.85, size.y, size.z * 0.85]} />
-          <meshBasicMaterial transparent opacity={0} depthWrite={false} />
         </mesh>
       )}
       {overhead && <group position={[0, size.y + 0.3, 0]}>{overhead}</group>}

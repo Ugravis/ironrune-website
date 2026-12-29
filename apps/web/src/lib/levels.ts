@@ -16,8 +16,8 @@ export interface LevelDetails {
 
 /** What the levels page shows for each level. Texts live in the `LevelsPage` messages. */
 export const LEVEL_DETAILS = {
-  mine: { image: "/levels/mine.webp", enemies: ["miner", "miner_claw", "surveillance", "cutter", "intervention"] },
-  lab: { enemies: [], boss: "proto_skormr" },
+  mine: { image: "/levels/mine.webp", enemies: ["miner", "miner_claw", "surveillance", "cutter", "intervention"], boss: "excavator" },
+  lab: { enemies: ["watchman", "crawling_hand", "spine", "slicer"], boss: "proto_skormr" },
   forge: {
     enemies: ["forger", "carrier", "crusher", "founder", "guardian_light", "guardian_heavy"],
     boss: "war_robot",

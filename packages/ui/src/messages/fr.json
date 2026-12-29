@@ -146,12 +146,17 @@
     "miner_claw": "Robot minier (pinces)",
     "cutter": "Scieur",
     "intervention": "Robot d'intervention",
+    "watchman": "Vigile",
+    "crawling_hand": "Main rampante",
+    "spine": "Échine",
+    "slicer": "Mecha Slicer",
     "forger": "Forgeur",
     "carrier": "Transporteur",
     "crusher": "Broyeur",
     "founder": "Fondeur",
     "guardian_light": "Gardien (léger)",
     "guardian_heavy": "Gardien (lourd)",
+    "excavator": "Excavateur",
     "proto_skormr": "Proto-Skörmr",
     "war_robot": "Robot de guerre",
     "skatkrormr": "Skatkrörmr",
@@ -824,7 +829,27 @@
       "Attack_Saw": "Coup de scie",
       "Attack_Shoot": "Tir",
       "Attack_Laser": "Laser",
-      "Attack_Slash": "Lame"
+      "Attack_Slash": "Lame",
+      "Run": "Course",
+      "Reload": "Rechargement",
+      "Stunned": "Étourdi",
+      "Slither": "Reptation",
+      "Roll": "Roulade",
+      "Reboot": "Redémarrage",
+      "Attack_Butt": "Coup de crosse",
+      "Attack_Claw": "Coup de griffe",
+      "Attack_Slap": "Gifle",
+      "Attack_Leap": "Bond",
+      "Attack_Bite": "Morsure",
+      "Attack_Tail": "Coup de queue",
+      "Attack_Missiles": "Missiles",
+      "Attack_Spin": "Tourbillon",
+      "Attack_Magnet": "Aimant",
+      "Draco_Whip": "Draco-fouet",
+      "Super_Flare": "Super-Flare",
+      "Mega_Atomnium": "Méga Atomnium",
+      "Final_Phantasmagoria": "Final Phantasmagoria",
+      "Hit": "Touché"
     },
     "entries": {
       "miner": {
@@ -842,6 +867,22 @@
       "cutter": {
         "lore": "Colosse blindé sur deux jambes, le plus dangereux de la Mine. Tu n'en croiseras que deux à quatre.",
         "attack": "Il balaie devant lui avec sa scie circulaire, ou lève les deux bras pour frapper le sol."
+      },
+      "watchman": {
+        "lore": "Garde en armure resté à son poste dans le laboratoire en ruine, bien après le départ des anciens.",
+        "attack": "Il tire à distance, et frappe avec la crosse de son arme si tu t'approches."
+      },
+      "crawling_hand": {
+        "lore": "Une main mécanique qui marche sur ses doigts. Seule, elle est fragile. Elle est rarement seule.",
+        "attack": "Elle griffe, gifle et te saute dessus."
+      },
+      "spine": {
+        "lore": "Une colonne vertébrale de métal, longue de plus de cinq mètres, qui rampe entre les ruines ou s'enroule pour rouler.",
+        "attack": "Morsure de face, coup de queue sur les côtés."
+      },
+      "slicer": {
+        "lore": "Mecha à longues lames, le plus dangereux du Cénote après son Pilier. Ses circuits usés le font parfois redémarrer en plein combat.",
+        "attack": "Griffes et lames au corps à corps, salve de huit missiles à distance."
       },
       "guardian_light": {
         "lore": "Petit robot de défense à quatre pattes. Il patrouille presque partout dans la Fonderie.",
@@ -879,7 +920,32 @@
       "intermediate": "Intermédiaire",
       "strong": "Ennemi fort"
     },
-    "choose": "Choisir un ennemi"
+    "choose": "Choisir un ennemi",
+    "bossOf": "Boss · {level}",
+    "fightBoss": "Affronter le boss",
+    "browse": {
+      "level": "Niveau",
+      "rank": "Rang",
+      "sort": "Trier",
+      "view": "Affichage",
+      "all": "Tous",
+      "detailed": "Détaillée",
+      "compact": "Compacte",
+      "count": "{count, plural, one {# ennemi} other {# ennemis}}",
+      "empty": "Aucun ennemi ne correspond à ces filtres.",
+      "ranks": {
+        "basic": "De base",
+        "intermediate": "Intermédiaire",
+        "strong": "Fort",
+        "boss": "Boss"
+      },
+      "sorts": {
+        "level": "Par niveau",
+        "danger": "Danger",
+        "health": "Vie",
+        "name": "Nom"
+      }
+    }
   },
   "LevelsPage": {
     "title": "Niveaux",
@@ -915,6 +981,7 @@
       }
     },
     "bosses": {
+      "excavator": "Machine d'extraction de six mètres, un broyeur à trois têtes au bras gauche et une pince à aimant au bras droit. Elle attire ce qui l'entoure, puis le projette.",
       "proto_skormr": "Premier dragon créé par les anciens, jugé défaillant et scellé dans le cénote. Il crache des flammes violettes et fait pleuvoir des météores.",
       "war_robot": "Robot expérimental défaillant, accroché au mur de sa salle de test. Il attaque au laser, aux missiles et en plongeant sur sa cible.",
       "skatkrormr": "Gardien d'Aglaïa et dieu primordial des anciens, corrompu par l'abandon de son peuple."
@@ -925,6 +992,10 @@
       "miner_claw": "Même châssis que le foreur, avec deux pinces hydrauliques et une benne de minerai.",
       "cutter": "Colosse blindé armé d'une scie circulaire. Rare : deux à quatre dans tout le niveau.",
       "intervention": "Petit et rapide, il arrive par groupes de dix et attaque au contact.",
+      "watchman": "Garde en armure. Il tire à distance et frappe à la crosse de près.",
+      "crawling_hand": "Main mécanique qui court sur ses doigts. Fragile, rapide, et souvent en groupe.",
+      "spine": "Colonne vertébrale de métal qui rampe, mord et frappe avec sa queue.",
+      "slicer": "Mecha armé de lames, de griffes et de missiles. Le plus dangereux du niveau.",
       "forger": "Ogre mécanique des ateliers. Lent, résistant, armé d'un grand marteau.",
       "carrier": "Petit robot à chenilles du stockage. Fragile, mais très nombreux.",
       "crusher": "Cousin lourd du transporteur. Il garde la décharge avec son broyeur.",

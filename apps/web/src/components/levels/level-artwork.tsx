@@ -3,13 +3,13 @@ import Image from "next/image";
 import { withBasePath } from "@/env";
 import { type Dungeon, LEVEL_DETAILS, type LevelDetails } from "@/lib/levels";
 
-/** 16:9 picture of a level, or a dark numbered placeholder until it is drawn. */
+/** 16:9 picture of a level, or a numbered placeholder until it is drawn. */
 export async function LevelArtwork({ level, number }: { level: Dungeon; number: string }) {
   const t = await getTranslations("LevelsPage");
   const { image }: LevelDetails = LEVEL_DETAILS[level];
 
   return (
-    <div className="relative aspect-video overflow-hidden bg-ink text-ink-foreground [clip-path:polygon(0_0,100%_0,100%_90%,94%_100%,0_100%)]">
+    <div className="relative aspect-video overflow-hidden bg-stage [clip-path:polygon(0_0,100%_0,100%_90%,94%_100%,0_100%)]">
       {image ? (
         <Image
           src={withBasePath(image)}
@@ -21,10 +21,10 @@ export async function LevelArtwork({ level, number }: { level: Dungeon; number: 
         />
       ) : (
         <div className="flex size-full flex-col items-center justify-center gap-2 sm:gap-4">
-          <span aria-hidden className="font-display text-8xl leading-none font-bold text-ink-foreground/15 sm:text-[12rem]">
+          <span aria-hidden className="font-display text-8xl leading-none font-bold text-foreground/15 sm:text-[12rem]">
             {number}
           </span>
-          <p className="font-display text-sm tracking-[0.3em] text-ink-foreground/60 uppercase">{t("imageSoon")}</p>
+          <p className="font-display text-sm tracking-[0.3em] text-muted-foreground uppercase">{t("imageSoon")}</p>
         </div>
       )}
     </div>
